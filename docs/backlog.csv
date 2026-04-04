@@ -45,12 +45,12 @@ T-043,Create seed groups dataset,done,P1,devx,"T-041|T-042",agent,At least one r
 T-044,Create seed sessions dataset,done,P1,devx,"T-041|T-043",agent,Include full and open sessions
 T-045,Create seed participants dataset,done,P1,devx,"T-041|T-042|T-044",agent,Include confirmed waitlisted cancelled cases
 T-046,Create database init script,done,P1,devx,"T-014|T-041",agent,Create local DB from schema/migrations
-T-047,Create database reset script,todo,P1,devx,T-046,agent,Fast local iteration
-T-048,Create database seed script,todo,P1,devx,"T-042|T-043|T-044|T-045|T-046",agent,Populate local DB with demo state
+T-047,Create database reset script,done,P1,devx,T-046,agent,Fast local iteration
+T-048,Create database seed script,done,P1,devx,"T-042|T-043|T-044|T-045|T-046",agent,Populate local DB with demo state
 T-049,Add npm script for DB init,done,P1,devx,T-046,agent,Script convenience
-T-050,Add npm script for DB reset,todo,P1,devx,T-047,agent,Script convenience
-T-051,Add npm script for DB seed,todo,P1,devx,T-048,agent,Script convenience
-T-052,Document local data workflow,todo,P1,devx,"T-046|T-047|T-048",agent,How to init reset and seed
+T-050,Add npm script for DB reset,done,P1,devx,T-047,agent,Script convenience
+T-051,Add npm script for DB seed,done,P1,devx,T-048,agent,Script convenience
+T-052,Document local data workflow,done,P1,devx,"T-046|T-047|T-048",agent,How to init reset and seed
 T-053,Create session list page route,todo,P1,ui,"T-037|T-048",agent,Load seeded sessions
 T-054,Create session query helper,todo,P1,data,"T-013|T-048",agent,Read session summaries from local DB
 T-055,Map roster counts for session cards,todo,P1,data,"T-054|T-045",agent,Confirmed and waitlist counts

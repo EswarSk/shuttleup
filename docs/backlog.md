@@ -10,20 +10,18 @@ This is the task-level source of truth for delivery status.
 - `deferred`
 
 ## Current focus queue
-- **T-047** Create database reset script — `todo`
-- **T-048** Create database seed script — `todo`
-- **T-050** Add npm script for DB reset — `todo`
-- **T-051** Add npm script for DB seed — `todo`
-- **T-052** Document local data workflow — `todo`
+- **T-053** Create session list page route — `todo`
+- **T-054** Create session query helper — `todo`
+- **T-055** Map roster counts for session cards — `todo`
+- **T-056** Render session summary card component — `todo`
+- **T-060** Render session list page using cards — `todo`
 
 ## Recently completed
-- **T-041** Create local seed utility file — `done`
-- **T-042** Create seed users dataset — `done`
-- **T-043** Create seed groups dataset — `done`
-- **T-044** Create seed sessions dataset — `done`
-- **T-045** Create seed participants dataset — `done`
-- **T-046** Create database init script — `done`
-- **T-049** Add npm script for DB init — `done`
+- **T-047** Create database reset script — `done`
+- **T-048** Create database seed script — `done`
+- **T-050** Add npm script for DB reset — `done`
+- **T-051** Add npm script for DB seed — `done`
+- **T-052** Document local data workflow — `done`
 
 ## Delivery rule
 Every new piece of work should be broken into the smallest practical independently completable unit.
@@ -46,12 +44,12 @@ Every new piece of work should be broken into the smallest practical independent
 - **T-044** Create seed sessions dataset — `done`
 - **T-045** Create seed participants dataset — `done`
 - **T-046** Create database init script — `done`
-- **T-047** Create database reset script — `todo`
-- **T-048** Create database seed script — `todo`
+- **T-047** Create database reset script — `done`
+- **T-048** Create database seed script — `done`
 - **T-049** Add npm script for DB init — `done`
-- **T-050** Add npm script for DB reset — `todo`
-- **T-051** Add npm script for DB seed — `todo`
-- **T-052** Document local data workflow — `todo`
+- **T-050** Add npm script for DB reset — `done`
+- **T-051** Add npm script for DB seed — `done`
+- **T-052** Document local data workflow — `done`
 
 ### Session list
 - **T-053** Create session list page route — `todo`
