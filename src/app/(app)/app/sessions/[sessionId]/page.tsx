@@ -1,8 +1,11 @@
 import { notFound } from 'next/navigation';
 
 import { AppShell } from '@/components/app-shell/app-shell';
+import { DemoUserSwitcher } from '@/components/sessions/demo-user-switcher';
+import { SessionActionPanel } from '@/components/sessions/session-action-panel';
 import { SessionParticipantList } from '@/components/sessions/session-participant-list';
 import { getSessionDetail } from '@/lib/data/session-detail';
+import { getCurrentDemoUserId, getDemoUserOptions } from '@/lib/dev/current-user';
 
 function formatDate(date: Date, timezone: string) {
   return new Intl.DateTimeFormat('en-US', {
@@ -23,6 +26,8 @@ function formatTime(date: Date, timezone: string) {
 
 export default async function SessionDetailPage({ params }: { params: Promise<{ sessionId: string }> }) {
   const { sessionId } = await params;
+  const currentUserId = await getCurrentDemoUserId();
+  const demoUsers = getDemoUserOptions();
   const session = getSessionDetail(sessionId);
 
   if (!session) {
@@ -81,6 +86,14 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
         </div>
 
         <div className="space-y-4">
+          <DemoUserSwitcher currentUserId={currentUserId} users={demoUsers} />
+
+          <SessionActionPanel
+            session={session}
+            currentUserId={currentUserId}
+            currentUserName={demoUsers.find((user) => user.id === currentUserId)?.fullName ?? 'Demo user'}
+          />
+
           <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold tracking-tight text-slate-950">Session notes</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">{session.notes ?? 'No special notes yet.'}</p>

@@ -68,15 +68,15 @@ T-066,Render confirmed roster section,done,P1,ui,T-064,agent,Show confirmed play
 T-067,Render waitlist roster section,done,P1,ui,T-064,agent,Show waitlist order clearly
 T-068,Render cancelled/history section,done,P1,ui,T-064,agent,Show changes without clutter
 T-069,Render session notes section,done,P1,ui,T-064,agent,Optional notes block
-T-070,Add join session server action,todo,P1,product,"T-016|T-063",agent,Wire domain service to UI action
-T-071,Add cancel session participation server action,todo,P1,product,"T-017|T-063",agent,Wire cancel behavior
-T-072,Add join button UI state,todo,P1,ui,T-070,agent,Button for eligible user
-T-073,Add cancel button UI state,todo,P1,ui,T-071,agent,Button for enrolled user
-T-074,Refresh session detail after join/cancel,todo,P1,product,"T-070|T-071",agent,Reflect roster changes immediately
+T-070,Add join session server action,done,P1,product,"T-016|T-063",agent,Wire domain service to UI action
+T-071,Add cancel session participation server action,done,P1,product,"T-017|T-063",agent,Wire cancel behavior
+T-072,Add join button UI state,done,P1,ui,T-070,agent,Button for eligible user
+T-073,Add cancel button UI state,done,P1,ui,T-071,agent,Button for enrolled user
+T-074,Refresh session detail after join/cancel,done,P1,product,"T-070|T-071",agent,Reflect roster changes immediately
 T-075,Render promotion pending state in UI,todo,P1,ui,"T-019|T-064",agent,Future-ready state visibility
-T-076,Render status badges for participant rows,todo,P1,ui,T-064,agent,Visual clarity
-T-077,Add mocked current-user context for local flows,todo,P1,product,"T-042|T-070",agent,Choose active demo user locally
-T-078,Support switching demo user locally,todo,P1,product,T-077,agent,Useful for scenario testing
+T-076,Render status badges for participant rows,done,P1,ui,T-064,agent,Visual clarity
+T-077,Add mocked current-user context for local flows,done,P1,product,"T-042|T-070",agent,Choose active demo user locally
+T-078,Support switching demo user locally,done,P1,product,T-077,agent,Useful for scenario testing
 T-079,Add session list rendering test,todo,P1,test,"T-060|T-048",agent,UI confidence
 T-080,Add session detail rendering test,todo,P1,test,"T-065|T-066|T-067",agent,UI confidence
 T-081,Add join/cancel UI interaction test,todo,P1,test,"T-072|T-073|T-074",agent,Behavior-level confidence

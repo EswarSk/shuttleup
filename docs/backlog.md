@@ -10,20 +10,20 @@ This is the task-level source of truth for delivery status.
 - `deferred`
 
 ## Current focus queue
-- **T-068** Render cancelled/history section — `done`
-- **T-069** Render session notes section — `done`
-- **T-070** Add join session server action — `todo`
-- **T-071** Add cancel session participation server action — `todo`
-- **T-077** Add mocked current-user context for local flows — `todo`
+- **T-061** Add empty-state component for no sessions — `todo`
+- **T-062** Add session list loading/skeleton state if needed — `todo`
+- **T-075** Render promotion pending state in UI — `todo`
+- **T-079** Add session list rendering test — `todo`
+- **T-080** Add session detail rendering test — `todo`
 
 ## Recently completed
-- **T-063** Create session detail route — `done`
-- **T-064** Create session detail query helper — `done`
-- **T-065** Render session detail header — `done`
-- **T-066** Render confirmed roster section — `done`
-- **T-067** Render waitlist roster section — `done`
-- **T-068** Render cancelled/history section — `done`
-- **T-069** Render session notes section — `done`
+- **T-070** Add join session server action — `done`
+- **T-071** Add cancel session participation server action — `done`
+- **T-072** Add join button UI state — `done`
+- **T-073** Add cancel button UI state — `done`
+- **T-074** Refresh session detail after join/cancel — `done`
+- **T-077** Add mocked current-user context for local flows — `done`
+- **T-078** Support switching demo user locally — `done`
 
 ## Delivery rule
 Every new piece of work should be broken into the smallest practical independently completable unit.
@@ -73,15 +73,15 @@ Every new piece of work should be broken into the smallest practical independent
 - **T-067** Render waitlist roster section — `done`
 - **T-068** Render cancelled/history section — `done`
 - **T-069** Render session notes section — `done`
-- **T-070** Add join session server action — `todo`
-- **T-071** Add cancel session participation server action — `todo`
-- **T-072** Add join button UI state — `todo`
-- **T-073** Add cancel button UI state — `todo`
-- **T-074** Refresh session detail after join/cancel — `todo`
+- **T-070** Add join session server action — `done`
+- **T-071** Add cancel session participation server action — `done`
+- **T-072** Add join button UI state — `done`
+- **T-073** Add cancel button UI state — `done`
+- **T-074** Refresh session detail after join/cancel — `done`
 - **T-075** Render promotion pending state in UI — `todo`
-- **T-076** Render status badges for participant rows — `todo`
-- **T-077** Add mocked current-user context for local flows — `todo`
-- **T-078** Support switching demo user locally — `todo`
+- **T-076** Render status badges for participant rows — `done`
+- **T-077** Add mocked current-user context for local flows — `done`
+- **T-078** Support switching demo user locally — `done`
 
 ### Tests
 - **T-079** Add session list rendering test — `todo`
