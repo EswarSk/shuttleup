@@ -9,39 +9,84 @@ This is the task-level source of truth for delivery status.
 - `done`
 - `deferred`
 
-## Current focus
-- **T-010** Build app shell for authenticated-style local experience
-- **T-011** Create seeded local data workflow
-- **T-012** Build session list screen
+## Current focus queue
+- **T-033** Create app shell route group — `todo`
+- **T-034** Create shared app layout component — `todo`
+- **T-035** Create bottom navigation component — `todo`
+- **T-041** Create local seed utility file — `todo`
+- **T-046** Create database init script — `todo`
 
-## Done
-- **T-001** Set up local app scaffold
-- **T-002** Establish code quality baseline
-- **T-003** Design local-first data model
-- **T-004** Implement waitlist-aware schema
-- **T-005** Implement roster transition service
-- **T-006** Add churn scenario tests
-- **T-007** Add CI workflow
-- **T-008** Document scenario matrix
-- **T-009** Create task-tracking backlog
+## Recently completed
+- **T-029** Remove local DB file from git and ignore it — `done`
+- **T-030** Verify production build passes — `done`
+- **T-031** Create task-based backlog tracker — `done`
+- **T-032** Split backlog into atomic tasks — `done`
 
-## Next up
-- **T-010** Build app shell for authenticated-style local experience
-- **T-011** Create seeded local data workflow
-- **T-012** Build session list screen
-- **T-013** Build session detail screen
-- **T-014** Wire join session action into UI
-- **T-015** Wire cancel participation action into UI
-- **T-016** Render confirmed vs waitlist states clearly
-- **T-017** Add local database reset/init script
-- **T-019** Implement local session creation flow
-- **T-020** Add session detail tests for UI interactions
+## Delivery rule
+Every new piece of work should be broken into the smallest practical independently completable unit.
 
-## Later
-- **T-018** Create recurring template model follow-up tasks
-- **T-021** Evaluate organizer override rules
-- **T-022** Design attendance/check-in extension
-- **T-023** Design payments boundary
+## Active atomic tasks
+### App shell
+- **T-033** Create app shell route group — `todo`
+- **T-034** Create shared app layout component — `todo`
+- **T-035** Create bottom navigation component — `todo`
+- **T-036** Create placeholder Home tab page — `todo`
+- **T-037** Create placeholder Sessions tab page — `todo`
+- **T-038** Create placeholder Profile tab page — `todo`
+- **T-039** Wire navigation active state — `todo`
+- **T-040** Add responsive shell styling — `todo`
 
-## Reporting preference
-From now on, report status by task ID and title, not by phase.
+### Local data workflow
+- **T-041** Create local seed utility file — `todo`
+- **T-042** Create seed users dataset — `todo`
+- **T-043** Create seed groups dataset — `todo`
+- **T-044** Create seed sessions dataset — `todo`
+- **T-045** Create seed participants dataset — `todo`
+- **T-046** Create database init script — `todo`
+- **T-047** Create database reset script — `todo`
+- **T-048** Create database seed script — `todo`
+- **T-049** Add npm script for DB init — `todo`
+- **T-050** Add npm script for DB reset — `todo`
+- **T-051** Add npm script for DB seed — `todo`
+- **T-052** Document local data workflow — `todo`
+
+### Session list
+- **T-053** Create session list page route — `todo`
+- **T-054** Create session query helper — `todo`
+- **T-055** Map roster counts for session cards — `todo`
+- **T-056** Render session summary card component — `todo`
+- **T-057** Render session date and time block — `todo`
+- **T-058** Render session venue block — `todo`
+- **T-059** Render fill status block — `todo`
+- **T-060** Render session list page using cards — `todo`
+- **T-061** Add empty-state component for no sessions — `todo`
+- **T-062** Add session list loading/skeleton state if needed — `todo`
+
+### Session detail and actions
+- **T-063** Create session detail route — `todo`
+- **T-064** Create session detail query helper — `todo`
+- **T-065** Render session detail header — `todo`
+- **T-066** Render confirmed roster section — `todo`
+- **T-067** Render waitlist roster section — `todo`
+- **T-068** Render cancelled/history section — `todo`
+- **T-069** Render session notes section — `todo`
+- **T-070** Add join session server action — `todo`
+- **T-071** Add cancel session participation server action — `todo`
+- **T-072** Add join button UI state — `todo`
+- **T-073** Add cancel button UI state — `todo`
+- **T-074** Refresh session detail after join/cancel — `todo`
+- **T-075** Render promotion pending state in UI — `todo`
+- **T-076** Render status badges for participant rows — `todo`
+- **T-077** Add mocked current-user context for local flows — `todo`
+- **T-078** Support switching demo user locally — `todo`
+
+### Tests
+- **T-079** Add session list rendering test — `todo`
+- **T-080** Add session detail rendering test — `todo`
+- **T-081** Add join/cancel UI interaction test — `todo`
+
+### Planning follow-ups
+- **T-082** Define organizer override sub-backlog — `todo`
+- **T-083** Define recurring template generation sub-backlog — `todo`
+- **T-084** Define attendance/check-in sub-backlog — `todo`
+- **T-085** Define payment boundary sub-backlog — `todo`

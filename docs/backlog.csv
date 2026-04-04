@@ -1,24 +1,86 @@
 Task ID,Title,Status,Priority,Area,Depends On,Owner,Notes
-T-001,Set up local app scaffold,done,P0,foundation,,agent,Completed in local-first Phase 0
-T-002,Establish code quality baseline (TS/ESLint/Prettier/tests),done,P0,foundation,T-001,agent,Typecheck lint and tests working
-T-003,Design local-first data model,done,P0,data,T-001,agent,SQLite + Drizzle selected
-T-004,Implement waitlist-aware schema,done,P0,data,T-003,agent,Migration generated
-T-005,Implement roster transition service,done,P0,domain,T-004,agent,Join cancel promote accept flows
-T-006,Add churn scenario tests,done,P0,domain,T-005,agent,Core roster edge cases covered
-T-007,Add CI workflow,done,P1,ops,T-002,agent,Local repo ready for remote later
-T-008,Document scenario matrix,done,P1,planning,T-003,agent,Task-oriented architecture support
-T-009,Create task-tracking backlog,done,P1,planning,,agent,Backlog + spreadsheet-friendly tracker created
-T-010,Build app shell for authenticated-style local experience,todo,P1,ui,T-001,agent,Bottom nav or equivalent local shell
-T-011,Create seeded local data workflow,todo,P1,devx,T-004,agent,Seed users groups sessions for UI work
-T-012,Build session list screen,todo,P1,ui,"T-010|T-011",agent,Show upcoming sessions and fill state
-T-013,Build session detail screen,todo,P1,ui,T-012,agent,Show roster waitlist and notes
-T-014,Wire join session action into UI,todo,P1,product,"T-005|T-013",agent,Use roster service from app actions
-T-015,Wire cancel participation action into UI,todo,P1,product,"T-005|T-013",agent,Support auto-promotion behavior visually
-T-016,Render confirmed vs waitlist states clearly,todo,P1,ui,T-013,agent,Player-facing and organizer-facing clarity
-T-017,Add local database reset/init script,todo,P1,devx,T-011,agent,Fast iteration workflow
-T-018,Create recurring template model follow-up tasks,todo,P2,planning,T-004,agent,Refine recurring generation flow before implementation
-T-019,Implement local session creation flow,todo,P1,product,"T-011|T-010",agent,Organizer creates a session locally
-T-020,Add session detail tests for UI interactions,todo,P1,test,"T-014|T-015|T-016",agent,Behavior-level UI tests
-T-021,Evaluate organizer override rules,todo,P2,domain,T-005,agent,Manual reorder and forced promotion policy
-T-022,Design attendance/check-in extension,todo,P2,planning,T-005,agent,Separate RSVP from attendance when needed
-T-023,Design payments boundary,todo,P3,planning,T-005,agent,Keep payment state separate from roster state
+T-001,Initialize local ShuttleUp repository,done,P0,foundation,,agent,Completed
+T-002,Scaffold Next.js app with TypeScript and Tailwind,done,P0,foundation,T-001,agent,Completed
+T-003,Configure strict TypeScript settings,done,P0,foundation,T-002,agent,Completed
+T-004,Configure ESLint baseline,done,P0,foundation,T-002,agent,Completed
+T-005,Configure Prettier baseline,done,P0,foundation,T-002,agent,Completed
+T-006,Set up Vitest,done,P0,test,T-002,agent,Completed
+T-007,Set up Playwright config,done,P0,test,T-002,agent,Completed
+T-008,Replace starter landing page,done,P0,ui,T-002,agent,Completed
+T-009,Choose local database strategy,done,P0,data,T-002,agent,SQLite + Drizzle
+T-010,Write first-pass data model document,done,P0,data,T-009,agent,Completed
+T-011,Write waitlist design principles document,done,P0,domain,T-010,agent,Completed
+T-012,Implement SQLite Drizzle config,done,P0,data,T-009,agent,Completed
+T-013,Implement core schema tables,done,P0,data,T-012,agent,Completed
+T-014,Generate initial migration,done,P0,data,T-013,agent,Completed
+T-015,Implement roster domain types,done,P0,domain,T-013,agent,Completed
+T-016,Implement roster join flow,done,P0,domain,T-015,agent,Completed
+T-017,Implement roster cancel flow,done,P0,domain,T-015,agent,Completed
+T-018,Implement auto-promotion flow,done,P0,domain,"T-016|T-017",agent,Completed
+T-019,Implement promotion acceptance flow,done,P0,domain,T-018,agent,Completed
+T-020,Implement roster listing logic,done,P0,domain,T-018,agent,Completed
+T-021,Create in-memory DB test helpers,done,P0,test,T-013,agent,Completed
+T-022,Test capacity-to-waitlist behavior,done,P0,test,"T-016|T-021",agent,Completed
+T-023,Test cancellation auto-promotion behavior,done,P0,test,"T-017|T-018|T-021",agent,Completed
+T-024,Test offer-then-confirm promotion behavior,done,P0,test,"T-018|T-019|T-021",agent,Completed
+T-025,Test participant event history,done,P0,test,"T-018|T-021",agent,Completed
+T-026,Test roster ordering behavior,done,P0,test,"T-020|T-021",agent,Completed
+T-027,Add CI workflow,done,P0,ops,T-006,agent,Completed
+T-028,Write scenario matrix,done,P0,planning,T-010,agent,Completed
+T-029,Remove local DB file from git and ignore it,done,P0,ops,T-014,agent,Completed
+T-030,Verify production build passes,done,P0,ops,T-002,agent,Completed
+T-031,Create task-based backlog tracker,done,P0,planning,T-028,agent,Completed
+T-032,Split backlog into atomic tasks,done,P1,planning,T-031,agent,Completed
+T-033,Create app shell route group,todo,P1,ui,T-002,agent,Start app-style pages under src/app/(app)
+T-034,Create shared app layout component,todo,P1,ui,T-033,agent,Local app shell wrapper
+T-035,Create bottom navigation component,todo,P1,ui,T-034,agent,Mobile-first nav
+T-036,Create placeholder Home tab page,todo,P1,ui,T-034,agent,Simple app landing state
+T-037,Create placeholder Sessions tab page,todo,P1,ui,T-034,agent,Will become session list
+T-038,Create placeholder Profile tab page,todo,P1,ui,T-034,agent,Local mocked profile surface
+T-039,Wire navigation active state,todo,P1,ui,"T-035|T-036|T-037|T-038",agent,Highlight current tab
+T-040,Add responsive shell styling,todo,P1,ui,"T-034|T-035",agent,Mobile first with desktop fallback
+T-041,Create local seed utility file,todo,P1,devx,T-013,agent,Shared seed data generator
+T-042,Create seed users dataset,todo,P1,devx,T-041,agent,Representative local players
+T-043,Create seed groups dataset,todo,P1,devx,"T-041|T-042",agent,At least one realistic badminton group
+T-044,Create seed sessions dataset,todo,P1,devx,"T-041|T-043",agent,Include full and open sessions
+T-045,Create seed participants dataset,todo,P1,devx,"T-041|T-042|T-044",agent,Include confirmed waitlisted cancelled cases
+T-046,Create database init script,todo,P1,devx,"T-014|T-041",agent,Create local DB from schema/migrations
+T-047,Create database reset script,todo,P1,devx,T-046,agent,Fast local iteration
+T-048,Create database seed script,todo,P1,devx,"T-042|T-043|T-044|T-045|T-046",agent,Populate local DB with demo state
+T-049,Add npm script for DB init,todo,P1,devx,T-046,agent,Script convenience
+T-050,Add npm script for DB reset,todo,P1,devx,T-047,agent,Script convenience
+T-051,Add npm script for DB seed,todo,P1,devx,T-048,agent,Script convenience
+T-052,Document local data workflow,todo,P1,devx,"T-046|T-047|T-048",agent,How to init reset and seed
+T-053,Create session list page route,todo,P1,ui,"T-037|T-048",agent,Load seeded sessions
+T-054,Create session query helper,todo,P1,data,"T-013|T-048",agent,Read session summaries from local DB
+T-055,Map roster counts for session cards,todo,P1,data,"T-054|T-045",agent,Confirmed and waitlist counts
+T-056,Render session summary card component,todo,P1,ui,T-054,agent,Reusable list card
+T-057,Render session date and time block,todo,P1,ui,T-056,agent,Readable timing
+T-058,Render session venue block,todo,P1,ui,T-056,agent,Readable location
+T-059,Render fill status block,todo,P1,ui,"T-055|T-056",agent,Confirmed/max/waitlist summary
+T-060,Render session list page using cards,todo,P1,ui,"T-053|T-056|T-057|T-058|T-059",agent,First real sessions list
+T-061,Add empty-state component for no sessions,todo,P1,ui,T-053,agent,Useful local fallback
+T-062,Add session list loading/skeleton state if needed,todo,P1,ui,T-060,agent,Optional based on route design
+T-063,Create session detail route,todo,P1,ui,"T-053|T-054",agent,Dynamic route by session id
+T-064,Create session detail query helper,todo,P1,data,"T-054|T-045",agent,Fetch roster and session details
+T-065,Render session detail header,todo,P1,ui,T-064,agent,Title time venue summary
+T-066,Render confirmed roster section,todo,P1,ui,T-064,agent,Show confirmed players
+T-067,Render waitlist roster section,todo,P1,ui,T-064,agent,Show waitlist order clearly
+T-068,Render cancelled/history section,todo,P1,ui,T-064,agent,Show changes without clutter
+T-069,Render session notes section,todo,P1,ui,T-064,agent,Optional notes block
+T-070,Add join session server action,todo,P1,product,"T-016|T-063",agent,Wire domain service to UI action
+T-071,Add cancel session participation server action,todo,P1,product,"T-017|T-063",agent,Wire cancel behavior
+T-072,Add join button UI state,todo,P1,ui,T-070,agent,Button for eligible user
+T-073,Add cancel button UI state,todo,P1,ui,T-071,agent,Button for enrolled user
+T-074,Refresh session detail after join/cancel,todo,P1,product,"T-070|T-071",agent,Reflect roster changes immediately
+T-075,Render promotion pending state in UI,todo,P1,ui,"T-019|T-064",agent,Future-ready state visibility
+T-076,Render status badges for participant rows,todo,P1,ui,T-064,agent,Visual clarity
+T-077,Add mocked current-user context for local flows,todo,P1,product,"T-042|T-070",agent,Choose active demo user locally
+T-078,Support switching demo user locally,todo,P1,product,T-077,agent,Useful for scenario testing
+T-079,Add session list rendering test,todo,P1,test,"T-060|T-048",agent,UI confidence
+T-080,Add session detail rendering test,todo,P1,test,"T-065|T-066|T-067",agent,UI confidence
+T-081,Add join/cancel UI interaction test,todo,P1,test,"T-072|T-073|T-074",agent,Behavior-level confidence
+T-082,Define organizer override sub-backlog,todo,P2,planning,T-028,agent,Manual reorder and forced promotion work
+T-083,Define recurring template generation sub-backlog,todo,P2,planning,T-013,agent,Actual instance generation work
+T-084,Define attendance/check-in sub-backlog,todo,P2,planning,T-028,agent,Separate RSVP from actual attendance
+T-085,Define payment boundary sub-backlog,todo,P3,planning,T-028,agent,Keep payment state separate from roster state
