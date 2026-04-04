@@ -1,4 +1,9 @@
+import { Sparkles } from 'lucide-react';
+
 import { setDemoUserAction } from '@/app/(app)/app/sessions/actions';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Select } from '@/components/ui/select';
 
 export function DemoUserSwitcher({
   currentUserId,
@@ -8,30 +13,32 @@ export function DemoUserSwitcher({
   users: { id: string; fullName: string }[];
 }) {
   return (
-    <form action={setDemoUserAction} className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
-      <label className="block text-sm font-medium text-slate-700" htmlFor="demo-user-select">
-        Demo as player
-      </label>
-      <div className="mt-3 flex gap-3">
-        <select
-          id="demo-user-select"
-          name="userId"
-          defaultValue={currentUserId}
-          className="min-w-0 flex-1 rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none ring-0 transition focus:border-emerald-500"
-        >
-          {users.map((user) => (
-            <option key={user.id} value={user.id}>
-              {user.fullName}
-            </option>
-          ))}
-        </select>
-        <button
-          type="submit"
-          className="rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
-        >
-          Switch
-        </button>
-      </div>
-    </form>
+    <Card className="border-slate-200/80 bg-white/90">
+      <CardHeader className="pb-4">
+        <div className="flex items-center gap-3">
+          <span className="rounded-2xl bg-emerald-50 p-3 text-emerald-600">
+            <Sparkles className="size-5" />
+          </span>
+          <div>
+            <CardTitle>Player simulator</CardTitle>
+            <p className="mt-1 text-sm text-slate-600">Switch identities to test join, cancel, and waitlist scenarios.</p>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <form action={setDemoUserAction} className="flex flex-col gap-3 sm:flex-row">
+          <Select id="demo-user-select" name="userId" defaultValue={currentUserId} className="flex-1">
+            {users.map((user) => (
+              <option key={user.id} value={user.id}>
+                {user.fullName}
+              </option>
+            ))}
+          </Select>
+          <Button type="submit" size="lg" className="sm:min-w-32">
+            Switch player
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   );
 }

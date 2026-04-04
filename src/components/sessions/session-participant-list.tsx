@@ -1,15 +1,19 @@
+import { Clock3, Medal, UserRound } from 'lucide-react';
+
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { SessionParticipantView } from '@/lib/data/session-detail';
 
 function skillTone(skillLevel: SessionParticipantView['skillLevel']) {
   switch (skillLevel) {
     case 'beginner':
-      return 'bg-sky-50 text-sky-700';
+      return 'border-sky-200 bg-sky-50 text-sky-700';
     case 'intermediate':
-      return 'bg-emerald-50 text-emerald-700';
+      return 'border-emerald-200 bg-emerald-50 text-emerald-700';
     case 'advanced':
-      return 'bg-amber-50 text-amber-700';
+      return 'border-amber-200 bg-amber-50 text-amber-700';
     case 'competitive':
-      return 'bg-rose-50 text-rose-700';
+      return 'border-rose-200 bg-rose-50 text-rose-700';
   }
 }
 
@@ -25,37 +29,60 @@ export function SessionParticipantList({
   showWaitlistPosition?: boolean;
 }) {
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-semibold tracking-tight text-slate-950">{title}</h2>
-
-      {participants.length === 0 ? (
-        <p className="mt-4 text-sm leading-7 text-slate-500">{emptyText}</p>
-      ) : (
-        <ul className="mt-4 space-y-3">
-          {participants.map((participant) => (
-            <li
-              key={participant.id}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3"
-            >
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="font-medium text-slate-950">{participant.fullName}</p>
-                  {showWaitlistPosition && participant.waitlistPosition ? (
-                    <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
-                      #{participant.waitlistPosition}
+    <Card className="border-slate-200/80 bg-white/90">
+      <CardHeader className="pb-4">
+        <CardTitle>{title}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        {participants.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-5 text-sm leading-7 text-slate-500">
+            {emptyText}
+          </div>
+        ) : (
+          <ul className="space-y-3">
+            {participants.map((participant) => (
+              <li
+                key={participant.id}
+                className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="flex size-10 items-center justify-center rounded-2xl bg-slate-900 text-sm font-semibold text-white">
+                      {participant.fullName
+                        .split(' ')
+                        .map((part) => part[0])
+                        .join('')
+                        .slice(0, 2)}
                     </span>
-                  ) : null}
+                    <div>
+                      <p className="font-semibold text-slate-950">{participant.fullName}</p>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span className="inline-flex items-center gap-1">
+                          <UserRound className="size-3.5" />
+                          {participant.responseStatus.replace('_', ' ')}
+                        </span>
+                        {showWaitlistPosition && participant.waitlistPosition ? (
+                          <span className="inline-flex items-center gap-1">
+                            <Clock3 className="size-3.5" />#{participant.waitlistPosition} in queue
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <p className="mt-1 text-xs text-slate-500">Status: {participant.responseStatus.replace('_', ' ')}</p>
-              </div>
 
-              <span className={`rounded-full px-3 py-1 text-xs font-medium ${skillTone(participant.skillLevel)}`}>
-                {participant.skillLevel}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+                <div className="flex flex-wrap items-center gap-2">
+                  {showWaitlistPosition && participant.waitlistPosition ? <Badge>Queue #{participant.waitlistPosition}</Badge> : null}
+                  <Badge className={skillTone(participant.skillLevel)}>
+                    <Medal className="mr-1 size-3.5" />
+                    {participant.skillLevel}
+                  </Badge>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
   );
 }

@@ -1,10 +1,14 @@
 import { notFound } from 'next/navigation';
+import { CalendarDays, Clock3, MapPin, Users } from 'lucide-react';
 
 import { AppShell } from '@/components/app-shell/app-shell';
 import { DemoUserSwitcher } from '@/components/sessions/demo-user-switcher';
 import { PromotionPendingNotice } from '@/components/sessions/promotion-pending-notice';
 import { SessionActionPanel } from '@/components/sessions/session-action-panel';
 import { SessionParticipantList } from '@/components/sessions/session-participant-list';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 import { getSessionDetail } from '@/lib/data/session-detail';
 import { getCurrentDemoUserId, getDemoUserOptions } from '@/lib/dev/current-user';
 
@@ -38,39 +42,67 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
   return (
     <AppShell
       title={session.title}
-      subtitle="Session detail, roster state, and waitlist behavior for the live local beta slice."
+      subtitle="A richer operations view for venue context, player movement, and live demo actions in the ShuttleUp beta."
     >
       <section className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-4">
-          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600">
-              {formatDate(session.sessionDate, session.timezone)}
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">{session.title}</h2>
-            <div className="mt-5 grid gap-4 text-sm text-slate-600 md:grid-cols-2">
-              <div>
-                <p className="font-medium text-slate-950">Time</p>
-                <p className="mt-1">
-                  {formatTime(session.startAt, session.timezone)} - {formatTime(session.endAt, session.timezone)}
-                </p>
+          <Card className="border-slate-200/80 bg-white/90">
+            <CardContent className="p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="border-emerald-200 bg-emerald-50 text-emerald-700">{formatDate(session.sessionDate, session.timezone)}</Badge>
+                <Badge>{session.waitlistMode === 'offer_then_confirm' ? 'Offer-confirm waitlist' : 'Auto-promote waitlist'}</Badge>
               </div>
-              <div>
-                <p className="font-medium text-slate-950">Venue</p>
-                <p className="mt-1">{session.venueName ?? 'Venue TBD'}</p>
-                <p className="mt-1 text-xs text-slate-500">{session.venueAddress ?? 'Address not set'}</p>
+
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950">{session.title}</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+                Inspect logistics, roster balance, and live participation state from one detail view built for operators.
+              </p>
+
+              <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+                  <div className="flex items-center gap-2 text-slate-500">
+                    <Clock3 className="size-4" />
+                    <span className="text-xs uppercase tracking-[0.2em]">Time</span>
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-950">
+                    {formatTime(session.startAt, session.timezone)} - {formatTime(session.endAt, session.timezone)}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+                  <div className="flex items-center gap-2 text-slate-500">
+                    <MapPin className="size-4" />
+                    <span className="text-xs uppercase tracking-[0.2em]">Venue</span>
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-950">{session.venueName ?? 'Venue TBD'}</p>
+                  <p className="mt-1 text-xs text-slate-500">{session.venueAddress ?? 'Address not set'}</p>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+                  <div className="flex items-center gap-2 text-slate-500">
+                    <Users className="size-4" />
+                    <span className="text-xs uppercase tracking-[0.2em]">Capacity</span>
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-950">
+                    {session.confirmed.length}/{session.maxPlayers} confirmed
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">{session.waitlisted.length} waitlisted</p>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+                  <div className="flex items-center gap-2 text-slate-500">
+                    <CalendarDays className="size-4" />
+                    <span className="text-xs uppercase tracking-[0.2em]">Mode</span>
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-950">{session.waitlistMode === 'offer_then_confirm' ? 'Offer then confirm' : 'Auto-promote'}</p>
+                </div>
               </div>
+
+              <Separator className="my-6" />
+
               <div>
-                <p className="font-medium text-slate-950">Capacity</p>
-                <p className="mt-1">
-                  {session.confirmed.length}/{session.maxPlayers} confirmed
-                </p>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Session notes</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{session.notes ?? 'No special notes yet.'}</p>
               </div>
-              <div>
-                <p className="font-medium text-slate-950">Waitlist mode</p>
-                <p className="mt-1">{session.waitlistMode === 'offer_then_confirm' ? 'Offer then confirm' : 'Auto-promote'}</p>
-              </div>
-            </div>
-          </section>
+            </CardContent>
+          </Card>
 
           <SessionParticipantList
             title="Confirmed players"
@@ -96,11 +128,6 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
             currentUserId={currentUserId}
             currentUserName={demoUsers.find((user) => user.id === currentUserId)?.fullName ?? 'Demo user'}
           />
-
-          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold tracking-tight text-slate-950">Session notes</h2>
-            <p className="mt-4 text-sm leading-7 text-slate-600">{session.notes ?? 'No special notes yet.'}</p>
-          </section>
 
           <SessionParticipantList
             title="Recent history"
