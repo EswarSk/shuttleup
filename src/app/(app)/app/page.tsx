@@ -1,122 +1,121 @@
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, LayoutGrid, Trophy, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, MapPin, Users } from 'lucide-react';
 
 import { AppShell } from '@/components/app-shell/app-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-const metrics = [
-  { label: 'Seeded sessions', value: '4', detail: 'Upcoming and ready to inspect', icon: CalendarDays },
-  { label: 'Active players', value: '12', detail: 'Skill-tagged demo roster', icon: Users },
-  { label: 'Automation modes', value: '2', detail: 'Auto-promote and offer-confirm', icon: Trophy },
-];
-
-const pillars = [
+const highlightCards = [
   {
-    title: 'Operations-first scheduling',
-    body: 'Run badminton sessions with visible capacity, venue detail, roster movement, and actionable player state.',
+    title: 'Find the right run',
+    body: 'Browse open play, ladders, and recurring sessions without scrolling through group chat noise.',
+    icon: CalendarDays,
   },
   {
-    title: 'Real waitlist behavior',
-    body: 'Test auto-promotion and promotion-offer flows against realistic seeded sessions without needing external auth.',
+    title: 'See where you’re playing',
+    body: 'Venue details, timing, and session notes stay attached to the event so no one has to ask twice.',
+    icon: MapPin,
   },
   {
-    title: 'Responsive admin experience',
-    body: 'Designed as a proper app shell on desktop and mobile instead of a placeholder list of cards.',
+    title: 'Know who’s in',
+    body: 'Live roster state makes doubles planning easier before you even step onto court.',
+    icon: Users,
   },
 ];
 
 export default function AppHomePage() {
   return (
     <AppShell
-      title="Overview"
-      subtitle="A more production-shaped ShuttleUp beta with dashboard framing, seeded league data, and responsive operator workflows."
+      title="Find your next game"
+      subtitle="A player-first ShuttleUp app experience focused on discovering sessions, joining quickly, and seeing who’s playing."
     >
-      <section className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
-        <Card className="border-slate-200/80 bg-slate-950 text-white">
+      <section className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+        <Card className="overflow-hidden border-none bg-[linear-gradient(135deg,#111827_0%,#1f2937_45%,#0f766e_100%)] text-white">
           <CardContent className="p-6 sm:p-8">
-            <Badge className="border-emerald-400/20 bg-emerald-400/10 text-emerald-100">Local beta workspace</Badge>
+            <Badge className="border-white/10 bg-white/10 text-white">Mobile-first beta</Badge>
             <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-              Run badminton communities with clarity, not spreadsheets and chaos.
+              Join sessions faster than a group chat can fall apart.
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
-              ShuttleUp now has a dashboard-style shell, cleaner hierarchy, stronger mobile navigation, and richer
-              session presentation to feel much closer to a real product surface.
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-200 sm:text-base">
+              ShuttleUp should feel like a real scheduling app: browse upcoming games, tap into a session, check the
+              lineup, and RSVP without friction.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="secondary" size="lg">
                 <Link href="/app/sessions">
-                  Open sessions
+                  Browse sessions
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="border-white/15 bg-white/5 text-white hover:bg-white/10">
-                <Link href="/app/profile">Open player profiles</Link>
+                <Link href="/app/profile">View profile</Link>
               </Button>
             </div>
           </CardContent>
         </Card>
 
         <div className="grid gap-4">
-          {metrics.map((metric) => {
-            const Icon = metric.icon;
-            return (
-              <Card key={metric.label} className="border-slate-200/80 bg-white/90">
-                <CardContent className="flex items-center gap-4 p-5">
-                  <span className="rounded-2xl bg-emerald-50 p-3 text-emerald-600">
-                    <Icon className="size-5" />
-                  </span>
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-slate-500">{metric.label}</p>
-                    <p className="mt-1 text-2xl font-semibold text-slate-950">{metric.value}</p>
-                    <p className="mt-1 text-sm text-slate-600">{metric.detail}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+          <Card className="border-slate-200/80 bg-white/90">
+            <CardHeader>
+              <CardTitle>This week</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 text-sm text-slate-600">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Upcoming</p>
+                <p className="mt-2 text-2xl font-semibold text-slate-950">2 sessions</p>
+                <p className="mt-1 leading-6">One casual weekday run and one competitive ladder are already seeded.</p>
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Experience goal</p>
+                <p className="mt-2 leading-6">Open the app, pick a run, and know instantly if you can get a spot.</p>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
-      <section className="mt-6 grid gap-4 lg:grid-cols-3">
-        {pillars.map((pillar) => (
-          <Card key={pillar.title} className="border-slate-200/80 bg-white/90">
-            <CardHeader>
-              <CardTitle>{pillar.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm leading-7 text-slate-600">{pillar.body}</p>
-            </CardContent>
-          </Card>
-        ))}
+      <section className="mt-6 grid gap-4 md:grid-cols-3">
+        {highlightCards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <Card key={card.title} className="border-slate-200/80 bg-white/90">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <span className="rounded-2xl bg-emerald-50 p-3 text-emerald-600">
+                    <Icon className="size-5" />
+                  </span>
+                  <CardTitle>{card.title}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-7 text-slate-600">{card.body}</p>
+              </CardContent>
+            </Card>
+          );
+        })}
       </section>
 
-      <section className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="mt-6 grid gap-4 lg:grid-cols-[1fr_1fr]">
         <Card className="border-slate-200/80 bg-white/90">
           <CardHeader>
-            <CardTitle>What to inspect right now</CardTitle>
+            <CardTitle>What this app should feel like</CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-3">
-            {[
-              'Sessions list now has richer cards, progress bars, and venue/capacity framing.',
-              'Session detail now reads like a proper operations panel with action cards and roster panels.',
-              'Mobile bottom navigation has been rebuilt to feel app-like instead of placeholder-only.',
-            ].map((item) => (
-              <div key={item} className="rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-700">
-                {item}
-              </div>
-            ))}
+          <CardContent className="space-y-3 text-sm leading-7 text-slate-600">
+            <p>Fast, obvious, and mobile-friendly. No fake admin stats. No dashboard theater. Just useful session flows.</p>
+            <p>The primary loop is discover → inspect → RSVP → show up.</p>
           </CardContent>
         </Card>
 
         <Card className="border-slate-200/80 bg-white/90">
           <CardHeader>
-            <CardTitle>Next UI pass</CardTitle>
+            <CardTitle>Best next screen to test</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm leading-7 text-slate-600">
-            <p>After this shell upgrade, the next meaningful step is deeper visual polish for profile surfaces and richer interaction states.</p>
-            <p>That means more data-dense session controls, stronger typography, and eventually proper auth-aware player dashboards.</p>
+            <p>Open Discover to browse upcoming sessions, then drill into a session detail page and try switching demo players.</p>
+            <Button asChild size="lg" className="mt-2 w-full sm:w-auto">
+              <Link href="/app/sessions">Go to Discover</Link>
+            </Button>
           </CardContent>
         </Card>
       </section>

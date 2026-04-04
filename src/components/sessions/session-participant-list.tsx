@@ -29,13 +29,13 @@ export function SessionParticipantList({
   showWaitlistPosition?: boolean;
 }) {
   return (
-    <Card className="border-slate-200/80 bg-white/90">
+    <Card className="border-slate-200/80 bg-white/95">
       <CardHeader className="pb-4">
         <CardTitle>{title}</CardTitle>
       </CardHeader>
       <CardContent>
         {participants.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-5 text-sm leading-7 text-slate-500">
+          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/80 p-5 text-sm leading-7 text-slate-500">
             {emptyText}
           </div>
         ) : (
@@ -43,19 +43,19 @@ export function SessionParticipantList({
             {participants.map((participant) => (
               <li
                 key={participant.id}
-                className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50/85 p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="flex size-10 items-center justify-center rounded-2xl bg-slate-900 text-sm font-semibold text-white">
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-11 items-center justify-center rounded-2xl bg-slate-950 text-sm font-semibold text-white">
                       {participant.fullName
                         .split(' ')
                         .map((part) => part[0])
                         .join('')
                         .slice(0, 2)}
                     </span>
-                    <div>
-                      <p className="font-semibold text-slate-950">{participant.fullName}</p>
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold text-slate-950">{participant.fullName}</p>
                       <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                         <span className="inline-flex items-center gap-1">
                           <UserRound className="size-3.5" />
@@ -63,7 +63,7 @@ export function SessionParticipantList({
                         </span>
                         {showWaitlistPosition && participant.waitlistPosition ? (
                           <span className="inline-flex items-center gap-1">
-                            <Clock3 className="size-3.5" />#{participant.waitlistPosition} in queue
+                            <Clock3 className="size-3.5" />Queue #{participant.waitlistPosition}
                           </span>
                         ) : null}
                       </div>
@@ -72,7 +72,6 @@ export function SessionParticipantList({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  {showWaitlistPosition && participant.waitlistPosition ? <Badge>Queue #{participant.waitlistPosition}</Badge> : null}
                   <Badge className={skillTone(participant.skillLevel)}>
                     <Medal className="mr-1 size-3.5" />
                     {participant.skillLevel}

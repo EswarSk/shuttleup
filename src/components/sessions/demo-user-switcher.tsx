@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react';
+import { UserRoundSearch } from 'lucide-react';
 
 import { setDemoUserAction } from '@/app/(app)/app/sessions/actions';
 import { Button } from '@/components/ui/button';
@@ -13,15 +13,15 @@ export function DemoUserSwitcher({
   users: { id: string; fullName: string }[];
 }) {
   return (
-    <Card className="border-slate-200/80 bg-white/90">
+    <Card className="border-slate-200/80 bg-white/95">
       <CardHeader className="pb-4">
         <div className="flex items-center gap-3">
           <span className="rounded-2xl bg-emerald-50 p-3 text-emerald-600">
-            <Sparkles className="size-5" />
+            <UserRoundSearch className="size-5" />
           </span>
           <div>
-            <CardTitle>Player simulator</CardTitle>
-            <p className="mt-1 text-sm text-slate-600">Switch identities to test join, cancel, and waitlist scenarios.</p>
+            <CardTitle>Try the app as another player</CardTitle>
+            <p className="mt-1 text-sm text-slate-600">Switch profiles to test RSVP and waitlist behavior.</p>
           </div>
         </div>
       </CardHeader>
@@ -35,7 +35,7 @@ export function DemoUserSwitcher({
             ))}
           </Select>
           <Button type="submit" size="lg" className="sm:min-w-32">
-            Switch player
+            Switch
           </Button>
         </form>
       </CardContent>
