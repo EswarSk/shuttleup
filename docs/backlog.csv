@@ -59,8 +59,8 @@ T-057,Render session date and time block,done,P1,ui,T-056,agent,Readable timing
 T-058,Render session venue block,done,P1,ui,T-056,agent,Readable location
 T-059,Render fill status block,done,P1,ui,"T-055|T-056",agent,Confirmed/max/waitlist summary
 T-060,Render session list page using cards,done,P1,ui,"T-053|T-056|T-057|T-058|T-059",agent,First real sessions list
-T-061,Add empty-state component for no sessions,todo,P1,ui,T-053,agent,Useful local fallback
-T-062,Add session list loading/skeleton state if needed,todo,P1,ui,T-060,agent,Optional based on route design
+T-061,Add empty-state component for no sessions,done,P1,ui,T-053,agent,Useful local fallback
+T-062,Add session list loading/skeleton state if needed,done,P1,ui,T-060,agent,Optional based on route design
 T-063,Create session detail route,done,P1,ui,"T-053|T-054",agent,Dynamic route by session id
 T-064,Create session detail query helper,done,P1,data,"T-054|T-045",agent,Fetch roster and session details
 T-065,Render session detail header,done,P1,ui,T-064,agent,Title time venue summary
@@ -73,12 +73,12 @@ T-071,Add cancel session participation server action,done,P1,product,"T-017|T-06
 T-072,Add join button UI state,done,P1,ui,T-070,agent,Button for eligible user
 T-073,Add cancel button UI state,done,P1,ui,T-071,agent,Button for enrolled user
 T-074,Refresh session detail after join/cancel,done,P1,product,"T-070|T-071",agent,Reflect roster changes immediately
-T-075,Render promotion pending state in UI,todo,P1,ui,"T-019|T-064",agent,Future-ready state visibility
+T-075,Render promotion pending state in UI,done,P1,ui,"T-019|T-064",agent,Future-ready state visibility
 T-076,Render status badges for participant rows,done,P1,ui,T-064,agent,Visual clarity
 T-077,Add mocked current-user context for local flows,done,P1,product,"T-042|T-070",agent,Choose active demo user locally
 T-078,Support switching demo user locally,done,P1,product,T-077,agent,Useful for scenario testing
-T-079,Add session list rendering test,todo,P1,test,"T-060|T-048",agent,UI confidence
-T-080,Add session detail rendering test,todo,P1,test,"T-065|T-066|T-067",agent,UI confidence
+T-079,Add session list rendering test,done,P1,test,"T-060|T-048",agent,UI confidence
+T-080,Add session detail rendering test,done,P1,test,"T-065|T-066|T-067",agent,UI confidence
 T-081,Add join/cancel UI interaction test,todo,P1,test,"T-072|T-073|T-074",agent,Behavior-level confidence
 T-082,Define organizer override sub-backlog,todo,P2,planning,T-028,agent,Manual reorder and forced promotion work
 T-083,Define recurring template generation sub-backlog,todo,P2,planning,T-013,agent,Actual instance generation work

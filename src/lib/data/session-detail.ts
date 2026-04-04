@@ -76,6 +76,7 @@ export type SessionDetail = {
   venueAddress: string | null;
   confirmed: SessionParticipantView[];
   waitlisted: SessionParticipantView[];
+  promotionPending: SessionParticipantView[];
   history: SessionParticipantView[];
 };
 
@@ -173,6 +174,7 @@ export function getSessionDetail(sessionId: string): SessionDetail | null {
     venueAddress: sessionRow.venue_address,
     confirmed: participants.filter((participant) => participant.responseStatus === 'confirmed'),
     waitlisted: participants.filter((participant) => participant.responseStatus === 'waitlisted'),
+    promotionPending: participants.filter((participant) => participant.responseStatus === 'promoted_pending'),
     history: participants.filter((participant) => participant.responseStatus === 'cancelled' || participant.responseStatus === 'no_show'),
   };
 }

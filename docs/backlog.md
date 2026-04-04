@@ -10,20 +10,18 @@ This is the task-level source of truth for delivery status.
 - `deferred`
 
 ## Current focus queue
-- **T-061** Add empty-state component for no sessions — `todo`
-- **T-062** Add session list loading/skeleton state if needed — `todo`
-- **T-075** Render promotion pending state in UI — `todo`
-- **T-079** Add session list rendering test — `todo`
-- **T-080** Add session detail rendering test — `todo`
+- **T-081** Add join/cancel UI interaction test — `todo`
+- **T-082** Define organizer override sub-backlog — `todo`
+- **T-083** Define recurring template generation sub-backlog — `todo`
+- **T-084** Define attendance/check-in sub-backlog — `todo`
+- **T-085** Define payment boundary sub-backlog — `todo`
 
 ## Recently completed
-- **T-070** Add join session server action — `done`
-- **T-071** Add cancel session participation server action — `done`
-- **T-072** Add join button UI state — `done`
-- **T-073** Add cancel button UI state — `done`
-- **T-074** Refresh session detail after join/cancel — `done`
-- **T-077** Add mocked current-user context for local flows — `done`
-- **T-078** Support switching demo user locally — `done`
+- **T-061** Add empty-state component for no sessions — `done`
+- **T-062** Add session list loading/skeleton state if needed — `done`
+- **T-075** Render promotion pending state in UI — `done`
+- **T-079** Add session list rendering test — `done`
+- **T-080** Add session detail rendering test — `done`
 
 ## Delivery rule
 Every new piece of work should be broken into the smallest practical independently completable unit.
@@ -62,8 +60,8 @@ Every new piece of work should be broken into the smallest practical independent
 - **T-058** Render session venue block — `done`
 - **T-059** Render fill status block — `done`
 - **T-060** Render session list page using cards — `done`
-- **T-061** Add empty-state component for no sessions — `todo`
-- **T-062** Add session list loading/skeleton state if needed — `todo`
+- **T-061** Add empty-state component for no sessions — `done`
+- **T-062** Add session list loading/skeleton state if needed — `done`
 
 ### Session detail and actions
 - **T-063** Create session detail route — `done`
@@ -78,14 +76,14 @@ Every new piece of work should be broken into the smallest practical independent
 - **T-072** Add join button UI state — `done`
 - **T-073** Add cancel button UI state — `done`
 - **T-074** Refresh session detail after join/cancel — `done`
-- **T-075** Render promotion pending state in UI — `todo`
+- **T-075** Render promotion pending state in UI — `done`
 - **T-076** Render status badges for participant rows — `done`
 - **T-077** Add mocked current-user context for local flows — `done`
 - **T-078** Support switching demo user locally — `done`
 
 ### Tests
-- **T-079** Add session list rendering test — `todo`
-- **T-080** Add session detail rendering test — `todo`
+- **T-079** Add session list rendering test — `done`
+- **T-080** Add session detail rendering test — `done`
 - **T-081** Add join/cancel UI interaction test — `todo`
 
 ### Planning follow-ups

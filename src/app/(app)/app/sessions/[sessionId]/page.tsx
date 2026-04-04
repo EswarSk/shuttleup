@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 
 import { AppShell } from '@/components/app-shell/app-shell';
 import { DemoUserSwitcher } from '@/components/sessions/demo-user-switcher';
+import { PromotionPendingNotice } from '@/components/sessions/promotion-pending-notice';
 import { SessionActionPanel } from '@/components/sessions/session-action-panel';
 import { SessionParticipantList } from '@/components/sessions/session-participant-list';
 import { getSessionDetail } from '@/lib/data/session-detail';
@@ -83,6 +84,8 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
             participants={session.waitlisted}
             showWaitlistPosition
           />
+
+          <PromotionPendingNotice participants={session.promotionPending} />
         </div>
 
         <div className="space-y-4">

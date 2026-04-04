@@ -18,27 +18,27 @@ function addMinutes(date: Date, minutes: number): Date {
 }
 
 const userIds = {
-  organizer: createId(),
-  aaron: createId(),
-  maya: createId(),
-  joel: createId(),
-  priya: createId(),
-  luis: createId(),
-  nina: createId(),
+  organizer: 'user-organizer',
+  aaron: 'user-aaron',
+  maya: 'user-maya',
+  joel: 'user-joel',
+  priya: 'user-priya',
+  luis: 'user-luis',
+  nina: 'user-nina',
 };
 
 const venueIds = {
-  downtown: createId(),
-  riverside: createId(),
+  downtown: 'venue-downtown',
+  riverside: 'venue-riverside',
 };
 
 const groupIds = {
-  downtownClub: createId(),
+  downtownClub: 'group-downtown-club',
 };
 
 const sessionIds = {
-  tuesdayOpen: createId(),
-  saturdayFull: createId(),
+  tuesdayOpen: 'session-tuesday-open',
+  saturdayFull: 'session-saturday-ladder',
 };
 
 export const seedUsers: UserInsert[] = [
