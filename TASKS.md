@@ -9,11 +9,14 @@
 - [x] Add Vitest + Playwright configuration and smoke tests
 
 ### In Progress
-- [ ] Tighten TypeScript, ESLint, formatting, and app baseline
-- [ ] Replace starter homepage with ShuttleUp landing page
-- [ ] Verify local build/lint/test passes
+- [x] Tighten TypeScript, ESLint, formatting, and app baseline
+- [x] Replace starter homepage with ShuttleUp landing page
+- [x] Verify local build/lint/test passes
+- [ ] Build local PostgreSQL + Drizzle foundation
+- [ ] Define first-pass schema and migration workflow
+- [ ] Add CI workflow files
 
-### Blocked on external setup
+### Deferred for now
 - [ ] Create GitHub repository
 - [ ] Configure Supabase project and credentials
 - [ ] Configure Vercel project and env vars
