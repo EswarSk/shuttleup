@@ -31,14 +31,14 @@ T-029,Remove local DB file from git and ignore it,done,P0,ops,T-014,agent,Comple
 T-030,Verify production build passes,done,P0,ops,T-002,agent,Completed
 T-031,Create task-based backlog tracker,done,P0,planning,T-028,agent,Completed
 T-032,Split backlog into atomic tasks,done,P1,planning,T-031,agent,Completed
-T-033,Create app shell route group,todo,P1,ui,T-002,agent,Start app-style pages under src/app/(app)
-T-034,Create shared app layout component,todo,P1,ui,T-033,agent,Local app shell wrapper
-T-035,Create bottom navigation component,todo,P1,ui,T-034,agent,Mobile-first nav
-T-036,Create placeholder Home tab page,todo,P1,ui,T-034,agent,Simple app landing state
-T-037,Create placeholder Sessions tab page,todo,P1,ui,T-034,agent,Will become session list
-T-038,Create placeholder Profile tab page,todo,P1,ui,T-034,agent,Local mocked profile surface
-T-039,Wire navigation active state,todo,P1,ui,"T-035|T-036|T-037|T-038",agent,Highlight current tab
-T-040,Add responsive shell styling,todo,P1,ui,"T-034|T-035",agent,Mobile first with desktop fallback
+T-033,Create app shell route group,done,P1,ui,T-002,agent,Start app-style pages under src/app/(app)
+T-034,Create shared app layout component,done,P1,ui,T-033,agent,Local app shell wrapper
+T-035,Create bottom navigation component,done,P1,ui,T-034,agent,Mobile-first nav
+T-036,Create placeholder Home tab page,done,P1,ui,T-034,agent,Simple app landing state
+T-037,Create placeholder Sessions tab page,done,P1,ui,T-034,agent,Will become session list
+T-038,Create placeholder Profile tab page,done,P1,ui,T-034,agent,Local mocked profile surface
+T-039,Wire navigation active state,done,P1,ui,"T-035|T-036|T-037|T-038",agent,Highlight current tab
+T-040,Add responsive shell styling,done,P1,ui,"T-034|T-035",agent,Mobile first with desktop fallback
 T-041,Create local seed utility file,todo,P1,devx,T-013,agent,Shared seed data generator
 T-042,Create seed users dataset,todo,P1,devx,T-041,agent,Representative local players
 T-043,Create seed groups dataset,todo,P1,devx,"T-041|T-042",agent,At least one realistic badminton group

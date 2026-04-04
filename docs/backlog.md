@@ -10,31 +10,35 @@ This is the task-level source of truth for delivery status.
 - `deferred`
 
 ## Current focus queue
-- **T-033** Create app shell route group — `todo`
-- **T-034** Create shared app layout component — `todo`
-- **T-035** Create bottom navigation component — `todo`
 - **T-041** Create local seed utility file — `todo`
+- **T-042** Create seed users dataset — `todo`
+- **T-043** Create seed groups dataset — `todo`
+- **T-044** Create seed sessions dataset — `todo`
 - **T-046** Create database init script — `todo`
 
 ## Recently completed
-- **T-029** Remove local DB file from git and ignore it — `done`
-- **T-030** Verify production build passes — `done`
-- **T-031** Create task-based backlog tracker — `done`
-- **T-032** Split backlog into atomic tasks — `done`
+- **T-033** Create app shell route group — `done`
+- **T-034** Create shared app layout component — `done`
+- **T-035** Create bottom navigation component — `done`
+- **T-036** Create placeholder Home tab page — `done`
+- **T-037** Create placeholder Sessions tab page — `done`
+- **T-038** Create placeholder Profile tab page — `done`
+- **T-039** Wire navigation active state — `done`
+- **T-040** Add responsive shell styling — `done`
 
 ## Delivery rule
 Every new piece of work should be broken into the smallest practical independently completable unit.
 
 ## Active atomic tasks
 ### App shell
-- **T-033** Create app shell route group — `todo`
-- **T-034** Create shared app layout component — `todo`
-- **T-035** Create bottom navigation component — `todo`
-- **T-036** Create placeholder Home tab page — `todo`
-- **T-037** Create placeholder Sessions tab page — `todo`
-- **T-038** Create placeholder Profile tab page — `todo`
-- **T-039** Wire navigation active state — `todo`
-- **T-040** Add responsive shell styling — `todo`
+- **T-033** Create app shell route group — `done`
+- **T-034** Create shared app layout component — `done`
+- **T-035** Create bottom navigation component — `done`
+- **T-036** Create placeholder Home tab page — `done`
+- **T-037** Create placeholder Sessions tab page — `done`
+- **T-038** Create placeholder Profile tab page — `done`
+- **T-039** Wire navigation active state — `done`
+- **T-040** Add responsive shell styling — `done`
 
 ### Local data workflow
 - **T-041** Create local seed utility file — `todo`
