@@ -1,25 +1,13 @@
 # ShuttleUp Tasks
 
-## Phase 0
+Task tracking now lives here:
+- `docs/backlog.md` — human-readable task status
+- `docs/backlog.csv` — spreadsheet-friendly tracker
 
-### Done
-- [x] Create local `shuttleup-app` workspace
-- [x] Scaffold Next.js app with TypeScript, Tailwind, App Router, src directory
-- [x] Add project context docs (`CLAUDE.md`, `PROJECT_PLAN.md`, `TASKS.md`)
-- [x] Add Vitest + Playwright configuration and smoke tests
+## Reporting rule
+Status should be reported by **task ID + task title**, not by project phase.
 
-### In Progress
-- [x] Tighten TypeScript, ESLint, formatting, and app baseline
-- [x] Replace starter homepage with ShuttleUp landing page
-- [x] Verify local build/lint/test passes
-- [ ] Build local PostgreSQL + Drizzle foundation
-- [ ] Define first-pass schema and migration workflow
-- [ ] Add CI workflow files
-
-### Deferred for now
-- [ ] Create GitHub repository
-- [ ] Configure Supabase project and credentials
-- [ ] Configure Vercel project and env vars
-- [ ] Configure Sentry
-- [ ] Configure domain + DNS
-- [ ] Configure uptime monitoring
+## Current active tasks
+- T-010 Build app shell for authenticated-style local experience
+- T-011 Create seeded local data workflow
+- T-012 Build session list screen

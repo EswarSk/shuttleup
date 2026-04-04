@@ -1,0 +1,24 @@
+Task ID,Title,Status,Priority,Area,Depends On,Owner,Notes
+T-001,Set up local app scaffold,done,P0,foundation,,agent,Completed in local-first Phase 0
+T-002,Establish code quality baseline (TS/ESLint/Prettier/tests),done,P0,foundation,T-001,agent,Typecheck lint and tests working
+T-003,Design local-first data model,done,P0,data,T-001,agent,SQLite + Drizzle selected
+T-004,Implement waitlist-aware schema,done,P0,data,T-003,agent,Migration generated
+T-005,Implement roster transition service,done,P0,domain,T-004,agent,Join cancel promote accept flows
+T-006,Add churn scenario tests,done,P0,domain,T-005,agent,Core roster edge cases covered
+T-007,Add CI workflow,done,P1,ops,T-002,agent,Local repo ready for remote later
+T-008,Document scenario matrix,done,P1,planning,T-003,agent,Task-oriented architecture support
+T-009,Create task-tracking backlog,done,P1,planning,,agent,Backlog + spreadsheet-friendly tracker created
+T-010,Build app shell for authenticated-style local experience,todo,P1,ui,T-001,agent,Bottom nav or equivalent local shell
+T-011,Create seeded local data workflow,todo,P1,devx,T-004,agent,Seed users groups sessions for UI work
+T-012,Build session list screen,todo,P1,ui,"T-010|T-011",agent,Show upcoming sessions and fill state
+T-013,Build session detail screen,todo,P1,ui,T-012,agent,Show roster waitlist and notes
+T-014,Wire join session action into UI,todo,P1,product,"T-005|T-013",agent,Use roster service from app actions
+T-015,Wire cancel participation action into UI,todo,P1,product,"T-005|T-013",agent,Support auto-promotion behavior visually
+T-016,Render confirmed vs waitlist states clearly,todo,P1,ui,T-013,agent,Player-facing and organizer-facing clarity
+T-017,Add local database reset/init script,todo,P1,devx,T-011,agent,Fast iteration workflow
+T-018,Create recurring template model follow-up tasks,todo,P2,planning,T-004,agent,Refine recurring generation flow before implementation
+T-019,Implement local session creation flow,todo,P1,product,"T-011|T-010",agent,Organizer creates a session locally
+T-020,Add session detail tests for UI interactions,todo,P1,test,"T-014|T-015|T-016",agent,Behavior-level UI tests
+T-021,Evaluate organizer override rules,todo,P2,domain,T-005,agent,Manual reorder and forced promotion policy
+T-022,Design attendance/check-in extension,todo,P2,planning,T-005,agent,Separate RSVP from attendance when needed
+T-023,Design payments boundary,todo,P3,planning,T-005,agent,Keep payment state separate from roster state
