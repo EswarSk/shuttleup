@@ -1,11 +1,7 @@
-import { drizzle } from 'drizzle-orm/node-postgres';
-import { Pool } from 'pg';
+import Database from 'better-sqlite3';
+import { drizzle } from 'drizzle-orm/better-sqlite3';
 
-const connectionString =
-  process.env.DATABASE_URL ?? 'postgres://postgres:postgres@127.0.0.1:5432/shuttleup';
+const sqlitePath = process.env.DATABASE_URL ?? './local.db';
 
-export const pool = new Pool({
-  connectionString,
-});
-
-export const db = drizzle(pool);
+export const sqlite = new Database(sqlitePath);
+export const db = drizzle(sqlite);
