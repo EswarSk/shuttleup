@@ -10,21 +10,20 @@ This is the task-level source of truth for delivery status.
 - `deferred`
 
 ## Current focus queue
-- **T-063** Create session detail route — `todo`
-- **T-064** Create session detail query helper — `todo`
-- **T-065** Render session detail header — `todo`
-- **T-066** Render confirmed roster section — `todo`
-- **T-067** Render waitlist roster section — `todo`
+- **T-068** Render cancelled/history section — `done`
+- **T-069** Render session notes section — `done`
+- **T-070** Add join session server action — `todo`
+- **T-071** Add cancel session participation server action — `todo`
+- **T-077** Add mocked current-user context for local flows — `todo`
 
 ## Recently completed
-- **T-053** Create session list page route — `done`
-- **T-054** Create session query helper — `done`
-- **T-055** Map roster counts for session cards — `done`
-- **T-056** Render session summary card component — `done`
-- **T-057** Render session date and time block — `done`
-- **T-058** Render session venue block — `done`
-- **T-059** Render fill status block — `done`
-- **T-060** Render session list page using cards — `done`
+- **T-063** Create session detail route — `done`
+- **T-064** Create session detail query helper — `done`
+- **T-065** Render session detail header — `done`
+- **T-066** Render confirmed roster section — `done`
+- **T-067** Render waitlist roster section — `done`
+- **T-068** Render cancelled/history section — `done`
+- **T-069** Render session notes section — `done`
 
 ## Delivery rule
 Every new piece of work should be broken into the smallest practical independently completable unit.
@@ -67,13 +66,13 @@ Every new piece of work should be broken into the smallest practical independent
 - **T-062** Add session list loading/skeleton state if needed — `todo`
 
 ### Session detail and actions
-- **T-063** Create session detail route — `todo`
-- **T-064** Create session detail query helper — `todo`
-- **T-065** Render session detail header — `todo`
-- **T-066** Render confirmed roster section — `todo`
-- **T-067** Render waitlist roster section — `todo`
-- **T-068** Render cancelled/history section — `todo`
-- **T-069** Render session notes section — `todo`
+- **T-063** Create session detail route — `done`
+- **T-064** Create session detail query helper — `done`
+- **T-065** Render session detail header — `done`
+- **T-066** Render confirmed roster section — `done`
+- **T-067** Render waitlist roster section — `done`
+- **T-068** Render cancelled/history section — `done`
+- **T-069** Render session notes section — `done`
 - **T-070** Add join session server action — `todo`
 - **T-071** Add cancel session participation server action — `todo`
 - **T-072** Add join button UI state — `todo`

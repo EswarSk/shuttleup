@@ -61,13 +61,13 @@ T-059,Render fill status block,done,P1,ui,"T-055|T-056",agent,Confirmed/max/wait
 T-060,Render session list page using cards,done,P1,ui,"T-053|T-056|T-057|T-058|T-059",agent,First real sessions list
 T-061,Add empty-state component for no sessions,todo,P1,ui,T-053,agent,Useful local fallback
 T-062,Add session list loading/skeleton state if needed,todo,P1,ui,T-060,agent,Optional based on route design
-T-063,Create session detail route,todo,P1,ui,"T-053|T-054",agent,Dynamic route by session id
-T-064,Create session detail query helper,todo,P1,data,"T-054|T-045",agent,Fetch roster and session details
-T-065,Render session detail header,todo,P1,ui,T-064,agent,Title time venue summary
-T-066,Render confirmed roster section,todo,P1,ui,T-064,agent,Show confirmed players
-T-067,Render waitlist roster section,todo,P1,ui,T-064,agent,Show waitlist order clearly
-T-068,Render cancelled/history section,todo,P1,ui,T-064,agent,Show changes without clutter
-T-069,Render session notes section,todo,P1,ui,T-064,agent,Optional notes block
+T-063,Create session detail route,done,P1,ui,"T-053|T-054",agent,Dynamic route by session id
+T-064,Create session detail query helper,done,P1,data,"T-054|T-045",agent,Fetch roster and session details
+T-065,Render session detail header,done,P1,ui,T-064,agent,Title time venue summary
+T-066,Render confirmed roster section,done,P1,ui,T-064,agent,Show confirmed players
+T-067,Render waitlist roster section,done,P1,ui,T-064,agent,Show waitlist order clearly
+T-068,Render cancelled/history section,done,P1,ui,T-064,agent,Show changes without clutter
+T-069,Render session notes section,done,P1,ui,T-064,agent,Optional notes block
 T-070,Add join session server action,todo,P1,product,"T-016|T-063",agent,Wire domain service to UI action
 T-071,Add cancel session participation server action,todo,P1,product,"T-017|T-063",agent,Wire cancel behavior
 T-072,Add join button UI state,todo,P1,ui,T-070,agent,Button for eligible user
