@@ -10,18 +10,21 @@ This is the task-level source of truth for delivery status.
 - `deferred`
 
 ## Current focus queue
-- **T-053** Create session list page route — `todo`
-- **T-054** Create session query helper — `todo`
-- **T-055** Map roster counts for session cards — `todo`
-- **T-056** Render session summary card component — `todo`
-- **T-060** Render session list page using cards — `todo`
+- **T-063** Create session detail route — `todo`
+- **T-064** Create session detail query helper — `todo`
+- **T-065** Render session detail header — `todo`
+- **T-066** Render confirmed roster section — `todo`
+- **T-067** Render waitlist roster section — `todo`
 
 ## Recently completed
-- **T-047** Create database reset script — `done`
-- **T-048** Create database seed script — `done`
-- **T-050** Add npm script for DB reset — `done`
-- **T-051** Add npm script for DB seed — `done`
-- **T-052** Document local data workflow — `done`
+- **T-053** Create session list page route — `done`
+- **T-054** Create session query helper — `done`
+- **T-055** Map roster counts for session cards — `done`
+- **T-056** Render session summary card component — `done`
+- **T-057** Render session date and time block — `done`
+- **T-058** Render session venue block — `done`
+- **T-059** Render fill status block — `done`
+- **T-060** Render session list page using cards — `done`
 
 ## Delivery rule
 Every new piece of work should be broken into the smallest practical independently completable unit.
@@ -52,14 +55,14 @@ Every new piece of work should be broken into the smallest practical independent
 - **T-052** Document local data workflow — `done`
 
 ### Session list
-- **T-053** Create session list page route — `todo`
-- **T-054** Create session query helper — `todo`
-- **T-055** Map roster counts for session cards — `todo`
-- **T-056** Render session summary card component — `todo`
-- **T-057** Render session date and time block — `todo`
-- **T-058** Render session venue block — `todo`
-- **T-059** Render fill status block — `todo`
-- **T-060** Render session list page using cards — `todo`
+- **T-053** Create session list page route — `done`
+- **T-054** Create session query helper — `done`
+- **T-055** Map roster counts for session cards — `done`
+- **T-056** Render session summary card component — `done`
+- **T-057** Render session date and time block — `done`
+- **T-058** Render session venue block — `done`
+- **T-059** Render fill status block — `done`
+- **T-060** Render session list page using cards — `done`
 - **T-061** Add empty-state component for no sessions — `todo`
 - **T-062** Add session list loading/skeleton state if needed — `todo`
 

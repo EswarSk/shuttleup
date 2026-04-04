@@ -51,14 +51,14 @@ T-049,Add npm script for DB init,done,P1,devx,T-046,agent,Script convenience
 T-050,Add npm script for DB reset,done,P1,devx,T-047,agent,Script convenience
 T-051,Add npm script for DB seed,done,P1,devx,T-048,agent,Script convenience
 T-052,Document local data workflow,done,P1,devx,"T-046|T-047|T-048",agent,How to init reset and seed
-T-053,Create session list page route,todo,P1,ui,"T-037|T-048",agent,Load seeded sessions
-T-054,Create session query helper,todo,P1,data,"T-013|T-048",agent,Read session summaries from local DB
-T-055,Map roster counts for session cards,todo,P1,data,"T-054|T-045",agent,Confirmed and waitlist counts
-T-056,Render session summary card component,todo,P1,ui,T-054,agent,Reusable list card
-T-057,Render session date and time block,todo,P1,ui,T-056,agent,Readable timing
-T-058,Render session venue block,todo,P1,ui,T-056,agent,Readable location
-T-059,Render fill status block,todo,P1,ui,"T-055|T-056",agent,Confirmed/max/waitlist summary
-T-060,Render session list page using cards,todo,P1,ui,"T-053|T-056|T-057|T-058|T-059",agent,First real sessions list
+T-053,Create session list page route,done,P1,ui,"T-037|T-048",agent,Load seeded sessions
+T-054,Create session query helper,done,P1,data,"T-013|T-048",agent,Read session summaries from local DB
+T-055,Map roster counts for session cards,done,P1,data,"T-054|T-045",agent,Confirmed and waitlist counts
+T-056,Render session summary card component,done,P1,ui,T-054,agent,Reusable list card
+T-057,Render session date and time block,done,P1,ui,T-056,agent,Readable timing
+T-058,Render session venue block,done,P1,ui,T-056,agent,Readable location
+T-059,Render fill status block,done,P1,ui,"T-055|T-056",agent,Confirmed/max/waitlist summary
+T-060,Render session list page using cards,done,P1,ui,"T-053|T-056|T-057|T-058|T-059",agent,First real sessions list
 T-061,Add empty-state component for no sessions,todo,P1,ui,T-053,agent,Useful local fallback
 T-062,Add session list loading/skeleton state if needed,todo,P1,ui,T-060,agent,Optional based on route design
 T-063,Create session detail route,todo,P1,ui,"T-053|T-054",agent,Dynamic route by session id
