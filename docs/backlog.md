@@ -10,21 +10,20 @@ This is the task-level source of truth for delivery status.
 - `deferred`
 
 ## Current focus queue
-- **T-041** Create local seed utility file — `todo`
-- **T-042** Create seed users dataset — `todo`
-- **T-043** Create seed groups dataset — `todo`
-- **T-044** Create seed sessions dataset — `todo`
-- **T-046** Create database init script — `todo`
+- **T-047** Create database reset script — `todo`
+- **T-048** Create database seed script — `todo`
+- **T-050** Add npm script for DB reset — `todo`
+- **T-051** Add npm script for DB seed — `todo`
+- **T-052** Document local data workflow — `todo`
 
 ## Recently completed
-- **T-033** Create app shell route group — `done`
-- **T-034** Create shared app layout component — `done`
-- **T-035** Create bottom navigation component — `done`
-- **T-036** Create placeholder Home tab page — `done`
-- **T-037** Create placeholder Sessions tab page — `done`
-- **T-038** Create placeholder Profile tab page — `done`
-- **T-039** Wire navigation active state — `done`
-- **T-040** Add responsive shell styling — `done`
+- **T-041** Create local seed utility file — `done`
+- **T-042** Create seed users dataset — `done`
+- **T-043** Create seed groups dataset — `done`
+- **T-044** Create seed sessions dataset — `done`
+- **T-045** Create seed participants dataset — `done`
+- **T-046** Create database init script — `done`
+- **T-049** Add npm script for DB init — `done`
 
 ## Delivery rule
 Every new piece of work should be broken into the smallest practical independently completable unit.
@@ -41,15 +40,15 @@ Every new piece of work should be broken into the smallest practical independent
 - **T-040** Add responsive shell styling — `done`
 
 ### Local data workflow
-- **T-041** Create local seed utility file — `todo`
-- **T-042** Create seed users dataset — `todo`
-- **T-043** Create seed groups dataset — `todo`
-- **T-044** Create seed sessions dataset — `todo`
-- **T-045** Create seed participants dataset — `todo`
-- **T-046** Create database init script — `todo`
+- **T-041** Create local seed utility file — `done`
+- **T-042** Create seed users dataset — `done`
+- **T-043** Create seed groups dataset — `done`
+- **T-044** Create seed sessions dataset — `done`
+- **T-045** Create seed participants dataset — `done`
+- **T-046** Create database init script — `done`
 - **T-047** Create database reset script — `todo`
 - **T-048** Create database seed script — `todo`
-- **T-049** Add npm script for DB init — `todo`
+- **T-049** Add npm script for DB init — `done`
 - **T-050** Add npm script for DB reset — `todo`
 - **T-051** Add npm script for DB seed — `todo`
 - **T-052** Document local data workflow — `todo`

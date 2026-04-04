@@ -39,15 +39,15 @@ T-037,Create placeholder Sessions tab page,done,P1,ui,T-034,agent,Will become se
 T-038,Create placeholder Profile tab page,done,P1,ui,T-034,agent,Local mocked profile surface
 T-039,Wire navigation active state,done,P1,ui,"T-035|T-036|T-037|T-038",agent,Highlight current tab
 T-040,Add responsive shell styling,done,P1,ui,"T-034|T-035",agent,Mobile first with desktop fallback
-T-041,Create local seed utility file,todo,P1,devx,T-013,agent,Shared seed data generator
-T-042,Create seed users dataset,todo,P1,devx,T-041,agent,Representative local players
-T-043,Create seed groups dataset,todo,P1,devx,"T-041|T-042",agent,At least one realistic badminton group
-T-044,Create seed sessions dataset,todo,P1,devx,"T-041|T-043",agent,Include full and open sessions
-T-045,Create seed participants dataset,todo,P1,devx,"T-041|T-042|T-044",agent,Include confirmed waitlisted cancelled cases
-T-046,Create database init script,todo,P1,devx,"T-014|T-041",agent,Create local DB from schema/migrations
+T-041,Create local seed utility file,done,P1,devx,T-013,agent,Shared seed data generator
+T-042,Create seed users dataset,done,P1,devx,T-041,agent,Representative local players
+T-043,Create seed groups dataset,done,P1,devx,"T-041|T-042",agent,At least one realistic badminton group
+T-044,Create seed sessions dataset,done,P1,devx,"T-041|T-043",agent,Include full and open sessions
+T-045,Create seed participants dataset,done,P1,devx,"T-041|T-042|T-044",agent,Include confirmed waitlisted cancelled cases
+T-046,Create database init script,done,P1,devx,"T-014|T-041",agent,Create local DB from schema/migrations
 T-047,Create database reset script,todo,P1,devx,T-046,agent,Fast local iteration
 T-048,Create database seed script,todo,P1,devx,"T-042|T-043|T-044|T-045|T-046",agent,Populate local DB with demo state
-T-049,Add npm script for DB init,todo,P1,devx,T-046,agent,Script convenience
+T-049,Add npm script for DB init,done,P1,devx,T-046,agent,Script convenience
 T-050,Add npm script for DB reset,todo,P1,devx,T-047,agent,Script convenience
 T-051,Add npm script for DB seed,todo,P1,devx,T-048,agent,Script convenience
 T-052,Document local data workflow,todo,P1,devx,"T-046|T-047|T-048",agent,How to init reset and seed
