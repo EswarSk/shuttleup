@@ -1,10 +1,10 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-import { demoUserCookieName, getCurrentDemoUserId } from '@/lib/dev/current-user';
+import { signInAsUser } from '@/lib/auth/session';
+import { getCurrentDemoUserId } from '@/lib/dev/current-user';
 import { acceptPromotion, cancelParticipation, joinSession } from '@/lib/roster/service';
 
 function revalidateSessionViews(sessionId: string) {
@@ -13,9 +13,19 @@ function revalidateSessionViews(sessionId: string) {
   revalidatePath(`/app/sessions/${sessionId}`);
 }
 
+async function requireCurrentRsvpUserId() {
+  const userId = await getCurrentDemoUserId();
+
+  if (!userId) {
+    redirect('/auth/sign-in');
+  }
+
+  return userId;
+}
+
 export async function joinSessionAction(formData: FormData) {
   const sessionId = String(formData.get('sessionId'));
-  const currentUserId = await getCurrentDemoUserId();
+  const currentUserId = await requireCurrentRsvpUserId();
 
   await joinSession({
     sessionId,
@@ -28,7 +38,7 @@ export async function joinSessionAction(formData: FormData) {
 
 export async function cancelParticipationAction(formData: FormData) {
   const sessionId = String(formData.get('sessionId'));
-  const currentUserId = await getCurrentDemoUserId();
+  const currentUserId = await requireCurrentRsvpUserId();
 
   await cancelParticipation({
     sessionId,
@@ -41,7 +51,7 @@ export async function cancelParticipationAction(formData: FormData) {
 
 export async function acceptPromotionAction(formData: FormData) {
   const sessionId = String(formData.get('sessionId'));
-  const currentUserId = await getCurrentDemoUserId();
+  const currentUserId = await requireCurrentRsvpUserId();
 
   await acceptPromotion({
     sessionId,
@@ -54,7 +64,7 @@ export async function acceptPromotionAction(formData: FormData) {
 
 export async function declinePromotionAction(formData: FormData) {
   const sessionId = String(formData.get('sessionId'));
-  const currentUserId = await getCurrentDemoUserId();
+  const currentUserId = await requireCurrentRsvpUserId();
 
   await cancelParticipation({
     sessionId,
@@ -68,21 +78,16 @@ export async function declinePromotionAction(formData: FormData) {
 export async function setDemoUserAction(formData: FormData) {
   const userId = String(formData.get('userId'));
   const sessionId = String(formData.get('sessionId') || '');
-  const cookieStore = await cookies();
 
-  cookieStore.set(demoUserCookieName, userId, {
-    path: '/',
-    httpOnly: false,
-    sameSite: 'lax',
-  });
+  await signInAsUser(userId);
 
   revalidatePath('/app');
   revalidatePath('/app/sessions');
 
   if (sessionId) {
     revalidatePath(`/app/sessions/${sessionId}`);
-    redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('Switched demo player.')}`);
+    redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('Switched player.')}`);
   }
 
-  redirect('/app/sessions?notice=' + encodeURIComponent('Switched demo player.'));
+  redirect('/app/sessions?notice=' + encodeURIComponent('Switched player.'));
 }

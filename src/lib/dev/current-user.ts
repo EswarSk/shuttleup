@@ -1,18 +1,12 @@
-import { cookies } from 'next/headers';
-
+import { getCurrentUser, getCurrentUserId } from '@/lib/auth/session';
 import { seedUsers } from '@/lib/dev/seed-data';
 
-const DEMO_USER_COOKIE = 'shuttleup-demo-user';
-
 export async function getCurrentDemoUserId() {
-  const cookieStore = await cookies();
-  const preferredUserId = cookieStore.get(DEMO_USER_COOKIE)?.value;
+  return getCurrentUserId();
+}
 
-  if (preferredUserId && seedUsers.some((user) => user.id === preferredUserId)) {
-    return preferredUserId;
-  }
-
-  return seedUsers[0]!.id;
+export async function getCurrentDemoUser() {
+  return getCurrentUser();
 }
 
 export function getDemoUserOptions() {
@@ -22,4 +16,4 @@ export function getDemoUserOptions() {
   }));
 }
 
-export const demoUserCookieName = DEMO_USER_COOKIE;
+export const demoUserCookieName = 'shuttleup-auth-user';

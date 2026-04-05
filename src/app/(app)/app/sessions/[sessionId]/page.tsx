@@ -1,5 +1,5 @@
 import { Clock3, MapPin, Users } from 'lucide-react';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 
 import { AppShell } from '@/components/app-shell/app-shell';
 import { DemoUserSwitcher } from '@/components/sessions/demo-user-switcher';
@@ -42,6 +42,11 @@ export default async function SessionDetailPage({
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const notice = resolvedSearchParams?.notice;
   const currentUserId = await getCurrentDemoUserId();
+
+  if (!currentUserId) {
+    redirect('/auth/sign-in');
+  }
+
   const demoUsers = getDemoUserOptions();
   const session = getSessionDetail(sessionId);
 
@@ -99,7 +104,7 @@ export default async function SessionDetailPage({
             <SessionActionPanel
               session={session}
               currentUserId={currentUserId}
-              currentUserName={demoUsers.find((user) => user.id === currentUserId)?.fullName ?? 'Demo user'}
+              currentUserName={demoUsers.find((user) => user.id === currentUserId)?.fullName ?? 'Player'}
             />
           </div>
         </section>

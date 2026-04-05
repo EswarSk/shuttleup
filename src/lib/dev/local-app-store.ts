@@ -1,19 +1,18 @@
-import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
+import { eq } from 'drizzle-orm';
 
 import { db } from '@/db/client';
 import { groupMemberships, groups, sessionParticipants, sessions, users, venues } from '@/db/schema';
 import { seedGroups, seedMemberships, seedParticipants, seedSessions, seedUsers, seedVenues } from '@/lib/dev/seed-data';
 import { createId } from '@/lib/id';
 
-function hoursFromNow(hours: number) {
-  return new Date(Date.now() + hours * 60 * 60 * 1000);
-}
+let localStateInitialized = false;
 
 function ensureSeedData() {
   const existingUsers = db.select().from(users).all();
 
   if (existingUsers.length > 0) {
+    localStateInitialized = true;
     return;
   }
 
@@ -23,11 +22,18 @@ function ensureSeedData() {
   db.insert(groupMemberships).values(seedMemberships).run();
   db.insert(sessions).values(seedSessions).run();
   db.insert(sessionParticipants).values(seedParticipants).run();
+  localStateInitialized = true;
 }
 
 export function initializeLocalAppState() {
+  if (localStateInitialized) {
+    return;
+  }
+
   ensureSeedData();
 }
+
+initializeLocalAppState();
 
 export function createLocalSession(input: {
   groupId: string;
@@ -110,10 +116,18 @@ export function getVenuesForSelection() {
 }
 
 export function getSuggestedSessionDefaults() {
+  const now = new Date();
+  const sessionDate = new Date(now);
+  sessionDate.setDate(sessionDate.getDate() + 2);
+  sessionDate.setHours(19, 0, 0, 0);
+
+  const endAt = new Date(sessionDate);
+  endAt.setHours(21, 0, 0, 0);
+
   return {
-    sessionDate: hoursFromNow(48),
-    startAt: hoursFromNow(48),
-    endAt: hoursFromNow(50),
+    sessionDate,
+    startAt: sessionDate,
+    endAt,
     timezone: 'America/New_York' as const,
   };
 }

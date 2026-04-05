@@ -4,9 +4,13 @@ import { seedUsers } from '@/lib/dev/seed-data';
 
 const AUTH_COOKIE = 'shuttleup-auth-user';
 
-export async function getCurrentUser() {
+export async function getCurrentUserId() {
   const cookieStore = await cookies();
-  const userId = cookieStore.get(AUTH_COOKIE)?.value;
+  return cookieStore.get(AUTH_COOKIE)?.value ?? null;
+}
+
+export async function getCurrentUser() {
+  const userId = await getCurrentUserId();
 
   if (!userId) {
     return null;
@@ -29,7 +33,7 @@ export async function signInAsUser(userId: string) {
   const cookieStore = await cookies();
   cookieStore.set(AUTH_COOKIE, userId, {
     path: '/',
-    httpOnly: false,
+    httpOnly: true,
     sameSite: 'lax',
   });
 }

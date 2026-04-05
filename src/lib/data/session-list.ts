@@ -1,26 +1,7 @@
-import Database from 'better-sqlite3';
+import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 
-const dbPath = process.env.DATABASE_URL ?? './local.db';
-
-type SessionSummaryRow = {
-  id: string;
-  title: string;
-  timezone: string;
-  start_at: number;
-  end_at: number;
-  session_date: number;
-  max_players: number;
-  courts_booked: number;
-  cost_per_player: number;
-  waitlist_mode: 'auto_confirm' | 'offer_then_confirm';
-  session_status: 'draft' | 'upcoming' | 'active' | 'completed' | 'cancelled';
-  notes: string | null;
-  venue_name: string | null;
-  venue_address: string | null;
-  confirmed_count: number;
-  waitlist_count: number;
-  confirmed_names: string | null;
-};
+import { db } from '@/db/client';
+import { sessionParticipants, sessions, venues } from '@/db/schema';
 
 export type SessionSummary = {
   id: string;
@@ -39,59 +20,62 @@ export type SessionSummary = {
   venueAddress: string | null;
   confirmedCount: number;
   waitlistCount: number;
+  pendingPromotionCount: number;
   confirmedNames: string[];
 };
 
 export function getSessionSummaries(): SessionSummary[] {
-  const sqlite = new Database(dbPath, { readonly: true });
+  const sessionRows = db
+    .select({
+      id: sessions.id,
+      title: sessions.title,
+      timezone: sessions.timezone,
+      startAt: sessions.startAt,
+      endAt: sessions.endAt,
+      sessionDate: sessions.sessionDate,
+      maxPlayers: sessions.maxPlayers,
+      courtsBooked: sessions.courtsBooked,
+      costPerPlayer: sessions.costPerPlayer,
+      waitlistMode: sessions.waitlistMode,
+      sessionStatus: sessions.sessionStatus,
+      notes: sessions.notes,
+      venueName: venues.name,
+      venueAddress: venues.address,
+    })
+    .from(sessions)
+    .leftJoin(venues, eq(venues.id, sessions.venueId))
+    .orderBy(asc(sessions.startAt))
+    .all();
 
-  const query = sqlite.prepare(`
-    SELECT
-      s.id,
-      s.title,
-      s.timezone,
-      s.start_at,
-      s.end_at,
-      s.session_date,
-      s.max_players,
-      s.courts_booked,
-      s.cost_per_player,
-      s.waitlist_mode,
-      s.session_status,
-      s.notes,
-      v.name AS venue_name,
-      v.address AS venue_address,
-      SUM(CASE WHEN sp.response_status = 'confirmed' THEN 1 ELSE 0 END) AS confirmed_count,
-      SUM(CASE WHEN sp.response_status = 'waitlisted' THEN 1 ELSE 0 END) AS waitlist_count,
-      GROUP_CONCAT(CASE WHEN sp.response_status = 'confirmed' THEN u.full_name END, '||') AS confirmed_names
-    FROM sessions s
-    LEFT JOIN venues v ON v.id = s.venue_id
-    LEFT JOIN session_participants sp ON sp.session_id = s.id
-    LEFT JOIN users u ON u.id = sp.user_id
-    GROUP BY s.id, v.name, v.address
-    ORDER BY s.start_at ASC
-  `);
+  return sessionRows.map((session) => {
+    const participantRows = db
+      .select({
+        fullName: sql<string>`users.full_name`,
+        responseStatus: sessionParticipants.responseStatus,
+      })
+      .from(sessionParticipants)
+      .leftJoin(sql`users`, sql`users.id = ${sessionParticipants.userId}`)
+      .where(
+        and(
+          eq(sessionParticipants.sessionId, session.id),
+          inArray(sessionParticipants.responseStatus, ['confirmed', 'waitlisted', 'promoted_pending'])
+        )
+      )
+      .all();
 
-  const rows = query.all() as SessionSummaryRow[];
-  sqlite.close();
+    const confirmedNames = participantRows.filter((row) => row.responseStatus === 'confirmed').map((row) => row.fullName);
+    const confirmedCount = participantRows.filter(
+      (row) => row.responseStatus === 'confirmed' || row.responseStatus === 'promoted_pending'
+    ).length;
+    const waitlistCount = participantRows.filter((row) => row.responseStatus === 'waitlisted').length;
+    const pendingPromotionCount = participantRows.filter((row) => row.responseStatus === 'promoted_pending').length;
 
-  return rows.map((row) => ({
-    id: row.id,
-    title: row.title,
-    timezone: row.timezone,
-    startAt: new Date(row.start_at),
-    endAt: new Date(row.end_at),
-    sessionDate: new Date(row.session_date),
-    maxPlayers: row.max_players,
-    courtsBooked: row.courts_booked,
-    costPerPlayer: row.cost_per_player,
-    waitlistMode: row.waitlist_mode,
-    sessionStatus: row.session_status,
-    notes: row.notes,
-    venueName: row.venue_name,
-    venueAddress: row.venue_address,
-    confirmedCount: Number(row.confirmed_count ?? 0),
-    waitlistCount: Number(row.waitlist_count ?? 0),
-    confirmedNames: row.confirmed_names ? row.confirmed_names.split('||').filter(Boolean) : [],
-  }));
+    return {
+      ...session,
+      confirmedCount,
+      waitlistCount,
+      pendingPromotionCount,
+      confirmedNames,
+    };
+  });
 }
