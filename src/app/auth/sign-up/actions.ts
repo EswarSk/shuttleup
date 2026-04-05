@@ -2,15 +2,15 @@
 
 import { redirect } from 'next/navigation';
 
-import { internalApiJson } from '@/lib/api/client';
+import { internalApiFetch } from '@/lib/api/client';
 
-export async function signUpAction(formData: FormData) {
-  const userId = String(formData.get('userId'));
-
-  const response = await internalApiJson<{ redirectTo: string }>('/api/auth/sign-up', {
+export async function signUpAction() {
+  const response = await internalApiFetch('/api/auth/sign-up', {
     method: 'POST',
-    body: JSON.stringify({ userId }),
+    body: JSON.stringify({}),
   });
 
-  redirect(response.redirectTo);
+  const payload = (await response.json()) as { error?: { message?: string } };
+
+  redirect(`/auth/sign-up?notice=${encodeURIComponent(payload.error?.message ?? 'Sign up is unavailable in test mode.')}`);
 }

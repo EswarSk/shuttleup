@@ -1,17 +1,34 @@
 import { NextResponse } from 'next/server';
 
 import { signInAsUser } from '@/lib/auth/session';
-import { seedUsers } from '@/lib/dev/seed-data';
+import { seedCredentials } from '@/lib/dev/seed-data';
 
 export async function POST(request: Request) {
-  const body = (await request.json()) as { userId?: string };
-  const user = seedUsers.find((candidate) => candidate.id === body.userId);
+  const body = (await request.json()) as { email?: string; password?: string };
+  const email = String(body.email || '').trim().toLowerCase();
+  const password = String(body.password || '');
+  const credential = seedCredentials.find((candidate) => candidate.email === email && candidate.password === password);
 
-  if (!user) {
-    return NextResponse.json({ error: 'Invalid user' }, { status: 400 });
+  if (!credential) {
+    return NextResponse.json(
+      {
+        error: {
+          code: 'INVALID_CREDENTIALS',
+          message: 'Invalid email or password.',
+        },
+      },
+      { status: 401 }
+    );
   }
 
-  await signInAsUser(user.id);
+  await signInAsUser(credential.userId);
 
-  return NextResponse.json({ ok: true, userId: user.id, redirectTo: '/app' });
+  return NextResponse.json({
+    data: {
+      userId: credential.userId,
+      next: {
+        onboardingRequired: false,
+      },
+    },
+  });
 }

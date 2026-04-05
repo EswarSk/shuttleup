@@ -9,6 +9,12 @@ type GroupVenueInsert = typeof groupVenues.$inferInsert;
 type SessionInsert = typeof sessions.$inferInsert;
 type SessionParticipantInsert = typeof sessionParticipants.$inferInsert;
 
+export type SeedCredential = {
+  email: string;
+  password: string;
+  userId: string;
+};
+
 function hoursFromNow(hours: number): Date {
   return new Date(Date.now() + hours * 60 * 60 * 1000);
 }
@@ -33,6 +39,13 @@ function nextWeekdayAt(weekday: number, hour: number, minute = 0): Date {
   target.setDate(target.getDate() + deltaDays);
   return target;
 }
+
+export const seedCredentials: SeedCredential[] = [
+  { email: 'eswara@local.test', password: 'password123', userId: 'user-organizer' },
+  { email: 'aaron@local.test', password: 'password123', userId: 'user-aaron' },
+  { email: 'maya@local.test', password: 'password123', userId: 'user-maya' },
+  { email: 'joel@local.test', password: 'password123', userId: 'user-joel' },
+];
 
 const userIds = {
   organizer: 'user-organizer',
