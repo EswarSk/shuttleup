@@ -1,94 +1,125 @@
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, MapPin, Users } from 'lucide-react';
+import { ChevronRight, Clock3, MapPin, Sparkles, Users } from 'lucide-react';
 
 import { AppShell } from '@/components/app-shell/app-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { getSessionSummaries } from '@/lib/data/session-list';
 
-const highlightCards = [
-  {
-    title: 'Find the right run',
-    body: 'Browse open play and ladders without digging through message threads.',
-    icon: CalendarDays,
-  },
-  {
-    title: 'Know the venue',
-    body: 'Timing, court, and location stay attached to every session.',
-    icon: MapPin,
-  },
-  {
-    title: 'See who’s in',
-    body: 'Live lineup and waitlist state make joining feel immediate.',
-    icon: Users,
-  },
-];
+function formatDay(date: Date, timezone: string) {
+  return new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    timeZone: timezone,
+  }).format(date);
+}
+
+function formatTime(date: Date, timezone: string) {
+  return new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: timezone,
+  }).format(date);
+}
 
 export default function AppHomePage() {
+  const sessions = getSessionSummaries();
+  const nextSession = sessions[0] ?? null;
+
   return (
     <AppShell
-      title="Find your next game"
-      subtitle="A player-first ShuttleUp experience focused on discovering sessions, joining quickly, and seeing who’s already playing."
+      title="Good evening"
+      subtitle="Pick a run, see who’s going, and be done in a few taps."
     >
-      <section className="space-y-5">
-        <section className="overflow-hidden rounded-[2.25rem] bg-[linear-gradient(135deg,#111827_0%,#1f2937_45%,#0f766e_100%)] px-6 py-8 text-white shadow-[0_30px_90px_-40px_rgba(15,23,42,0.6)] sm:px-8 sm:py-10">
-          <Badge className="bg-white/12 text-white ring-white/10">Mobile-first beta</Badge>
-          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Join sessions faster than a group chat can fall apart.
-          </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-200 sm:text-base">
-            ShuttleUp should feel light, direct, and social — open the app, find a run, check the lineup, and RSVP in seconds.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button asChild variant="secondary" size="lg">
-              <Link href="/app/sessions">
-                Browse sessions
-                <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="bg-white/10 text-white ring-white/10 hover:bg-white/16">
-              <Link href="/app/profile">View profile</Link>
-            </Button>
+      <section className="space-y-6">
+        {nextSession ? (
+          <section className="overflow-hidden rounded-[2.5rem] bg-[linear-gradient(135deg,#111827_0%,#1f2937_50%,#0f766e_100%)] px-6 py-7 text-white shadow-[0_32px_100px_-44px_rgba(15,23,42,0.68)] sm:px-8 sm:py-8">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge className="bg-white/12 text-white ring-white/10">Up next</Badge>
+              <Badge className="bg-white/12 text-white ring-white/10">{formatDay(nextSession.sessionDate, nextSession.timezone)}</Badge>
+            </div>
+
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{nextSession.title}</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-200">
+              {nextSession.venueName ?? 'Venue TBD'} · {formatTime(nextSession.startAt, nextSession.timezone)} ·{' '}
+              {Math.max(0, nextSession.maxPlayers - nextSession.confirmedCount)} spots left
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild variant="secondary" size="lg">
+                <Link href={`/app/sessions/${nextSession.id}`}>Open session</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="bg-white/10 text-white ring-white/10 hover:bg-white/16">
+                <Link href="/app/sessions">See all sessions</Link>
+              </Button>
+            </div>
+          </section>
+        ) : null}
+
+        <section className="grid gap-3 sm:grid-cols-3">
+          <div className="rounded-[1.75rem] bg-white/78 px-5 py-5 ring-1 ring-slate-200/70 backdrop-blur">
+            <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
+              <Clock3 className="size-4 text-emerald-600" />
+              This week
+            </div>
+            <p className="mt-3 text-2xl font-semibold text-slate-950">{sessions.length} sessions</p>
+          </div>
+          <div className="rounded-[1.75rem] bg-white/78 px-5 py-5 ring-1 ring-slate-200/70 backdrop-blur">
+            <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
+              <Users className="size-4 text-emerald-600" />
+              People in
+            </div>
+            <p className="mt-3 text-2xl font-semibold text-slate-950">{sessions.reduce((sum, session) => sum + session.confirmedCount, 0)}</p>
+          </div>
+          <div className="rounded-[1.75rem] bg-white/78 px-5 py-5 ring-1 ring-slate-200/70 backdrop-blur">
+            <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
+              <Sparkles className="size-4 text-emerald-600" />
+              Waitlist
+            </div>
+            <p className="mt-3 text-2xl font-semibold text-slate-950">{sessions.reduce((sum, session) => sum + session.waitlistCount, 0)}</p>
           </div>
         </section>
 
-        <section className="grid gap-4 md:grid-cols-3">
-          {highlightCards.map((card) => {
-            const Icon = card.icon;
-            return (
-              <Card key={card.title} className="bg-white/72 ring-1 ring-slate-200/70">
-                <CardContent className="p-5">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                    <Icon className="size-5" />
+        <section className="space-y-3">
+          <div className="flex items-center justify-between px-1">
+            <h3 className="text-lg font-semibold text-slate-950">Coming up</h3>
+            <Link href="/app/sessions" className="inline-flex items-center gap-1 text-sm font-medium text-emerald-700">
+              View all
+              <ChevronRight className="size-4" />
+            </Link>
+          </div>
+
+          <div className="space-y-3">
+            {sessions.slice(0, 3).map((session) => (
+              <Link
+                key={session.id}
+                href={`/app/sessions/${session.id}`}
+                className="block rounded-[2rem] bg-white/80 px-5 py-5 ring-1 ring-slate-200/70 transition hover:bg-white/92"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-950">{session.title}</p>
+                    <p className="mt-1 text-sm text-slate-500">{formatDay(session.sessionDate, session.timezone)}</p>
+                  </div>
+                  <Badge className="bg-emerald-50 text-emerald-700 ring-emerald-100">
+                    {Math.max(0, session.maxPlayers - session.confirmedCount)} spots left
+                  </Badge>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-600">
+                  <span className="inline-flex items-center gap-2">
+                    <Clock3 className="size-4 text-slate-400" />
+                    {formatTime(session.startAt, session.timezone)}
                   </span>
-                  <h3 className="mt-4 text-lg font-semibold text-slate-950">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-600">{card.body}</p>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </section>
-
-        <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-          <Card className="bg-white/72 ring-1 ring-slate-200/70">
-            <CardContent className="p-6">
-              <p className="text-sm leading-7 text-slate-600">
-                The core loop is simple: discover a session, open it, see whether it fits, and join without friction.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white/72 ring-1 ring-slate-200/70">
-            <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-sm font-medium text-slate-950">Best place to test next</p>
-                <p className="mt-1 text-sm leading-6 text-slate-600">Open Discover and jump into a session detail screen.</p>
-              </div>
-              <Button asChild size="lg">
-                <Link href="/app/sessions">Go to Discover</Link>
-              </Button>
-            </CardContent>
-          </Card>
+                  <span className="inline-flex items-center gap-2">
+                    <MapPin className="size-4 text-slate-400" />
+                    {session.venueName ?? 'Venue TBD'}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
       </section>
     </AppShell>

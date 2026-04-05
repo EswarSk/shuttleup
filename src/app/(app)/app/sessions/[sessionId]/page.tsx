@@ -46,50 +46,46 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
   return (
     <AppShell
       title={session.title}
-      subtitle="See the essentials quickly: where it is, when it starts, whether there’s room, and who’s already in."
+      subtitle="Everything you need to decide quickly: time, place, lineup, and whether there’s room."
     >
       <section className="space-y-5">
-        <section className="overflow-hidden rounded-[2.25rem] bg-[linear-gradient(135deg,#111827_0%,#1f2937_40%,#0f766e_100%)] px-6 py-7 text-white shadow-[0_30px_100px_-45px_rgba(15,23,42,0.68)] sm:px-8 sm:py-8">
+        <section className="overflow-hidden rounded-[2.6rem] bg-[linear-gradient(135deg,#111827_0%,#1f2937_42%,#0f766e_100%)] px-6 py-7 text-white shadow-[0_32px_100px_-44px_rgba(15,23,42,0.68)] sm:px-8 sm:py-8">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="bg-white/10 text-white ring-white/10">{formatDate(session.sessionDate, session.timezone)}</Badge>
-            <Badge className="bg-white/10 text-white ring-white/10">
+            <Badge className="bg-white/12 text-white ring-white/10">{formatDate(session.sessionDate, session.timezone)}</Badge>
+            <Badge className="bg-white/12 text-white ring-white/10">
               {spotsLeft > 0 ? `${spotsLeft} spots left` : `${session.waitlisted.length > 0 ? 'Waitlist open' : 'Full'}`}
             </Badge>
           </div>
 
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{session.title}</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-200">{session.notes ?? 'Open the session, check the lineup, and join if there’s room.'}</p>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-[1.5rem] bg-white/10 p-4 backdrop-blur-xl">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-300">
-                <Clock3 className="size-4" />
-                Time
-              </div>
-              <p className="mt-3 text-sm font-semibold text-white">
-                {formatTime(session.startAt, session.timezone)} – {formatTime(session.endAt, session.timezone)}
-              </p>
-            </div>
-            <div className="rounded-[1.5rem] bg-white/10 p-4 backdrop-blur-xl">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-300">
-                <MapPin className="size-4" />
-                Venue
-              </div>
-              <p className="mt-3 text-sm font-semibold text-white">{session.venueName ?? 'Venue TBD'}</p>
-              <p className="mt-1 text-xs text-slate-300">{session.venueAddress ?? 'Address not set'}</p>
-            </div>
-            <div className="rounded-[1.5rem] bg-white/10 p-4 backdrop-blur-xl">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-300">
-                <Users className="size-4" />
-                Players
-              </div>
-              <p className="mt-3 text-sm font-semibold text-white">{session.confirmed.length}/{session.maxPlayers} joined</p>
-              <p className="mt-1 text-xs text-slate-300">{session.waitlisted.length} waiting · {formatCurrency(session.costPerPlayer)}</p>
-            </div>
+          <div className="mt-5 flex flex-wrap gap-4 text-sm text-slate-200">
+            <span className="inline-flex items-center gap-2">
+              <Clock3 className="size-4" />
+              {formatTime(session.startAt, session.timezone)} – {formatTime(session.endAt, session.timezone)}
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="size-4" />
+              {session.venueName ?? 'Venue TBD'}
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Users className="size-4" />
+              {session.confirmed.length}/{session.maxPlayers} going · {formatCurrency(session.costPerPlayer)}
+            </span>
+          </div>
+
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-200">{session.notes ?? 'Open the session, check the lineup, and join if it fits.'}</p>
+
+          <div className="mt-6 rounded-[2rem] bg-white/10 p-3 backdrop-blur-xl">
+            <SessionActionPanel
+              session={session}
+              currentUserId={currentUserId}
+              currentUserName={demoUsers.find((user) => user.id === currentUserId)?.fullName ?? 'Demo user'}
+            />
           </div>
         </section>
 
-        <section className="grid gap-4 xl:grid-cols-[1.12fr_0.88fr]">
+        <section className="grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-4">
             <div className="flex flex-wrap gap-2 px-1">
               <Badge className="bg-white/80 text-slate-700 ring-slate-200/80">
@@ -98,7 +94,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
               <Badge className="bg-white/80 text-slate-700 ring-slate-200/80">{session.courtsBooked} courts booked</Badge>
             </div>
 
-            <SessionParticipantList title="Players in" emptyText="No one has joined yet." participants={session.confirmed} />
+            <SessionParticipantList title="Going" emptyText="No one has joined yet." participants={session.confirmed} />
 
             <SessionParticipantList
               title="Waitlist"
@@ -113,11 +109,11 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
           <div className="space-y-4">
             <DemoUserSwitcher currentUserId={currentUserId} users={demoUsers} />
 
-            <SessionActionPanel
-              session={session}
-              currentUserId={currentUserId}
-              currentUserName={demoUsers.find((user) => user.id === currentUserId)?.fullName ?? 'Demo user'}
-            />
+            <section className="rounded-[2.2rem] bg-white/80 px-5 py-5 ring-1 ring-slate-200/70">
+              <h3 className="text-lg font-semibold text-slate-950">Venue</h3>
+              <p className="mt-3 text-sm font-medium text-slate-900">{session.venueName ?? 'Venue TBD'}</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">{session.venueAddress ?? 'Address not set'}</p>
+            </section>
 
             <SessionParticipantList
               title="Recent changes"

@@ -19,6 +19,7 @@ type SessionSummaryRow = {
   venue_address: string | null;
   confirmed_count: number;
   waitlist_count: number;
+  confirmed_names: string | null;
 };
 
 export type SessionSummary = {
@@ -38,6 +39,7 @@ export type SessionSummary = {
   venueAddress: string | null;
   confirmedCount: number;
   waitlistCount: number;
+  confirmedNames: string[];
 };
 
 export function getSessionSummaries(): SessionSummary[] {
@@ -60,10 +62,12 @@ export function getSessionSummaries(): SessionSummary[] {
       v.name AS venue_name,
       v.address AS venue_address,
       SUM(CASE WHEN sp.response_status = 'confirmed' THEN 1 ELSE 0 END) AS confirmed_count,
-      SUM(CASE WHEN sp.response_status = 'waitlisted' THEN 1 ELSE 0 END) AS waitlist_count
+      SUM(CASE WHEN sp.response_status = 'waitlisted' THEN 1 ELSE 0 END) AS waitlist_count,
+      GROUP_CONCAT(CASE WHEN sp.response_status = 'confirmed' THEN u.full_name END, '||') AS confirmed_names
     FROM sessions s
     LEFT JOIN venues v ON v.id = s.venue_id
     LEFT JOIN session_participants sp ON sp.session_id = s.id
+    LEFT JOIN users u ON u.id = sp.user_id
     GROUP BY s.id, v.name, v.address
     ORDER BY s.start_at ASC
   `);
@@ -88,5 +92,6 @@ export function getSessionSummaries(): SessionSummary[] {
     venueAddress: row.venue_address,
     confirmedCount: Number(row.confirmed_count ?? 0),
     waitlistCount: Number(row.waitlist_count ?? 0),
+    confirmedNames: row.confirmed_names ? row.confirmed_names.split('||').filter(Boolean) : [],
   }));
 }

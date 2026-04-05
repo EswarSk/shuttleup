@@ -1,62 +1,39 @@
-import { Award, CalendarHeart, MapPin } from 'lucide-react';
-
 import { AppShell } from '@/components/app-shell/app-shell';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
 
-const profileSections = [
-  {
-    title: 'Your game',
-    body: 'Skill level and preferred session types should help match you into the right runs.',
-    icon: Award,
-  },
-  {
-    title: 'Your rhythm',
-    body: 'Availability and attendance patterns should make joining feel almost automatic.',
-    icon: CalendarHeart,
-  },
-  {
-    title: 'Your places',
-    body: 'Favorite venues and travel radius should shape what shows up first.',
-    icon: MapPin,
-  },
-];
+const preferences = ['Weeknight doubles', 'Intermediate+', 'Indoor courts', 'Boston / Cambridge'];
 
 export default function ProfilePage() {
   return (
     <AppShell
-      title="Your profile"
-      subtitle="A player-facing profile that should eventually personalize session discovery and make joining easier."
+      title="Profile"
+      subtitle="Your badminton identity, preferences, and session fit should live here."
     >
       <section className="space-y-5">
-        <section className="rounded-[2.25rem] bg-white/74 px-6 py-7 shadow-[0_24px_70px_-38px_rgba(15,23,42,0.25)] ring-1 ring-slate-200/70 sm:px-8">
+        <section className="rounded-[2.5rem] bg-white/82 px-6 py-7 ring-1 ring-slate-200/70 shadow-[0_20px_60px_-38px_rgba(15,23,42,0.22)] sm:px-8">
           <div className="flex items-start gap-4">
-            <div className="flex size-16 items-center justify-center rounded-full bg-slate-950 text-xl font-semibold text-white">ED</div>
+            <div className="flex size-18 items-center justify-center rounded-full bg-slate-950 text-2xl font-semibold text-white">ED</div>
             <div>
-              <Badge className="bg-emerald-50 text-emerald-700 ring-emerald-100">Demo player</Badge>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">Eswara Demo</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-slate-950">Eswara Demo</h2>
               <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600">
-                This should feel personal, calm, and easy to scan — more like a messaging profile than a settings console.
+                This should feel personal and simple — more like a profile in a social app than a settings panel.
               </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {preferences.map((item) => (
+                  <Badge key={item} className="bg-emerald-50 text-emerald-700 ring-emerald-100">
+                    {item}
+                  </Badge>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="grid gap-4 md:grid-cols-3">
-          {profileSections.map((section) => {
-            const Icon = section.icon;
-            return (
-              <Card key={section.title} className="bg-white/72 ring-1 ring-slate-200/70">
-                <CardContent className="p-5">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                    <Icon className="size-5" />
-                  </span>
-                  <h3 className="mt-4 text-lg font-semibold text-slate-950">{section.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-600">{section.body}</p>
-                </CardContent>
-              </Card>
-            );
-          })}
+        <section className="rounded-[2.2rem] bg-white/78 px-5 py-5 ring-1 ring-slate-200/70">
+          <h3 className="text-lg font-semibold text-slate-950">What belongs here next</h3>
+          <p className="mt-3 text-sm leading-7 text-slate-600">
+            Attendance history, usual venues, skill calibration, and a friendlier sense of who you are as a player.
+          </p>
         </section>
       </section>
     </AppShell>
