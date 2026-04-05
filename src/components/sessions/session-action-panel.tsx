@@ -1,7 +1,7 @@
 import { cancelParticipationAction, joinSessionAction } from '@/app/(app)/app/sessions/actions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import type { SessionDetail } from '@/lib/data/session-detail';
 
 function getCurrentUserState(session: SessionDetail, currentUserId: string) {
@@ -22,26 +22,23 @@ export function SessionActionPanel({
   const isJoined = currentUserState?.responseStatus === 'confirmed' || currentUserState?.responseStatus === 'waitlisted';
 
   return (
-    <Card className="overflow-hidden border-slate-200/80 bg-white/95">
-      <CardHeader className="pb-4">
+    <Card className="bg-white/8 text-white ring-1 ring-white/12 backdrop-blur-xl">
+      <CardContent className="p-6">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-slate-500">RSVP as</p>
-            <CardTitle className="mt-2 text-slate-950">{currentUserName}</CardTitle>
+            <p className="text-xs uppercase tracking-[0.2em] text-slate-300">RSVP as</p>
+            <h3 className="mt-2 text-xl font-semibold text-white">{currentUserName}</h3>
           </div>
-          <Badge className="border-slate-200 bg-slate-100 text-slate-700">
+          <Badge className="bg-white/10 text-white ring-white/10">
             {currentUserState ? currentUserState.responseStatus.replace('_', ' ') : 'not joined'}
           </Badge>
         </div>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        <p className="text-sm leading-7 text-slate-600">
-          {currentUserState
-            ? `You’re currently ${currentUserState.responseStatus.replace('_', ' ')} for this session.`
-            : 'You have not joined this session yet.'}
+
+        <p className="mt-4 text-sm leading-7 text-slate-200">
+          {currentUserState ? `You’re currently ${currentUserState.responseStatus.replace('_', ' ')}.` : 'You have not joined this session yet.'}
         </p>
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <form action={joinSessionAction}>
             <input type="hidden" name="sessionId" value={session.id} />
             <Button type="submit" variant="secondary" size="lg" disabled={isJoined} className="w-full">
@@ -51,7 +48,7 @@ export function SessionActionPanel({
 
           <form action={cancelParticipationAction}>
             <input type="hidden" name="sessionId" value={session.id} />
-            <Button type="submit" variant="outline" size="lg" disabled={!isJoined} className="w-full">
+            <Button type="submit" variant="outline" size="lg" disabled={!isJoined} className="w-full bg-white/10 text-white ring-white/10 hover:bg-white/16">
               Leave session
             </Button>
           </form>

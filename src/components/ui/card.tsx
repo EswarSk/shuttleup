@@ -3,7 +3,15 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('rounded-3xl border border-white/10 bg-white/80 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] backdrop-blur', className)} {...props} />;
+  return (
+    <div
+      className={cn(
+        'rounded-[2rem] bg-white/86 shadow-[0_24px_80px_-40px_rgba(15,23,42,0.3)] backdrop-blur-xl',
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {

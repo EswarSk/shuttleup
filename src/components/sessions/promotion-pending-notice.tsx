@@ -1,6 +1,6 @@
 import { BellRing } from 'lucide-react';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import type { SessionParticipantView } from '@/lib/data/session-detail';
 
 export function PromotionPendingNotice({ participants }: { participants: SessionParticipantView[] }) {
@@ -9,22 +9,20 @@ export function PromotionPendingNotice({ participants }: { participants: Session
   }
 
   return (
-    <Card className="border-amber-200 bg-amber-50/95">
-      <CardHeader className="pb-3">
+    <Card className="bg-amber-50/88 ring-1 ring-amber-100">
+      <CardContent className="p-5 sm:p-6">
         <div className="flex items-center gap-3">
-          <span className="rounded-2xl bg-amber-100 p-3 text-amber-700">
+          <span className="flex size-11 items-center justify-center rounded-full bg-amber-100 text-amber-700">
             <BellRing className="size-5" />
           </span>
           <div>
-            <CardTitle className="text-amber-950">Seat offer waiting</CardTitle>
-            <p className="mt-1 text-sm text-amber-800">These players can move in once they confirm.</p>
+            <h3 className="text-lg font-semibold text-amber-950">Seat offer waiting</h3>
+            <p className="text-sm text-amber-800">These players can move in once they confirm.</p>
           </div>
         </div>
-      </CardHeader>
-      <CardContent>
-        <ul className="space-y-2 text-sm leading-7 text-amber-900">
+        <ul className="mt-4 space-y-2 text-sm leading-7 text-amber-900">
           {participants.map((participant) => (
-            <li key={participant.id} className="rounded-2xl border border-amber-200/80 bg-white/80 px-4 py-3">
+            <li key={participant.id} className="rounded-[1.25rem] bg-white/80 px-4 py-3">
               {participant.fullName} has a pending seat offer from the waitlist.
             </li>
           ))}

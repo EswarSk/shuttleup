@@ -1,19 +1,19 @@
 import { Clock3, Medal, UserRound } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import type { SessionParticipantView } from '@/lib/data/session-detail';
 
 function skillTone(skillLevel: SessionParticipantView['skillLevel']) {
   switch (skillLevel) {
     case 'beginner':
-      return 'border-sky-200 bg-sky-50 text-sky-700';
+      return 'bg-sky-50 text-sky-700 ring-sky-100';
     case 'intermediate':
-      return 'border-emerald-200 bg-emerald-50 text-emerald-700';
+      return 'bg-emerald-50 text-emerald-700 ring-emerald-100';
     case 'advanced':
-      return 'border-amber-200 bg-amber-50 text-amber-700';
+      return 'bg-amber-50 text-amber-700 ring-amber-100';
     case 'competitive':
-      return 'border-rose-200 bg-rose-50 text-rose-700';
+      return 'bg-rose-50 text-rose-700 ring-rose-100';
   }
 }
 
@@ -29,25 +29,22 @@ export function SessionParticipantList({
   showWaitlistPosition?: boolean;
 }) {
   return (
-    <Card className="border-slate-200/80 bg-white/95">
-      <CardHeader className="pb-4">
-        <CardTitle>{title}</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <Card className="bg-white/78 ring-1 ring-slate-200/70">
+      <CardContent className="p-5 sm:p-6">
+        <h3 className="text-lg font-semibold text-slate-950">{title}</h3>
+
         {participants.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/80 p-5 text-sm leading-7 text-slate-500">
-            {emptyText}
-          </div>
+          <div className="mt-4 rounded-[1.5rem] bg-slate-50/85 p-5 text-sm leading-7 text-slate-500">{emptyText}</div>
         ) : (
-          <ul className="space-y-3">
+          <ul className="mt-4 space-y-3">
             {participants.map((participant) => (
               <li
                 key={participant.id}
-                className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50/85 p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-[1.5rem] bg-slate-50/88 p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-3">
-                    <span className="flex size-11 items-center justify-center rounded-2xl bg-slate-950 text-sm font-semibold text-white">
+                    <span className="flex size-11 items-center justify-center rounded-full bg-slate-950 text-sm font-semibold text-white">
                       {participant.fullName
                         .split(' ')
                         .map((part) => part[0])
