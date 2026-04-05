@@ -4,23 +4,24 @@ import Link from 'next/link';
 import { AppShell } from '@/components/app-shell/app-shell';
 import { SessionListEmptyState } from '@/components/sessions/session-list-empty-state';
 import { Badge } from '@/components/ui/badge';
-import { getSessionSummaries } from '@/lib/data/session-list';
+import { internalApiJson } from '@/lib/api/client';
+import type { SessionsListResponse } from '@/lib/api/types';
 
-function formatDay(date: Date, timezone: string) {
+function formatDay(date: Date | string, timezone: string) {
   return new Intl.DateTimeFormat('en-US', {
     weekday: 'long',
     month: 'short',
     day: 'numeric',
     timeZone: timezone,
-  }).format(date);
+  }).format(new Date(date));
 }
 
-function formatTime(date: Date, timezone: string) {
+function formatTime(date: Date | string, timezone: string) {
   return new Intl.DateTimeFormat('en-US', {
     hour: 'numeric',
     minute: '2-digit',
     timeZone: timezone,
-  }).format(date);
+  }).format(new Date(date));
 }
 
 function initials(name: string) {
@@ -37,7 +38,7 @@ const avatarTones = ['bg-[#111827]', 'bg-[#0f766e]', 'bg-[#7c3aed]', 'bg-[#db277
 export default async function SessionsPage({ searchParams }: { searchParams?: Promise<{ notice?: string }> }) {
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const notice = resolvedSearchParams?.notice;
-  const sessions = getSessionSummaries();
+  const { sessions } = await internalApiJson<SessionsListResponse>('/api/sessions/list');
 
   return (
     <AppShell title="Discover" subtitle="Find the right session, see the vibe instantly, and join without friction.">

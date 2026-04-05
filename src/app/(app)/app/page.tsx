@@ -4,23 +4,24 @@ import Link from 'next/link';
 import { AppShell } from '@/components/app-shell/app-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { getSessionSummaries } from '@/lib/data/session-list';
+import { internalApiJson } from '@/lib/api/client';
+import type { SessionsListResponse } from '@/lib/api/types';
 
-function formatDay(date: Date, timezone: string) {
+function formatDay(date: Date | string, timezone: string) {
   return new Intl.DateTimeFormat('en-US', {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
     timeZone: timezone,
-  }).format(date);
+  }).format(new Date(date));
 }
 
-function formatTime(date: Date, timezone: string) {
+function formatTime(date: Date | string, timezone: string) {
   return new Intl.DateTimeFormat('en-US', {
     hour: 'numeric',
     minute: '2-digit',
     timeZone: timezone,
-  }).format(date);
+  }).format(new Date(date));
 }
 
 function initials(name: string) {
@@ -32,7 +33,7 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-function getHomeTitle(nextSession: ReturnType<typeof getSessionSummaries>[number] | null) {
+function getHomeTitle(nextSession: SessionsListResponse['sessions'][number] | null) {
   if (!nextSession) {
     return 'Your next run';
   }
@@ -42,8 +43,8 @@ function getHomeTitle(nextSession: ReturnType<typeof getSessionSummaries>[number
 
 const avatarTones = ['bg-[#111827]', 'bg-[#0f766e]', 'bg-[#7c3aed]', 'bg-[#db2777]'];
 
-export default function AppHomePage() {
-  const sessions = getSessionSummaries();
+export default async function AppHomePage() {
+  const { sessions } = await internalApiJson<SessionsListResponse>('/api/sessions/list');
   const nextSession = sessions[0] ?? null;
 
   return (

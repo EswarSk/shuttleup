@@ -1,10 +1,9 @@
 import { redirect } from 'next/navigation';
 
-
 import { AppShell } from '@/components/app-shell/app-shell';
 import { Badge } from '@/components/ui/badge';
-import { getCurrentUser } from '@/lib/auth/session';
-import { initializeLocalAppState } from '@/lib/dev/local-app-store';
+import { internalApiFetch } from '@/lib/api/client';
+import type { CurrentUserResponse } from '@/lib/api/types';
 
 import { saveProfileAction } from './actions';
 
@@ -13,14 +12,19 @@ function buildProfileChips(skillLevel: string) {
 }
 
 export default async function ProfilePage({ searchParams }: { searchParams?: Promise<{ notice?: string }> }) {
-  initializeLocalAppState();
-  const user = await getCurrentUser();
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const notice = resolvedSearchParams?.notice;
+  const response = await internalApiFetch('/api/profile/me');
 
-  if (!user) {
+  if (response.status === 401) {
     redirect('/auth/sign-in');
   }
+
+  if (!response.ok) {
+    throw new Error('Unable to load profile');
+  }
+
+  const { user } = (await response.json()) as CurrentUserResponse;
 
   const initials = user.fullName
     .split(' ')

@@ -7,24 +7,25 @@ import { PromotionPendingNotice } from '@/components/sessions/promotion-pending-
 import { SessionActionPanel } from '@/components/sessions/session-action-panel';
 import { SessionParticipantList } from '@/components/sessions/session-participant-list';
 import { Badge } from '@/components/ui/badge';
-import { getSessionDetail } from '@/lib/data/session-detail';
+import { internalApiFetch, internalApiJson } from '@/lib/api/client';
+import type { SessionDetailResponse } from '@/lib/api/types';
 import { getCurrentDemoUserId, getDemoUserOptions } from '@/lib/dev/current-user';
 
-function formatDate(date: Date, timezone: string) {
+function formatDate(date: Date | string, timezone: string) {
   return new Intl.DateTimeFormat('en-US', {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
     timeZone: timezone,
-  }).format(date);
+  }).format(new Date(date));
 }
 
-function formatTime(date: Date, timezone: string) {
+function formatTime(date: Date | string, timezone: string) {
   return new Intl.DateTimeFormat('en-US', {
     hour: 'numeric',
     minute: '2-digit',
     timeZone: timezone,
-  }).format(date);
+  }).format(new Date(date));
 }
 
 function formatCurrency(amount: number) {
@@ -47,12 +48,18 @@ export default async function SessionDetailPage({
     redirect('/auth/sign-in');
   }
 
-  const demoUsers = getDemoUserOptions();
-  const session = getSessionDetail(sessionId);
+  const response = await internalApiFetch(`/api/sessions/${sessionId}`);
 
-  if (!session) {
+  if (response.status === 404) {
     notFound();
   }
+
+  if (!response.ok) {
+    throw new Error('Unable to load session detail');
+  }
+
+  const { session } = (await response.json()) as SessionDetailResponse;
+  const demoUsers = getDemoUserOptions();
 
   const currentUserPromotionPending = session.promotionPending.some((participant) => participant.userId === currentUserId);
   const spotsLeft = Math.max(0, session.maxPlayers - session.confirmed.length - session.promotionPending.length);
