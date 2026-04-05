@@ -31,28 +31,30 @@ function initials(name: string) {
     .toUpperCase();
 }
 
+const avatarTones = ['bg-[#111827]', 'bg-[#0f766e]', 'bg-[#7c3aed]', 'bg-[#db2777]'];
+
 export default function SessionsPage() {
   const sessions = getSessionSummaries();
 
   return (
     <AppShell
       title="Discover"
-      subtitle="Find the right session, check who’s in, and join without friction."
+      subtitle="Find the right session, see the vibe instantly, and join without friction."
     >
       <section className="space-y-4">
         {sessions.map((session) => {
           const spotsLeft = Math.max(0, session.maxPlayers - session.confirmedCount);
-          const previewNames = session.confirmedNames.slice(0, 3);
+          const previewNames = session.confirmedNames.slice(0, 4);
 
           return (
             <Link
               key={session.id}
               href={`/app/sessions/${session.id}`}
-              className="block rounded-[2.2rem] bg-white/82 px-5 py-5 shadow-[0_18px_50px_-36px_rgba(15,23,42,0.25)] ring-1 ring-slate-200/70 transition hover:bg-white/92"
+              className="block overflow-hidden rounded-[2.6rem] bg-white/86 px-5 py-5 shadow-[0_24px_90px_-48px_rgba(15,23,42,0.34)] ring-1 ring-slate-200/75 transition duration-200 hover:-translate-y-0.5 hover:bg-white/94 sm:px-6 sm:py-6"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-lg font-semibold text-slate-950">{session.title}</p>
+                  <p className="text-xl font-semibold tracking-tight text-slate-950">{session.title}</p>
                   <p className="mt-1 text-sm text-slate-500">{formatDay(session.sessionDate, session.timezone)}</p>
                 </div>
                 <Badge className={spotsLeft > 0 ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-amber-50 text-amber-700 ring-amber-100'}>
@@ -60,41 +62,50 @@ export default function SessionsPage() {
                 </Badge>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-600">
-                <span className="inline-flex items-center gap-2">
-                  <Clock3 className="size-4 text-slate-400" />
-                  {formatTime(session.startAt, session.timezone)}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <MapPin className="size-4 text-slate-400" />
-                  {session.venueName ?? 'Venue TBD'}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Users className="size-4 text-slate-400" />
-                  {session.confirmedCount}/{session.maxPlayers} going
-                </span>
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                <div className="rounded-[1.8rem] bg-slate-50/95 p-4">
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
+                    <Clock3 className="size-4" />
+                    Time
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-950">{formatTime(session.startAt, session.timezone)}</p>
+                </div>
+                <div className="rounded-[1.8rem] bg-slate-50/95 p-4">
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
+                    <MapPin className="size-4" />
+                    Venue
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-950">{session.venueName ?? 'Venue TBD'}</p>
+                </div>
+                <div className="rounded-[1.8rem] bg-slate-50/95 p-4">
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
+                    <Users className="size-4" />
+                    Going
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-slate-950">{session.confirmedCount}/{session.maxPlayers} players</p>
+                </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between gap-4">
+              <div className="mt-6 flex items-center justify-between gap-4">
                 <div className="flex -space-x-2">
                   {previewNames.map((name, index) => (
                     <div
                       key={`${session.id}-${name}`}
-                      className="flex size-10 items-center justify-center rounded-full border-2 border-white bg-slate-900 text-xs font-semibold text-white"
-                      style={{ zIndex: previewNames.length - index }}
+                      className={`flex size-11 items-center justify-center rounded-full border-2 border-white text-xs font-semibold text-white ${avatarTones[index % avatarTones.length]}`}
                       title={name}
+                      style={{ zIndex: previewNames.length - index }}
                     >
                       {initials(name)}
                     </div>
                   ))}
                   {session.confirmedCount > previewNames.length ? (
-                    <div className="flex size-10 items-center justify-center rounded-full border-2 border-white bg-slate-200 text-xs font-semibold text-slate-700">
+                    <div className="flex size-11 items-center justify-center rounded-full border-2 border-white bg-slate-200 text-xs font-semibold text-slate-700">
                       +{session.confirmedCount - previewNames.length}
                     </div>
                   ) : null}
                 </div>
 
-                <p className="text-sm text-slate-500">{session.waitlistCount > 0 ? `${session.waitlistCount} waiting` : 'No waitlist yet'}</p>
+                <p className="text-sm text-slate-500">{session.waitlistCount > 0 ? `${session.waitlistCount} on waitlist` : 'No waitlist'}</p>
               </div>
             </Link>
           );
