@@ -1,8 +1,9 @@
 import Link from 'next/link';
 
+import { seedUsers } from '@/lib/dev/seed-data';
+
 import { signInAction } from './actions';
 
-import { seedUsers } from '@/lib/dev/seed-data';
 
 export default function SignInPage() {
   return (

@@ -1,19 +1,22 @@
 import { redirect } from 'next/navigation';
 
-import { saveProfileAction } from './actions';
 
 import { AppShell } from '@/components/app-shell/app-shell';
 import { Badge } from '@/components/ui/badge';
 import { getCurrentUser } from '@/lib/auth/session';
 import { initializeLocalAppState } from '@/lib/dev/local-app-store';
 
+import { saveProfileAction } from './actions';
+
 function buildProfileChips(skillLevel: string) {
   return ['Ready for discovery', skillLevel.charAt(0).toUpperCase() + skillLevel.slice(1), 'Indoor sessions'];
 }
 
-export default async function ProfilePage() {
+export default async function ProfilePage({ searchParams }: { searchParams?: Promise<{ notice?: string }> }) {
   initializeLocalAppState();
   const user = await getCurrentUser();
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const notice = resolvedSearchParams?.notice;
 
   if (!user) {
     redirect('/auth/sign-in');
@@ -31,6 +34,12 @@ export default async function ProfilePage() {
   return (
     <AppShell title="Profile" subtitle="Keep your player card current so the right sessions feel easy to spot.">
       <section className="space-y-5">
+        {notice ? (
+          <section className="rounded-[2rem] bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-900 ring-1 ring-emerald-100">
+            {notice}
+          </section>
+        ) : null}
+
         <section className="rounded-[2.5rem] bg-white/82 px-6 py-7 ring-1 ring-slate-200/70 shadow-[0_20px_60px_-38px_rgba(15,23,42,0.22)] sm:px-8">
           <div className="flex items-start gap-4">
             <div className="flex size-18 items-center justify-center rounded-full bg-slate-950 text-2xl font-semibold text-white">{initials}</div>

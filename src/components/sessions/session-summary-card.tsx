@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { ArrowRight, Clock3, MapPin, Users } from 'lucide-react';
+import Link from 'next/link';
 
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
 import { demoUserCookieName, getCurrentDemoUserId } from '@/lib/dev/current-user';
 import { acceptPromotion, cancelParticipation, joinSession } from '@/lib/roster/service';
@@ -22,6 +23,7 @@ export async function joinSessionAction(formData: FormData) {
   });
 
   revalidateSessionViews(sessionId);
+  redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('You joined the session.')}`);
 }
 
 export async function cancelParticipationAction(formData: FormData) {
@@ -34,6 +36,7 @@ export async function cancelParticipationAction(formData: FormData) {
   });
 
   revalidateSessionViews(sessionId);
+  redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('Your RSVP was removed.')}`);
 }
 
 export async function acceptPromotionAction(formData: FormData) {
@@ -46,6 +49,7 @@ export async function acceptPromotionAction(formData: FormData) {
   });
 
   revalidateSessionViews(sessionId);
+  redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('Seat accepted. You are confirmed.')}`);
 }
 
 export async function declinePromotionAction(formData: FormData) {
@@ -58,10 +62,12 @@ export async function declinePromotionAction(formData: FormData) {
   });
 
   revalidateSessionViews(sessionId);
+  redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('You passed on the offered seat.')}`);
 }
 
 export async function setDemoUserAction(formData: FormData) {
   const userId = String(formData.get('userId'));
+  const sessionId = String(formData.get('sessionId') || '');
   const cookieStore = await cookies();
 
   cookieStore.set(demoUserCookieName, userId, {
@@ -72,4 +78,11 @@ export async function setDemoUserAction(formData: FormData) {
 
   revalidatePath('/app');
   revalidatePath('/app/sessions');
+
+  if (sessionId) {
+    revalidatePath(`/app/sessions/${sessionId}`);
+    redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('Switched demo player.')}`);
+  }
+
+  redirect('/app/sessions?notice=' + encodeURIComponent('Switched demo player.'));
 }

@@ -1,5 +1,5 @@
-import { notFound } from 'next/navigation';
 import { Clock3, MapPin, Users } from 'lucide-react';
+import { notFound } from 'next/navigation';
 
 import { AppShell } from '@/components/app-shell/app-shell';
 import { DemoUserSwitcher } from '@/components/sessions/demo-user-switcher';
@@ -31,8 +31,16 @@ function formatCurrency(amount: number) {
   return amount === 0 ? 'Free' : `$${amount.toFixed(0)}`;
 }
 
-export default async function SessionDetailPage({ params }: { params: Promise<{ sessionId: string }> }) {
+export default async function SessionDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ sessionId: string }>;
+  searchParams?: Promise<{ notice?: string }>;
+}) {
   const { sessionId } = await params;
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const notice = resolvedSearchParams?.notice;
   const currentUserId = await getCurrentDemoUserId();
   const demoUsers = getDemoUserOptions();
   const session = getSessionDetail(sessionId);
@@ -54,6 +62,12 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
   return (
     <AppShell title={session.title} subtitle="Time, place, lineup, and RSVP — all in one smooth decision screen.">
       <section className="space-y-5">
+        {notice ? (
+          <section className="rounded-[2rem] bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-900 ring-1 ring-emerald-100">
+            {notice}
+          </section>
+        ) : null}
+
         <section className="overflow-hidden rounded-[2.8rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_40%,#0f766e_100%)] px-6 py-7 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.85)] sm:px-8 sm:py-9">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="bg-white/12 text-white ring-white/10">{formatDate(session.sessionDate, session.timezone)}</Badge>
@@ -112,7 +126,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
           </div>
 
           <div className="space-y-4">
-            <DemoUserSwitcher currentUserId={currentUserId} users={demoUsers} />
+            <DemoUserSwitcher currentUserId={currentUserId} users={demoUsers} sessionId={session.id} />
 
             <section className="rounded-[2.4rem] bg-white/84 p-6 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl">
               <h3 className="text-lg font-semibold tracking-tight text-slate-950">Venue</h3>

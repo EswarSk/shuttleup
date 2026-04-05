@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { ChevronRight, Clock3, MapPin, Sparkles, Users } from 'lucide-react';
+import Link from 'next/link';
 
 import { AppShell } from '@/components/app-shell/app-shell';
 import { Badge } from '@/components/ui/badge';

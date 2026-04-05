@@ -12,12 +12,16 @@ export async function saveProfileAction(formData: FormData) {
     redirect('/auth/sign-in');
   }
 
-  const fullName = String(formData.get('fullName') || user.fullName);
+  const fullName = String(formData.get('fullName') || user.fullName).trim();
   const skillLevel = String(formData.get('skillLevel') || user.skillLevel) as
     | 'beginner'
     | 'intermediate'
     | 'advanced'
     | 'competitive';
+
+  if (!fullName) {
+    redirect('/app/profile?notice=' + encodeURIComponent('Full name cannot be empty.'));
+  }
 
   updateLocalProfile({
     userId: user.id,
@@ -25,5 +29,5 @@ export async function saveProfileAction(formData: FormData) {
     skillLevel,
   });
 
-  redirect('/app/profile');
+  redirect('/app/profile?notice=' + encodeURIComponent('Profile updated.'));
 }

@@ -1,9 +1,9 @@
 'use client';
 
+import { CirclePlus, Home, Search, UserRound } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { CirclePlus, Home, Search, UserRound } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';

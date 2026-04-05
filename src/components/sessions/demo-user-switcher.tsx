@@ -7,9 +7,11 @@ import { Select } from '@/components/ui/select';
 export function DemoUserSwitcher({
   currentUserId,
   users,
+  sessionId,
 }: {
   currentUserId: string;
   users: { id: string; fullName: string }[];
+  sessionId: string;
 }) {
   return (
     <section className="rounded-[2.2rem] bg-white/80 px-5 py-5 ring-1 ring-slate-200/70">
@@ -19,11 +21,12 @@ export function DemoUserSwitcher({
         </span>
         <div>
           <h3 className="text-base font-semibold text-slate-950">Switch player</h3>
-          <p className="text-sm text-slate-600">See how the session feels for someone else.</p>
+          <p className="text-sm text-slate-600">Review the session from another player’s perspective.</p>
         </div>
       </div>
 
       <form action={setDemoUserAction} className="mt-4 flex flex-col gap-3 sm:flex-row">
+        <input type="hidden" name="sessionId" value={sessionId} />
         <Select id="demo-user-select" name="userId" defaultValue={currentUserId} className="flex-1 rounded-full bg-white/90">
           {users.map((user) => (
             <option key={user.id} value={user.id}>
