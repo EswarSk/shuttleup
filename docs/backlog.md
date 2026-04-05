@@ -10,11 +10,16 @@ This is the task-level source of truth for delivery status.
 - `deferred`
 
 ## Current focus queue
-- **T-081** Add join/cancel UI interaction test — `todo`
-- **T-082** Define organizer override sub-backlog — `todo`
-- **T-083** Define recurring template generation sub-backlog — `todo`
-- **T-084** Define attendance/check-in sub-backlog — `todo`
-- **T-085** Define payment boundary sub-backlog — `todo`
+- **T-086** Unify auth identity and RSVP actor model — `in_progress`
+- **T-087** Replace raw SQLite read layer with shared Drizzle-backed query layer — `todo`
+- **T-088** Fix session summary correctness for promoted-pending capacity states — `todo`
+- **T-089** Remove route-dependent local app initialization side effects — `todo`
+- **T-090** Add schema-based form validation for auth/profile/session actions — `todo`
+- **T-091** Add interaction test coverage for RSVP and notices — `todo`
+- **T-092** Hide internal demo switching from primary production UX path — `todo`
+- **T-093** Improve discovery usefulness with grouping/filter-ready summary structure — `todo`
+- **T-094** Tighten auth cookie safety for non-demo production path — `todo`
+- **T-095** Define production transition architecture (auth, data, caching) — `todo`
 
 ## Recently completed
 - **T-061** Add empty-state component for no sessions — `done`
@@ -22,6 +27,7 @@ This is the task-level source of truth for delivery status.
 - **T-075** Render promotion pending state in UI — `done`
 - **T-079** Add session list rendering test — `done`
 - **T-080** Add session detail rendering test — `done`
+- **T-081** Add join/cancel UI interaction test — `done`
 
 ## Delivery rule
 Every new piece of work should be broken into the smallest practical independently completable unit.
@@ -84,10 +90,16 @@ Every new piece of work should be broken into the smallest practical independent
 ### Tests
 - **T-079** Add session list rendering test — `done`
 - **T-080** Add session detail rendering test — `done`
-- **T-081** Add join/cancel UI interaction test — `todo`
+- **T-081** Add join/cancel UI interaction test — `done`
 
-### Planning follow-ups
-- **T-082** Define organizer override sub-backlog — `todo`
-- **T-083** Define recurring template generation sub-backlog — `todo`
-- **T-084** Define attendance/check-in sub-backlog — `todo`
-- **T-085** Define payment boundary sub-backlog — `todo`
+### Production hardening
+- **T-086** Unify auth identity and RSVP actor model — `in_progress`
+- **T-087** Replace raw SQLite read layer with shared Drizzle-backed query layer — `todo`
+- **T-088** Fix session summary correctness for promoted-pending capacity states — `todo`
+- **T-089** Remove route-dependent local app initialization side effects — `todo`
+- **T-090** Add schema-based form validation for auth/profile/session actions — `todo`
+- **T-091** Add interaction test coverage for RSVP and notices — `todo`
+- **T-092** Hide internal demo switching from primary production UX path — `todo`
+- **T-093** Improve discovery usefulness with grouping/filter-ready summary structure — `todo`
+- **T-094** Tighten auth cookie safety for non-demo production path — `todo`
+- **T-095** Define production transition architecture (auth, data, caching) — `todo`
