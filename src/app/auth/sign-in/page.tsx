@@ -1,8 +1,9 @@
 import Link from 'next/link';
 
+import { seedCredentials } from '@/lib/dev/seed-data';
+
 import { signInAction } from './actions';
 
-import { seedCredentials } from '@/lib/dev/seed-data';
 
 export default async function SignInPage({ searchParams }: { searchParams?: Promise<{ notice?: string }> }) {
   const resolvedSearchParams = searchParams ? await searchParams : undefined;

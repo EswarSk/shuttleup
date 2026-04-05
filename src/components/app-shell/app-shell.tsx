@@ -48,19 +48,19 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      'flex items-center gap-3 rounded-full px-4 py-3 text-sm font-medium transition',
+                      'group flex items-center gap-3 rounded-full px-4 py-3 text-sm font-medium transition',
                       isActive ? 'bg-slate-950 text-white shadow-[0_18px_40px_-22px_rgba(15,23,42,0.8)]' : 'text-slate-600 hover:bg-white/75 hover:text-slate-950',
                     )}
                   >
                     <span
                       className={cn(
-                        'flex size-10 items-center justify-center rounded-full',
-                        isActive ? 'bg-white/12 text-white' : 'bg-white/82 text-slate-700 shadow-sm ring-1 ring-slate-200/70',
+                        'flex size-10 items-center justify-center rounded-full transition',
+                        isActive ? 'bg-white/12 text-white' : 'bg-white/82 text-slate-700 shadow-sm ring-1 ring-slate-200/70 group-hover:text-slate-900',
                       )}
                     >
                       <Icon className="size-4" />
                     </span>
-                    {link.label}
+                    <span className={cn('transition', isActive ? 'text-white' : 'text-inherit')}>{link.label}</span>
                   </Link>
                 );
               })}

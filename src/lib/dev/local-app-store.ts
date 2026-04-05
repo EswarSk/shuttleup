@@ -1,5 +1,5 @@
-import { revalidatePath } from 'next/cache';
 import { eq } from 'drizzle-orm';
+import { revalidatePath } from 'next/cache';
 
 import { db } from '@/db/client';
 import { groupMemberships, groups, sessionParticipants, sessions, users, venues } from '@/db/schema';

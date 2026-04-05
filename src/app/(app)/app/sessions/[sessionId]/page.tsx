@@ -7,7 +7,7 @@ import { PromotionPendingNotice } from '@/components/sessions/promotion-pending-
 import { SessionActionPanel } from '@/components/sessions/session-action-panel';
 import { SessionParticipantList } from '@/components/sessions/session-participant-list';
 import { Badge } from '@/components/ui/badge';
-import { internalApiFetch, internalApiJson } from '@/lib/api/client';
+import { internalApiFetch } from '@/lib/api/client';
 import type { SessionDetailResponse } from '@/lib/api/types';
 import { getCurrentDemoUserId, getDemoUserOptions } from '@/lib/dev/current-user';
 
