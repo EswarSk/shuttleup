@@ -19,6 +19,7 @@ type AppShellProps = {
 const desktopLinks = [
   { href: '/app', label: 'Home', icon: Home },
   { href: '/app/sessions', label: 'Discover', icon: Search },
+  { href: '/app/create-session', label: 'Create', icon: Search },
   { href: '/app/profile', label: 'Profile', icon: UserRound },
 ];
 

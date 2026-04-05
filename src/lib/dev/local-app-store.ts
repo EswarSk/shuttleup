@@ -1,0 +1,119 @@
+import { revalidatePath } from 'next/cache';
+import { eq } from 'drizzle-orm';
+
+import { db } from '@/db/client';
+import { groupMemberships, groups, sessionParticipants, sessions, users, venues } from '@/db/schema';
+import { createId } from '@/lib/id';
+import { seedGroups, seedMemberships, seedParticipants, seedSessions, seedUsers, seedVenues } from '@/lib/dev/seed-data';
+
+function hoursFromNow(hours: number) {
+  return new Date(Date.now() + hours * 60 * 60 * 1000);
+}
+
+function ensureSeedData() {
+  const existingUsers = db.select().from(users).all();
+
+  if (existingUsers.length > 0) {
+    return;
+  }
+
+  db.insert(users).values(seedUsers).run();
+  db.insert(groups).values(seedGroups).run();
+  db.insert(venues).values(seedVenues).run();
+  db.insert(groupMemberships).values(seedMemberships).run();
+  db.insert(sessions).values(seedSessions).run();
+  db.insert(sessionParticipants).values(seedParticipants).run();
+}
+
+export function initializeLocalAppState() {
+  ensureSeedData();
+}
+
+export function createLocalSession(input: {
+  groupId: string;
+  createdByUserId: string;
+  title: string;
+  venueId: string | null;
+  sessionDate: Date;
+  startAt: Date;
+  endAt: Date;
+  timezone: string;
+  sessionType: 'doubles' | 'singles' | 'mixed';
+  maxPlayers: number;
+  courtsBooked: number;
+  costPerPlayer: number;
+  waitlistMode: 'auto_confirm' | 'offer_then_confirm';
+  notes: string | null;
+}) {
+  ensureSeedData();
+
+  const id = createId();
+
+  db.insert(sessions)
+    .values({
+      id,
+      groupId: input.groupId,
+      venueId: input.venueId,
+      title: input.title,
+      sessionDate: input.sessionDate,
+      startAt: input.startAt,
+      endAt: input.endAt,
+      timezone: input.timezone,
+      sessionType: input.sessionType,
+      maxPlayers: input.maxPlayers,
+      courtsBooked: input.courtsBooked,
+      costPerPlayer: input.costPerPlayer,
+      waitlistMode: input.waitlistMode,
+      autoPromoteEnabled: true,
+      notes: input.notes,
+      sessionStatus: 'upcoming',
+      createdByUserId: input.createdByUserId,
+    })
+    .run();
+
+  revalidatePath('/app');
+  revalidatePath('/app/sessions');
+
+  return id;
+}
+
+export function updateLocalProfile(input: {
+  userId: string;
+  fullName: string;
+  skillLevel: 'beginner' | 'intermediate' | 'advanced' | 'competitive';
+}) {
+  ensureSeedData();
+
+  db.update(users)
+    .set({
+      fullName: input.fullName,
+      skillLevel: input.skillLevel,
+      updatedAt: new Date(),
+    })
+    .where(eq(users.id, input.userId))
+    .run();
+
+  revalidatePath('/app');
+  revalidatePath('/app/profile');
+  revalidatePath('/app/sessions');
+}
+
+export function getPrimaryGroupId() {
+  ensureSeedData();
+  const group = db.select().from(groups).limit(1).get();
+  return group?.id ?? seedGroups[0]?.id ?? null;
+}
+
+export function getVenuesForSelection() {
+  ensureSeedData();
+  return db.select().from(venues).all();
+}
+
+export function getSuggestedSessionDefaults() {
+  return {
+    sessionDate: hoursFromNow(48),
+    startAt: hoursFromNow(48),
+    endAt: hoursFromNow(50),
+    timezone: 'America/New_York' as const,
+  };
+}
