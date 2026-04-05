@@ -7,7 +7,9 @@ import { Badge } from '@/components/ui/badge';
 import { getCurrentUser } from '@/lib/auth/session';
 import { initializeLocalAppState } from '@/lib/dev/local-app-store';
 
-const preferences = ['Weeknight doubles', 'Intermediate+', 'Indoor courts', 'Boston / Cambridge'];
+function buildProfileChips(skillLevel: string) {
+  return ['Ready for discovery', skillLevel.charAt(0).toUpperCase() + skillLevel.slice(1), 'Indoor sessions'];
+}
 
 export default async function ProfilePage() {
   initializeLocalAppState();
@@ -24,11 +26,10 @@ export default async function ProfilePage() {
     .slice(0, 2)
     .toUpperCase();
 
+  const profileChips = buildProfileChips(user.skillLevel);
+
   return (
-    <AppShell
-      title="Profile"
-      subtitle="Manage your identity locally now so it can later map cleanly to production infrastructure."
-    >
+    <AppShell title="Profile" subtitle="Keep your player card current so the right sessions feel easy to spot.">
       <section className="space-y-5">
         <section className="rounded-[2.5rem] bg-white/82 px-6 py-7 ring-1 ring-slate-200/70 shadow-[0_20px_60px_-38px_rgba(15,23,42,0.22)] sm:px-8">
           <div className="flex items-start gap-4">
@@ -36,10 +37,10 @@ export default async function ProfilePage() {
             <div>
               <h2 className="text-2xl font-semibold tracking-tight text-slate-950">{user.fullName}</h2>
               <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600">
-                This local profile is now editable and ready to map to real persistence later.
+                Your player card shapes how ShuttleUp presents sessions that fit your level and routine.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {preferences.map((item) => (
+                {profileChips.map((item) => (
                   <Badge key={item} className="bg-emerald-50 text-emerald-700 ring-emerald-100">
                     {item}
                   </Badge>

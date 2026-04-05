@@ -4,7 +4,13 @@ import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 
 import { demoUserCookieName, getCurrentDemoUserId } from '@/lib/dev/current-user';
-import { cancelParticipation, joinSession } from '@/lib/roster/service';
+import { acceptPromotion, cancelParticipation, joinSession } from '@/lib/roster/service';
+
+function revalidateSessionViews(sessionId: string) {
+  revalidatePath('/app');
+  revalidatePath('/app/sessions');
+  revalidatePath(`/app/sessions/${sessionId}`);
+}
 
 export async function joinSessionAction(formData: FormData) {
   const sessionId = String(formData.get('sessionId'));
@@ -15,8 +21,7 @@ export async function joinSessionAction(formData: FormData) {
     userId: currentUserId,
   });
 
-  revalidatePath('/app/sessions');
-  revalidatePath(`/app/sessions/${sessionId}`);
+  revalidateSessionViews(sessionId);
 }
 
 export async function cancelParticipationAction(formData: FormData) {
@@ -28,8 +33,31 @@ export async function cancelParticipationAction(formData: FormData) {
     userId: currentUserId,
   });
 
-  revalidatePath('/app/sessions');
-  revalidatePath(`/app/sessions/${sessionId}`);
+  revalidateSessionViews(sessionId);
+}
+
+export async function acceptPromotionAction(formData: FormData) {
+  const sessionId = String(formData.get('sessionId'));
+  const currentUserId = await getCurrentDemoUserId();
+
+  await acceptPromotion({
+    sessionId,
+    userId: currentUserId,
+  });
+
+  revalidateSessionViews(sessionId);
+}
+
+export async function declinePromotionAction(formData: FormData) {
+  const sessionId = String(formData.get('sessionId'));
+  const currentUserId = await getCurrentDemoUserId();
+
+  await cancelParticipation({
+    sessionId,
+    userId: currentUserId,
+  });
+
+  revalidateSessionViews(sessionId);
 }
 
 export async function setDemoUserAction(formData: FormData) {

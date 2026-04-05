@@ -32,6 +32,14 @@ function initials(name: string) {
     .toUpperCase();
 }
 
+function getHomeTitle(nextSession: ReturnType<typeof getSessionSummaries>[number] | null) {
+  if (!nextSession) {
+    return 'Your next run';
+  }
+
+  return `Up next · ${formatDay(nextSession.sessionDate, nextSession.timezone)}`;
+}
+
 const avatarTones = ['bg-[#111827]', 'bg-[#0f766e]', 'bg-[#7c3aed]', 'bg-[#db2777]'];
 
 export default function AppHomePage() {
@@ -39,10 +47,7 @@ export default function AppHomePage() {
   const nextSession = sessions[0] ?? null;
 
   return (
-    <AppShell
-      title="Tonight"
-      subtitle="Find the best run, see who’s already in, and lock your spot in a few taps."
-    >
+    <AppShell title={getHomeTitle(nextSession)} subtitle="See what is coming up, who is in, and where your next badminton run is happening.">
       <section className="space-y-6">
         {nextSession ? (
           <section className="overflow-hidden rounded-[2.8rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_36%,#0f766e_100%)] px-6 py-7 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.85)] sm:px-8 sm:py-9">
@@ -148,8 +153,7 @@ export default function AppHomePage() {
             <div className="rounded-[2.4rem] bg-white/84 p-5 ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-6">
               <p className="text-sm font-semibold text-slate-950">People already going</p>
               <div className="mt-4 flex -space-x-2">
-                {sessions
-                  .flatMap((session) => session.confirmedNames)
+                {Array.from(new Set(sessions.flatMap((session) => session.confirmedNames)))
                   .slice(0, 5)
                   .map((name, index) => (
                     <div
@@ -161,7 +165,7 @@ export default function AppHomePage() {
                     </div>
                   ))}
               </div>
-              <p className="mt-4 text-sm leading-7 text-slate-600">The app should feel social and alive, not like a spreadsheet with buttons.</p>
+              <p className="mt-4 text-sm leading-7 text-slate-600">A quick read on the players already committed to upcoming runs.</p>
             </div>
           </section>
         </section>

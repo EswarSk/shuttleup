@@ -17,6 +17,23 @@ function addMinutes(date: Date, minutes: number): Date {
   return new Date(date.getTime() + minutes * 60 * 1000);
 }
 
+function nextWeekdayAt(weekday: number, hour: number, minute = 0): Date {
+  const now = new Date();
+  const target = new Date(now);
+  target.setSeconds(0, 0);
+  target.setHours(hour, minute, 0, 0);
+
+  const currentWeekday = target.getDay();
+  let deltaDays = (weekday - currentWeekday + 7) % 7;
+
+  if (deltaDays === 0 && target <= now) {
+    deltaDays = 7;
+  }
+
+  target.setDate(target.getDate() + deltaDays);
+  return target;
+}
+
 const userIds = {
   organizer: 'user-organizer',
   aaron: 'user-aaron',
@@ -153,8 +170,8 @@ export const seedGroupVenues: GroupVenueInsert[] = [
   },
 ];
 
-const tuesdayStart = hoursFromNow(18);
-const saturdayStart = hoursFromNow(64);
+const tuesdayStart = nextWeekdayAt(2, 19, 0);
+const saturdayStart = nextWeekdayAt(6, 10, 0);
 
 export const seedSessions: SessionInsert[] = [
   {

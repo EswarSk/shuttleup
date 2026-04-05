@@ -2,51 +2,44 @@ import Link from 'next/link';
 
 import { signUpAction } from './actions';
 
+import { seedUsers } from '@/lib/dev/seed-data';
+
 export default function SignUpPage() {
   return (
     <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.14),_transparent_30%),linear-gradient(180deg,#f8fbff_0%,#eef4ff_100%)] px-4 py-8 text-slate-950 sm:px-6">
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl items-center justify-center">
         <div className="grid w-full gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           <section className="rounded-[2.6rem] bg-white/88 p-8 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-10">
-            <h1 className="text-3xl font-semibold tracking-[-0.04em] text-slate-950">Create your account</h1>
+            <h1 className="text-3xl font-semibold tracking-[-0.04em] text-slate-950">Start with a demo profile</h1>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              Join ShuttleUp to discover sessions that match your level, location, and playing style.
+              This build uses local demo profiles so you can review the product honestly without fake account creation.
             </p>
 
             <form action={signUpAction} className="mt-8 space-y-5">
               <div>
-                <label className="block text-sm font-medium text-slate-700" htmlFor="fullName">
-                  Full name
+                <label className="block text-sm font-medium text-slate-700" htmlFor="userId">
+                  Choose a demo player
                 </label>
-                <input id="fullName" name="fullName" placeholder="Your name" className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm ring-1 ring-slate-200 outline-none" />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-slate-700" htmlFor="email">
-                  Email
-                </label>
-                <input id="email" name="email" type="email" placeholder="you@example.com" className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm ring-1 ring-slate-200 outline-none" />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-slate-700" htmlFor="skillLevel">
-                  Skill level
-                </label>
-                <select id="skillLevel" name="skillLevel" defaultValue="intermediate" className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm ring-1 ring-slate-200 outline-none">
-                  <option value="beginner">Beginner</option>
-                  <option value="intermediate">Intermediate</option>
-                  <option value="advanced">Advanced</option>
-                  <option value="competitive">Competitive</option>
+                <select id="userId" name="userId" defaultValue={seedUsers[0]?.id} className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm ring-1 ring-slate-200 outline-none">
+                  {seedUsers.map((user) => (
+                    <option key={user.id} value={user.id}>
+                      {user.fullName} · {user.skillLevel}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               <button type="submit" className="inline-flex h-12 w-full items-center justify-center rounded-full bg-emerald-500 text-sm font-semibold text-white shadow-[0_18px_40px_-22px_rgba(16,185,129,0.85)] transition hover:bg-emerald-400">
-                Create account
+                Continue to onboarding
               </button>
             </form>
 
             <p className="mt-6 text-sm text-slate-600">
-              Already have an account?{' '}
+              Want to switch later? You can change demo players from inside the app while we finish the full auth system.
+            </p>
+
+            <p className="mt-4 text-sm text-slate-600">
+              Already have a demo profile?{' '}
               <Link href="/auth/sign-in" className="font-semibold text-emerald-700">
                 Sign in
               </Link>

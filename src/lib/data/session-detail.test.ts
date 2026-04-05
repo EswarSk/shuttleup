@@ -9,6 +9,6 @@ test('session detail returns seeded roster sections', () => {
 
   expect(session).not.toBeNull();
   expect(session?.confirmed.length).toBeGreaterThan(0);
-  expect(session?.waitlisted.length).toBeGreaterThan(0);
+  expect((session?.waitlisted.length ?? 0) + (session?.promotionPending.length ?? 0)).toBeGreaterThan(0);
   expect(session?.title).toBeTruthy();
 });

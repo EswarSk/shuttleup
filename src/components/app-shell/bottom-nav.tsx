@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Search, UserRound } from 'lucide-react';
+import { CirclePlus, Home, Search, UserRound } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
 const items = [
   { href: '/app', label: 'Home', icon: Home },
   { href: '/app/sessions', label: 'Discover', icon: Search },
+  { href: '/app/create-session', label: 'Create', icon: CirclePlus },
   { href: '/app/profile', label: 'Profile', icon: UserRound },
 ];
 
@@ -18,7 +19,7 @@ export function BottomNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 pt-2 lg:hidden">
       <div className="mx-auto max-w-md rounded-full bg-white/88 p-2 shadow-[0_20px_60px_-25px_rgba(15,23,42,0.35)] ring-1 ring-slate-200/80 backdrop-blur-xl">
-        <ul className="grid grid-cols-3 gap-1">
+        <ul className="grid grid-cols-4 gap-1">
           {items.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;

@@ -17,13 +17,13 @@ export function PromotionPendingNotice({ participants }: { participants: Session
           </span>
           <div>
             <h3 className="text-lg font-semibold text-amber-950">Seat offer waiting</h3>
-            <p className="text-sm text-amber-800">These players can move in once they confirm.</p>
+            <p className="text-sm text-amber-800">These spots are reserved until the next player accepts or passes.</p>
           </div>
         </div>
         <ul className="mt-4 space-y-2 text-sm leading-7 text-amber-900">
           {participants.map((participant) => (
             <li key={participant.id} className="rounded-[1.25rem] bg-white/80 px-4 py-3">
-              {participant.fullName} has a pending seat offer from the waitlist.
+              {participant.fullName} has a seat offer waiting for confirmation.
             </li>
           ))}
         </ul>

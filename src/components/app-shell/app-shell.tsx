@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { Home, Search, UserRound } from 'lucide-react';
+import { CirclePlus, Home, Search, UserRound } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -19,7 +19,7 @@ type AppShellProps = {
 const desktopLinks = [
   { href: '/app', label: 'Home', icon: Home },
   { href: '/app/sessions', label: 'Discover', icon: Search },
-  { href: '/app/create-session', label: 'Create', icon: Search },
+  { href: '/app/create-session', label: 'Create', icon: CirclePlus },
   { href: '/app/profile', label: 'Profile', icon: UserRound },
 ];
 
@@ -79,7 +79,7 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
                 <p className="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600 sm:text-base">{subtitle}</p>
               </div>
               <div className="self-start rounded-full bg-white/80 px-3 py-2 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70 md:self-auto">
-                local beta
+                Demo build
               </div>
             </div>
           </header>

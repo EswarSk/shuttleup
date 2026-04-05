@@ -8,7 +8,7 @@ export default function OnboardingPage() {
           <p className="text-sm font-medium text-emerald-700">Welcome to ShuttleUp</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-slate-950">Set your badminton preferences</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-            This onboarding step should eventually personalize discovery. For now, it establishes the real app flow and gets you into the product.
+            Tell ShuttleUp what kinds of runs fit your routine so discovery can feel personal from the start.
           </p>
 
           <form action={finishOnboardingAction} className="mt-8 grid gap-5 md:grid-cols-2">

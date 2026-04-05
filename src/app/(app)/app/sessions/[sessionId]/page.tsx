@@ -41,20 +41,23 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
     notFound();
   }
 
-  const spotsLeft = Math.max(0, session.maxPlayers - session.confirmed.length);
+  const currentUserPromotionPending = session.promotionPending.some((participant) => participant.userId === currentUserId);
+  const spotsLeft = Math.max(0, session.maxPlayers - session.confirmed.length - session.promotionPending.length);
+  const spotBadgeLabel = currentUserPromotionPending
+    ? 'Seat reserved for offer acceptance'
+    : spotsLeft > 0
+      ? `${spotsLeft} spots left`
+      : session.waitlisted.length > 0
+        ? 'Waitlist open'
+        : 'Full';
 
   return (
-    <AppShell
-      title={session.title}
-      subtitle="Time, place, lineup, and RSVP — all in one smooth decision screen."
-    >
+    <AppShell title={session.title} subtitle="Time, place, lineup, and RSVP — all in one smooth decision screen.">
       <section className="space-y-5">
         <section className="overflow-hidden rounded-[2.8rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_40%,#0f766e_100%)] px-6 py-7 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.85)] sm:px-8 sm:py-9">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="bg-white/12 text-white ring-white/10">{formatDate(session.sessionDate, session.timezone)}</Badge>
-            <Badge className="bg-white/12 text-white ring-white/10">
-              {spotsLeft > 0 ? `${spotsLeft} spots left` : `${session.waitlisted.length > 0 ? 'Waitlist open' : 'Full'}`}
-            </Badge>
+            <Badge className="bg-white/12 text-white ring-white/10">{spotBadgeLabel}</Badge>
           </div>
 
           <h2 className="mt-5 max-w-3xl text-[2.2rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-[3.4rem]">
@@ -72,7 +75,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
             </span>
             <span className="inline-flex items-center gap-2">
               <Users className="size-4" />
-              {session.confirmed.length}/{session.maxPlayers} going · {formatCurrency(session.costPerPlayer)}
+              {session.confirmed.length}/{session.maxPlayers} confirmed · {formatCurrency(session.costPerPlayer)}
             </span>
           </div>
 
@@ -117,11 +120,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
               <p className="mt-2 text-sm leading-7 text-slate-600">{session.venueAddress ?? 'Address not set'}</p>
             </section>
 
-            <SessionParticipantList
-              title="Recent changes"
-              emptyText="No cancellations or no-shows yet."
-              participants={session.history}
-            />
+            <SessionParticipantList title="Recent changes" emptyText="No cancellations or no-shows yet." participants={session.history} />
           </div>
         </section>
       </section>
