@@ -2,32 +2,22 @@
 
 import { redirect } from 'next/navigation';
 
-import { getCurrentUser } from '@/lib/auth/session';
-import { updateLocalProfile } from '@/lib/dev/local-app-store';
+import { internalApiFetch } from '@/lib/api/client';
 
 export async function saveProfileAction(formData: FormData) {
-  const user = await getCurrentUser();
+  const fullName = String(formData.get('fullName') || '').trim();
+  const skillLevel = String(formData.get('skillLevel') || 'intermediate');
 
-  if (!user) {
-    redirect('/auth/sign-in');
-  }
-
-  const fullName = String(formData.get('fullName') || user.fullName).trim();
-  const skillLevel = String(formData.get('skillLevel') || user.skillLevel) as
-    | 'beginner'
-    | 'intermediate'
-    | 'advanced'
-    | 'competitive';
-
-  if (!fullName) {
-    redirect('/app/profile?notice=' + encodeURIComponent('Full name cannot be empty.'));
-  }
-
-  updateLocalProfile({
-    userId: user.id,
-    fullName,
-    skillLevel,
+  const response = await internalApiFetch('/api/profile', {
+    method: 'POST',
+    body: JSON.stringify({ fullName, skillLevel }),
   });
 
-  redirect('/app/profile?notice=' + encodeURIComponent('Profile updated.'));
+  const payload = (await response.json()) as { redirectTo?: string; error?: string };
+
+  if (!response.ok) {
+    redirect(`/app/profile?notice=${encodeURIComponent(payload.error ?? 'Unable to save profile.')}`);
+  }
+
+  redirect(payload.redirectTo ?? '/app/profile');
 }

@@ -3,9 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
-import { signInAsUser } from '@/lib/auth/session';
-import { getCurrentDemoUserId } from '@/lib/dev/current-user';
-import { acceptPromotion, cancelParticipation, joinSession } from '@/lib/roster/service';
+import { internalApiFetch } from '@/lib/api/client';
 
 function revalidateSessionViews(sessionId: string) {
   revalidatePath('/app');
@@ -13,81 +11,74 @@ function revalidateSessionViews(sessionId: string) {
   revalidatePath(`/app/sessions/${sessionId}`);
 }
 
-async function requireCurrentRsvpUserId() {
-  const userId = await getCurrentDemoUserId();
+async function postSessionAction(path: string, failureRedirect: string) {
+  const response = await internalApiFetch(path, {
+    method: 'POST',
+    body: JSON.stringify({}),
+  });
 
-  if (!userId) {
-    redirect('/auth/sign-in');
+  const payload = (await response.json()) as { redirectTo?: string; error?: string };
+
+  if (!response.ok) {
+    redirect(`${failureRedirect}?notice=${encodeURIComponent(payload.error ?? 'Request failed.')}`);
   }
 
-  return userId;
+  return payload.redirectTo ?? failureRedirect;
 }
 
 export async function joinSessionAction(formData: FormData) {
   const sessionId = String(formData.get('sessionId'));
-  const currentUserId = await requireCurrentRsvpUserId();
-
-  await joinSession({
-    sessionId,
-    userId: currentUserId,
-  });
+  const redirectTo = await postSessionAction(`/api/sessions/${sessionId}/join`, `/app/sessions/${sessionId}`);
 
   revalidateSessionViews(sessionId);
-  redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('You joined the session.')}`);
+  redirect(redirectTo);
 }
 
 export async function cancelParticipationAction(formData: FormData) {
   const sessionId = String(formData.get('sessionId'));
-  const currentUserId = await requireCurrentRsvpUserId();
-
-  await cancelParticipation({
-    sessionId,
-    userId: currentUserId,
-  });
+  const redirectTo = await postSessionAction(`/api/sessions/${sessionId}/cancel`, `/app/sessions/${sessionId}`);
 
   revalidateSessionViews(sessionId);
-  redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('Your RSVP was removed.')}`);
+  redirect(redirectTo);
 }
 
 export async function acceptPromotionAction(formData: FormData) {
   const sessionId = String(formData.get('sessionId'));
-  const currentUserId = await requireCurrentRsvpUserId();
-
-  await acceptPromotion({
-    sessionId,
-    userId: currentUserId,
-  });
+  const redirectTo = await postSessionAction(`/api/sessions/${sessionId}/accept-offer`, `/app/sessions/${sessionId}`);
 
   revalidateSessionViews(sessionId);
-  redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('Seat accepted. You are confirmed.')}`);
+  redirect(redirectTo);
 }
 
 export async function declinePromotionAction(formData: FormData) {
   const sessionId = String(formData.get('sessionId'));
-  const currentUserId = await requireCurrentRsvpUserId();
-
-  await cancelParticipation({
-    sessionId,
-    userId: currentUserId,
-  });
+  const redirectTo = await postSessionAction(`/api/sessions/${sessionId}/decline-offer`, `/app/sessions/${sessionId}`);
 
   revalidateSessionViews(sessionId);
-  redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('You passed on the offered seat.')}`);
+  redirect(redirectTo);
 }
 
 export async function setDemoUserAction(formData: FormData) {
   const userId = String(formData.get('userId'));
   const sessionId = String(formData.get('sessionId') || '');
 
-  await signInAsUser(userId);
+  const response = await internalApiFetch('/api/demo/switch-user', {
+    method: 'POST',
+    body: JSON.stringify({ userId, sessionId }),
+  });
+
+  const payload = (await response.json()) as { redirectTo?: string; error?: string };
+
+  if (!response.ok) {
+    redirect(`/app/sessions${sessionId ? `/${sessionId}` : ''}?notice=${encodeURIComponent(payload.error ?? 'Unable to switch player.')}`);
+  }
 
   revalidatePath('/app');
   revalidatePath('/app/sessions');
 
   if (sessionId) {
     revalidatePath(`/app/sessions/${sessionId}`);
-    redirect(`/app/sessions/${sessionId}?notice=${encodeURIComponent('Switched player.')}`);
   }
 
-  redirect('/app/sessions?notice=' + encodeURIComponent('Switched player.'));
+  redirect(payload.redirectTo ?? '/app/sessions');
 }

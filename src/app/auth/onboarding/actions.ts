@@ -2,6 +2,13 @@
 
 import { redirect } from 'next/navigation';
 
+import { internalApiJson } from '@/lib/api/client';
+
 export async function finishOnboardingAction() {
-  redirect('/app');
+  const response = await internalApiJson<{ redirectTo: string }>('/api/auth/onboarding', {
+    method: 'POST',
+    body: JSON.stringify({}),
+  });
+
+  redirect(response.redirectTo);
 }
