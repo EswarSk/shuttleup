@@ -31,15 +31,15 @@ export default function Home() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
-              href="#roadmap"
+              href="/auth/sign-up"
             >
-              View roadmap
+              Create account
             </a>
             <a
               className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-300 hover:bg-slate-50"
-              href="#status"
+              href="/auth/sign-in"
             >
-              Current status
+              Sign in
             </a>
           </div>
         </div>
