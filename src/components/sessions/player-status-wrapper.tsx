@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
+import { toast } from 'sonner';
 
 import { PlayerStatusCard } from './player-status-card';
 
@@ -30,7 +31,7 @@ export function PlayerStatusWrapper({
   recipientZelle,
 }: PlayerStatusWrapperProps) {
   const router = useRouter();
-  const [, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
   const handleMarkSent = async () => {
     const res = await fetch(`/api/sessions/${sessionId}/payment`, {
@@ -40,6 +41,9 @@ export function PlayerStatusWrapper({
     });
     if (res.ok) {
       startTransition(() => router.refresh());
+    } else {
+      const data = (await res.json().catch(() => null)) as { error?: string } | null;
+      toast.error(data?.error ?? 'Something went wrong. Please try again.');
     }
   };
 
@@ -50,6 +54,9 @@ export function PlayerStatusWrapper({
     });
     if (res.ok) {
       startTransition(() => router.refresh());
+    } else {
+      const data = (await res.json().catch(() => null)) as { error?: string } | null;
+      toast.error(data?.error ?? 'Something went wrong. Please try again.');
     }
   };
 
@@ -65,6 +72,7 @@ export function PlayerStatusWrapper({
       recipientZelle={recipientZelle}
       onMarkSent={handleMarkSent}
       onCancel={handleCancel}
+      isActionPending={isPending}
     />
   );
 }

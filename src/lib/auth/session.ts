@@ -1,6 +1,8 @@
+import { eq } from 'drizzle-orm';
 import { cookies } from 'next/headers';
 
-import { seedUsers } from '@/lib/dev/seed-data';
+import { db } from '@/db/client';
+import { users } from '@/db/schema';
 
 const AUTH_COOKIE = 'shuttleup-auth-user';
 
@@ -16,7 +18,21 @@ export async function getCurrentUser() {
     return null;
   }
 
-  return seedUsers.find((user) => user.id === userId) ?? null;
+  const row = db.select().from(users).where(eq(users.id, userId)).get();
+
+  if (!row) {
+    return null;
+  }
+
+  return {
+    id: row.id,
+    fullName: row.fullName,
+    email: row.email ?? null,
+    avatarUrl: row.avatarUrl ?? null,
+    skillLevel: row.skillLevel,
+    status: row.status,
+    venueAccountName: row.venueAccountName ?? null,
+  };
 }
 
 export async function requireCurrentUser() {

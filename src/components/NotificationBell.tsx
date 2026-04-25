@@ -1,8 +1,10 @@
 'use client';
 
 import { Bell, X } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
 
 type NotificationItem = {
   id: string;
@@ -22,6 +24,7 @@ export function NotificationBell({ initialNotifications = [] }: NotificationBell
   const [notifications, setNotifications] = useState<NotificationItem[]>(initialNotifications);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [fetchError, setFetchError] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
@@ -29,12 +32,17 @@ export function NotificationBell({ initialNotifications = [] }: NotificationBell
 
   const fetchNotifications = useCallback(async () => {
     setLoading(true);
+    setFetchError(false);
     try {
       const res = await fetch('/api/notifications', { cache: 'no-store' });
       if (res.ok) {
-        const data = (await res.json()) as NotificationItem[];
-        setNotifications(data);
+        const data = (await res.json()) as { notifications?: NotificationItem[] };
+        setNotifications(data.notifications ?? []);
+      } else {
+        setFetchError(true);
       }
+    } catch {
+      setFetchError(true);
     } finally {
       setLoading(false);
     }
@@ -67,10 +75,14 @@ export function NotificationBell({ initialNotifications = [] }: NotificationBell
       prev.map((n) => (n.id === id ? { ...n, read_at: new Date().toISOString() } : n)),
     );
 
-    await fetch(`/api/notifications/${id}/read`, {
+    const res = await fetch(`/api/notifications/${id}/read`, {
       method: 'PATCH',
       headers: { 'content-type': 'application/json' },
     });
+
+    if (!res.ok) {
+      toast.error('Could not mark as read.');
+    }
   };
 
   const markAllRead = async () => {
@@ -78,10 +90,14 @@ export function NotificationBell({ initialNotifications = [] }: NotificationBell
     const now = new Date().toISOString();
     setNotifications((prev) => prev.map((n) => ({ ...n, read_at: n.read_at ?? now })));
 
-    await fetch('/api/notifications/read-all', {
+    const res = await fetch('/api/notifications/read-all', {
       method: 'PATCH',
       headers: { 'content-type': 'application/json' },
     });
+
+    if (!res.ok) {
+      toast.error('Could not mark as read.');
+    }
   };
 
   const handleNotificationTap = async (notification: NotificationItem) => {
@@ -123,6 +139,13 @@ export function NotificationBell({ initialNotifications = [] }: NotificationBell
                   Mark all read
                 </button>
               )}
+              <Link
+                href="/app/notifications"
+                className="text-xs font-medium text-slate-500 transition hover:text-slate-700"
+                onClick={() => setOpen(false)}
+              >
+                View all
+              </Link>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -138,6 +161,17 @@ export function NotificationBell({ initialNotifications = [] }: NotificationBell
             {loading ? (
               <div className="flex items-center justify-center py-10">
                 <div className="size-5 animate-spin rounded-full border-2 border-slate-200 border-t-emerald-500" />
+              </div>
+            ) : fetchError ? (
+              <div className="px-5 py-10 text-center">
+                <p className="text-sm text-slate-500">Unable to load notifications. Tap to retry.</p>
+                <button
+                  type="button"
+                  onClick={fetchNotifications}
+                  className="mt-3 text-xs font-semibold text-emerald-600 transition hover:text-emerald-700"
+                >
+                  Retry
+                </button>
               </div>
             ) : notifications.length === 0 ? (
               <div className="px-5 py-10 text-center text-sm text-slate-500">

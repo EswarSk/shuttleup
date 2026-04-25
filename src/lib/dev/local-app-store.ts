@@ -87,6 +87,7 @@ export function updateLocalProfile(input: {
   userId: string;
   fullName: string;
   skillLevel: 'beginner' | 'intermediate' | 'advanced' | 'competitive';
+  venueAccountName?: string;
 }) {
   ensureSeedData();
 
@@ -94,6 +95,7 @@ export function updateLocalProfile(input: {
     .set({
       fullName: input.fullName,
       skillLevel: input.skillLevel,
+      venueAccountName: input.venueAccountName ?? null,
       updatedAt: new Date(),
     })
     .where(eq(users.id, input.userId))

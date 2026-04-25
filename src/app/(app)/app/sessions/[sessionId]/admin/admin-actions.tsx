@@ -16,6 +16,63 @@ type Participant = {
   payment_status: PaymentStatus;
 };
 
+type Guest = {
+  id: string;
+  host_user_id: string;
+  name: string;
+  venue_account_name: string;
+  payment_status: PaymentStatus;
+};
+
+export function AdminGuestRow({
+  guest,
+  sessionLabel,
+  paymentAmountDollars,
+  recipientZelle,
+}: {
+  guest: Guest;
+  sessionLabel: string;
+  paymentAmountDollars: number;
+  recipientZelle: string;
+}) {
+  const whatsappUrl = buildWhatsAppLink(
+    guest.name,
+    paymentAmountDollars,
+    recipientZelle,
+    sessionLabel,
+  );
+
+  return (
+    <li className="flex flex-col gap-3 rounded-[1.6rem] bg-slate-50/90 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-semibold text-slate-950">{guest.name}</p>
+        {guest.venue_account_name && (
+          <p className="mt-0.5 truncate text-xs text-slate-500">{guest.venue_account_name}</p>
+        )}
+        <div className="mt-2 flex flex-wrap gap-2">
+          <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+            Guest
+          </span>
+          <PaymentBadge status={guest.payment_status} />
+        </div>
+      </div>
+
+      <div className="flex shrink-0 flex-wrap gap-2">
+        {guest.payment_status === 'pending' && (
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#22c55e]"
+          >
+            Send Reminder
+          </a>
+        )}
+      </div>
+    </li>
+  );
+}
+
 function buildWhatsAppLink(name: string, amount: number, recipientZelle: string, sessionLabel: string) {
   const msg = `Hey ${name}, please send $${amount} via Zelle to ${recipientZelle} for the ${sessionLabel} session. Thanks!`;
   return `https://wa.me/?text=${encodeURIComponent(msg)}`;

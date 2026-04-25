@@ -19,6 +19,7 @@ type PlayerStatusCardProps = {
   recipientZelle: string;
   onMarkSent: () => Promise<void>;
   onCancel: () => Promise<void>;
+  isActionPending?: boolean;
 };
 
 function useCountdown(expiresAt: number | null | undefined) {
@@ -159,6 +160,7 @@ export function PlayerStatusCard({
   recipientZelle,
   onMarkSent,
   onCancel,
+  isActionPending = false,
 }: PlayerStatusCardProps) {
   const [showCancelDialog, setShowCancelDialog] = useState(false);
   const [cancelLoading, setCancelLoading] = useState(false);
@@ -210,7 +212,8 @@ export function PlayerStatusCard({
           <button
             type="button"
             onClick={() => setShowCancelDialog(true)}
-            className="w-full rounded-full py-2.5 text-sm font-medium text-rose-600 transition hover:bg-rose-50"
+            disabled={isActionPending}
+            className="w-full rounded-full py-2.5 text-sm font-medium text-rose-600 transition hover:bg-rose-50 disabled:opacity-50"
           >
             {participantStatus === 'waitlisted' ? 'Leave waitlist' : 'Cancel participation'}
           </button>

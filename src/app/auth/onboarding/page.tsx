@@ -8,32 +8,33 @@ export default function OnboardingPage() {
           <p className="text-sm font-medium text-emerald-700">Welcome to ShuttleUp</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-slate-950">Set your badminton preferences</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-            Tell ShuttleUp what kinds of runs fit your routine so discovery can feel personal from the start.
+            Tell ShuttleUp about your skill level and venue account so discovery can feel personal from the start.
           </p>
 
           <form action={finishOnboardingAction} className="mt-8 grid gap-5 md:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-slate-700" htmlFor="homeArea">
-                Home area
+              <label className="block text-sm font-medium text-slate-700" htmlFor="skillLevel">
+                Skill level
               </label>
-              <input id="homeArea" name="homeArea" placeholder="Boston / Cambridge" className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm ring-1 ring-slate-200 outline-none" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700" htmlFor="favoriteFormat">
-                Favorite format
-              </label>
-              <select id="favoriteFormat" name="favoriteFormat" defaultValue="doubles" className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm ring-1 ring-slate-200 outline-none">
-                <option value="doubles">Doubles</option>
-                <option value="mixed">Mixed</option>
-                <option value="casual">Casual open play</option>
-                <option value="ladder">Competitive ladder</option>
+              <select id="skillLevel" name="skillLevel" defaultValue="intermediate" className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-1">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+                <option value="competitive">Competitive</option>
               </select>
             </div>
-            <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-slate-700" htmlFor="availability">
-                Typical availability
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700" htmlFor="venueAccountName">
+                Venue account name
               </label>
-              <input id="availability" name="availability" placeholder="Weeknights after 6:30 PM" className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm ring-1 ring-slate-200 outline-none" />
+              <input
+                id="venueAccountName"
+                name="venueAccountName"
+                placeholder="Your name in CourtReserve / Synergy"
+                className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-1"
+              />
+              <p className="mt-1.5 px-1 text-xs text-slate-500">Your name as it appears in CourtReserve / Synergy</p>
             </div>
 
             <div className="md:col-span-2">

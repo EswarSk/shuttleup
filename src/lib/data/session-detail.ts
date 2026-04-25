@@ -17,6 +17,7 @@ export type SessionParticipantView = {
     | 'no_show'
     | 'promoted_pending';
   waitlistPosition: number | null;
+  offerExpiresAt: number | null;
   confirmedAt: Date | null;
   waitlistedAt: Date | null;
   cancelledAt: Date | null;
@@ -51,6 +52,7 @@ function mapParticipant(row: {
   skillLevel: 'beginner' | 'intermediate' | 'advanced' | 'competitive';
   responseStatus: SessionParticipantView['responseStatus'];
   waitlistPosition: number | null;
+  offerExpiresAt: number | null;
   confirmedAt: Date | null;
   waitlistedAt: Date | null;
   cancelledAt: Date | null;
@@ -94,6 +96,7 @@ export function getSessionDetail(sessionId: string): SessionDetail | null {
       skillLevel: users.skillLevel,
       responseStatus: sessionParticipants.responseStatus,
       waitlistPosition: sessionParticipants.waitlistPosition,
+      offerExpiresAt: sessionParticipants.offerExpiresAt,
       confirmedAt: sessionParticipants.confirmedAt,
       waitlistedAt: sessionParticipants.waitlistedAt,
       cancelledAt: sessionParticipants.cancelledAt,

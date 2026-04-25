@@ -149,7 +149,7 @@ export default async function SessionDetailPage({
                 currentParticipant.responseStatus as 'confirmed' | 'waitlisted' | 'promoted_pending'
               }
               waitlistPosition={currentParticipant.waitlistPosition}
-              offerExpiresAt={null}
+              offerExpiresAt={currentParticipant?.offerExpiresAt ?? null}
               paymentStatus={paymentData?.my_payment_status ?? 'pending'}
               paymentAmountCents={paymentData?.payment_amount_cents ?? 0}
               recipientName={paymentData?.payment_recipient_name ?? ''}
