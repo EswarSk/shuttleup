@@ -9,6 +9,7 @@ type PaymentStatus = 'pending' | 'sent' | 'confirmed';
 
 type Participant = {
   id: string;
+  user_id: string;
   name: string;
   venue_account_name: string | null;
   status: string;
@@ -84,7 +85,7 @@ export function AdminParticipantRow({
     const res = await fetch(`/api/sessions/${sessionId}/payment`, {
       method: 'PATCH',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ action: 'confirm', userId: participant.id }),
+      body: JSON.stringify({ action: 'confirm', userId: participant.user_id }),
     });
     if (res.ok) {
       startTransition(() => router.refresh());

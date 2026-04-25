@@ -31,6 +31,9 @@ export type SessionPublicResponse = {
 };
 
 export type SessionAdminResponse = {
+  session_id: string;
+  title: string;
+  max_players: number;
   total_confirmed: number;
   total_waitlisted: number;
   payment_breakdown: {
@@ -38,12 +41,27 @@ export type SessionAdminResponse = {
     sent: number;
     confirmed: number;
   };
+  payment: {
+    amount_cents: number | null;
+    recipient_name: string | null;
+    recipient_zelle: string | null;
+  };
   participants: Array<{
     id: string;
+    user_id: string;
     name: string;
     venue_account_name: string | null;
     status: string;
     payment_status: 'pending' | 'sent' | 'confirmed';
+    is_guest: false;
+  }>;
+  guests: Array<{
+    id: string;
+    host_user_id: string;
+    name: string;
+    venue_account_name: string;
+    payment_status: 'pending' | 'sent' | 'confirmed';
+    is_guest: true;
   }>;
 };
 
