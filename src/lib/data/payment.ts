@@ -24,6 +24,17 @@ export type AdminParticipantRow = {
     | 'promoted_pending';
   paymentStatus: 'pending' | 'sent' | 'confirmed';
   courtAssignment: null;
+  isGuest: false;
+};
+
+export type AdminGuestRow = {
+  id: string;
+  hostUserId: string;
+  name: string;
+  venueAccountName: string;
+  paymentStatus: 'pending' | 'sent' | 'confirmed';
+  courtAssignment: null;
+  isGuest: true;
 };
 
 export type AdminSessionSummary = {
@@ -35,6 +46,7 @@ export type AdminSessionSummary = {
     confirmed: number;
   };
   participants: AdminParticipantRow[];
+  guests: AdminGuestRow[];
 };
 
 export type ParticipantByOfferToken = {
@@ -75,6 +87,14 @@ type AdminParticipantDbRow = {
   full_name: string;
   venue_account_name: string | null;
   response_status: AdminParticipantRow['status'];
+  payment_status: 'pending' | 'sent' | 'confirmed';
+};
+
+type AdminGuestDbRow = {
+  id: string;
+  host_user_id: string;
+  guest_name: string;
+  guest_venue_account_name: string;
   payment_status: 'pending' | 'sent' | 'confirmed';
 };
 
@@ -131,8 +151,16 @@ const getAdminParticipantsStmt = sqlite.prepare<[string], AdminParticipantDbRow>
   ORDER BY sp.response_status, u.full_name
 `);
 
+const getAdminGuestsStmt = sqlite.prepare<[string], AdminGuestDbRow>(`
+  SELECT id, host_user_id, guest_name, guest_venue_account_name, payment_status
+  FROM session_guests
+  WHERE session_id = ?
+  ORDER BY guest_name
+`);
+
 export function getAdminSessionSummary(sessionId: string): AdminSessionSummary {
   const rows = getAdminParticipantsStmt.all(sessionId);
+  const guestRows = getAdminGuestsStmt.all(sessionId);
 
   const participants: AdminParticipantRow[] = rows.map((row) => ({
     userId: row.user_id,
@@ -141,23 +169,33 @@ export function getAdminSessionSummary(sessionId: string): AdminSessionSummary {
     status: row.response_status,
     paymentStatus: row.payment_status,
     courtAssignment: null,
+    isGuest: false,
   }));
 
-  const totalConfirmed = participants.filter(
-    (p) => p.status === 'confirmed' || p.status === 'promoted_pending'
-  ).length;
-  const totalWaitlisted = participants.filter((p) => p.status === 'waitlisted').length;
+  const guests: AdminGuestRow[] = guestRows.map((row) => ({
+    id: row.id,
+    hostUserId: row.host_user_id,
+    name: row.guest_name,
+    venueAccountName: row.guest_venue_account_name,
+    paymentStatus: row.payment_status,
+    courtAssignment: null,
+    isGuest: true,
+  }));
 
-  const active = participants.filter(
+  const confirmedParticipants = participants.filter(
     (p) => p.status === 'confirmed' || p.status === 'promoted_pending'
   );
+  const totalConfirmed = confirmedParticipants.length + guests.length;
+  const totalWaitlisted = participants.filter((p) => p.status === 'waitlisted').length;
+
+  const allActive = [...confirmedParticipants, ...guests];
   const paymentCounts = {
-    pending: active.filter((p) => p.paymentStatus === 'pending').length,
-    sent: active.filter((p) => p.paymentStatus === 'sent').length,
-    confirmed: active.filter((p) => p.paymentStatus === 'confirmed').length,
+    pending: allActive.filter((p) => p.paymentStatus === 'pending').length,
+    sent: allActive.filter((p) => p.paymentStatus === 'sent').length,
+    confirmed: allActive.filter((p) => p.paymentStatus === 'confirmed').length,
   };
 
-  return { totalConfirmed, totalWaitlisted, paymentCounts, participants };
+  return { totalConfirmed, totalWaitlisted, paymentCounts, participants, guests };
 }
 
 const getParticipantByOfferTokenStmt = sqlite.prepare<[string, number], OfferTokenRow>(`

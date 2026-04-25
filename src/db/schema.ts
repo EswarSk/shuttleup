@@ -284,6 +284,29 @@ export const notifications = sqliteTable(
   ]
 );
 
+export const sessionGuests = sqliteTable(
+  'session_guests',
+  {
+    id: text('id').primaryKey(),
+    sessionId: text('session_id')
+      .notNull()
+      .references(() => sessions.id, { onDelete: 'cascade' }),
+    hostUserId: text('host_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    guestName: text('guest_name').notNull(),
+    guestVenueAccountName: text('guest_venue_account_name').notNull(),
+    paymentStatus: text('payment_status', { enum: ['pending', 'sent', 'confirmed'] })
+      .notNull()
+      .default('pending'),
+    ...timestamps,
+  },
+  (table) => [
+    index('session_guests_session_idx').on(table.sessionId),
+    index('session_guests_host_idx').on(table.hostUserId),
+  ]
+);
+
 export const sessionEvents = sqliteTable(
   'session_events',
   {

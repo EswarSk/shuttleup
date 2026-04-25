@@ -2,7 +2,7 @@ import { and, eq, ne } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 
 import { db } from '@/db/client';
-import { sessionParticipants, sessions, users } from '@/db/schema';
+import { sessionGuests, sessionParticipants, sessions, users } from '@/db/schema';
 import { getCurrentUserId } from '@/lib/auth/session';
 
 type RouteContext = { params: Promise<{ sessionId: string }> };
@@ -52,20 +52,27 @@ export async function GET(_: Request, context: RouteContext) {
     .where(and(eq(sessionParticipants.sessionId, sessionId), ne(sessionParticipants.responseStatus, 'declined')))
     .all();
 
+  const guests = db
+    .select()
+    .from(sessionGuests)
+    .where(eq(sessionGuests.sessionId, sessionId))
+    .all();
+
   const confirmed = participants.filter((p) => p.responseStatus === 'confirmed' || p.responseStatus === 'promoted_pending');
   const waitlisted = participants.filter((p) => p.responseStatus === 'waitlisted');
 
+  const allActive = [...confirmed, ...guests.map((g) => ({ paymentStatus: g.paymentStatus }))];
   const paymentBreakdown = {
-    pending: confirmed.filter((p) => p.paymentStatus === 'pending').length,
-    sent: confirmed.filter((p) => p.paymentStatus === 'sent').length,
-    confirmed: confirmed.filter((p) => p.paymentStatus === 'confirmed').length,
+    pending: allActive.filter((p) => p.paymentStatus === 'pending').length,
+    sent: allActive.filter((p) => p.paymentStatus === 'sent').length,
+    confirmed: allActive.filter((p) => p.paymentStatus === 'confirmed').length,
   };
 
   return NextResponse.json({
     sessionId: session.id,
     title: session.title,
     maxPlayers: session.maxPlayers,
-    totalConfirmed: confirmed.length,
+    totalConfirmed: confirmed.length + guests.length,
     totalWaitlisted: waitlisted.length,
     paymentBreakdown,
     payment: {
@@ -80,6 +87,15 @@ export async function GET(_: Request, context: RouteContext) {
       venueAccountName: p.venueAccountName,
       status: p.responseStatus,
       paymentStatus: p.paymentStatus,
+      isGuest: false,
+    })),
+    guests: guests.map((g) => ({
+      id: g.id,
+      hostUserId: g.hostUserId,
+      name: g.guestName,
+      venueAccountName: g.guestVenueAccountName,
+      paymentStatus: g.paymentStatus,
+      isGuest: true,
     })),
   });
 }
