@@ -20,6 +20,15 @@ This is the task-level source of truth for delivery status.
 - **T-093** Improve discovery usefulness with grouping/filter-ready summary structure — `todo`
 - **T-094** Tighten auth cookie safety for non-demo production path — `todo`
 - **T-095** Define production transition architecture (auth, data, caching) — `todo`
+- **T-096** Venue account name on user profile (CourtReserve/Synergy name field) — `done`
+- **T-097** Ordered waitlist with timed slot offers (30-min expiry, auto-cascade) — `done`
+- **T-098** Payment handshake state tracking (pending→sent→confirmed) — `done`
+- **T-099** Admin session dashboard (fill %, payment status, court roster export) — `done`
+- **T-100** Shareable public session registration page — `done`
+- **T-101** One-tap WhatsApp payment nudge from admin dashboard — `done`
+- **T-102** Guest / +1 registration (host adds guest's venue name + handles payment) — `in_progress`
+- **T-103** Player self-service status page (confirmed / waitlisted position / payment status) — `done`
+- **T-104** Player-initiated dropout + automatic waitlist cascade — `done`
 
 ## Recently completed
 - **T-061** Add empty-state component for no sessions — `done`
@@ -103,3 +112,16 @@ Every new piece of work should be broken into the smallest practical independent
 - **T-093** Improve discovery usefulness with grouping/filter-ready summary structure — `todo`
 - **T-094** Tighten auth cookie safety for non-demo production path — `todo`
 - **T-095** Define production transition architecture (auth, data, caching) — `todo`
+
+### Player and venue features
+- **T-096** Venue account name on user profile (CourtReserve/Synergy name field) — `done`
+- **T-097** Ordered waitlist with timed slot offers (30-min expiry, auto-cascade) — `done`
+- **T-098** Payment handshake state tracking (pending→sent→confirmed) — `done`
+- **T-104** Player-initiated dropout + automatic waitlist cascade — `done`
+
+### Admin features
+- **T-099** Admin session dashboard (fill %, payment status, court roster export) — `done`
+- **T-100** Shareable public session registration page — `done`
+- **T-101** One-tap WhatsApp payment nudge from admin dashboard — `done`
+- **T-102** Guest / +1 registration (host adds guest's venue name + handles payment) — `in_progress`
+- **T-103** Player self-service status page (confirmed / waitlisted position / payment status) — `done`
