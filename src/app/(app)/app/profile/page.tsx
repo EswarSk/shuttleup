@@ -1,3 +1,5 @@
+import { Settings } from 'lucide-react';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 import { AppShell } from '@/components/app-shell/app-shell';
@@ -106,6 +108,16 @@ export default async function ProfilePage({ searchParams }: { searchParams?: Pro
             </div>
           </form>
         </section>
+
+        <Link
+          href="/app/settings"
+          className="flex items-center gap-3 rounded-[2rem] bg-white/80 px-5 py-4 text-sm font-medium text-slate-700 ring-1 ring-slate-200/70 transition hover:bg-white hover:text-slate-950"
+        >
+          <span className="flex size-8 items-center justify-center rounded-full bg-slate-100">
+            <Settings className="size-4 text-slate-600" />
+          </span>
+          Account settings &amp; sign out
+        </Link>
       </section>
     </AppShell>
   );
