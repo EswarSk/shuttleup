@@ -26,7 +26,7 @@ This is the task-level source of truth for delivery status.
 - **T-099** Admin session dashboard (fill %, payment status, court roster export) — `done`
 - **T-100** Shareable public session registration page — `done`
 - **T-101** One-tap WhatsApp payment nudge from admin dashboard — `done`
-- **T-102** Guest / +1 registration (host adds guest's venue name + handles payment) — `in_progress`
+- **T-102** Guest / +1 registration (host adds guest's venue name + handles payment) — `done`
 - **T-103** Player self-service status page (confirmed / waitlisted position / payment status) — `done`
 - **T-104** Player-initiated dropout + automatic waitlist cascade — `done`
 
@@ -123,5 +123,5 @@ Every new piece of work should be broken into the smallest practical independent
 - **T-099** Admin session dashboard (fill %, payment status, court roster export) — `done`
 - **T-100** Shareable public session registration page — `done`
 - **T-101** One-tap WhatsApp payment nudge from admin dashboard — `done`
-- **T-102** Guest / +1 registration (host adds guest's venue name + handles payment) — `in_progress`
+- **T-102** Guest / +1 registration (host adds guest's venue name + handles payment) — `done`
 - **T-103** Player self-service status page (confirmed / waitlisted position / payment status) — `done`

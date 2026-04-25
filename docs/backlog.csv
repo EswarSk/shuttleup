@@ -90,6 +90,6 @@ T-098,Payment handshake state tracking (pending→sent→confirmed),done,P0,prod
 T-099,Admin session dashboard (fill % payment status court roster export),done,P1,admin,,agent,Organizer view of session health and exportable court roster
 T-100,Shareable public session registration page,done,P1,product,,agent,Public URL replacing CourtReserve link shared in WhatsApp
 T-101,One-tap WhatsApp payment nudge from admin dashboard,done,P1,admin,T-099,agent,Pre-filled WhatsApp message link targeting unpaid confirmed players
-T-102,Guest / +1 registration (host adds guest venue name + handles payment),in_progress,P1,product,,agent,Organizer adds guest slot linked to a host player who owns payment
+T-102,Guest / +1 registration (host adds guest venue name + handles payment),done,P1,product,,agent,Organizer adds guest slot linked to a host player who owns payment
 T-103,Player self-service status page (confirmed / waitlisted position / payment status),done,P1,product,,agent,Single player view of their standing across a session without needing admin
 T-104,Player-initiated dropout + automatic waitlist cascade,done,P0,product,T-018,agent,Player cancels and next waitlisted player is offered the slot automatically
