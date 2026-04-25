@@ -1,4 +1,5 @@
-import { Clock3, MapPin, Users } from 'lucide-react';
+import { Clock3, MapPin, Shield, Users } from 'lucide-react';
+import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 
 import { AppShell } from '@/components/app-shell/app-shell';
@@ -6,9 +7,10 @@ import { DemoUserSwitcher } from '@/components/sessions/demo-user-switcher';
 import { PromotionPendingNotice } from '@/components/sessions/promotion-pending-notice';
 import { SessionActionPanel } from '@/components/sessions/session-action-panel';
 import { SessionParticipantList } from '@/components/sessions/session-participant-list';
+import { SessionPlayerPanel } from '@/components/sessions/session-player-panel';
 import { Badge } from '@/components/ui/badge';
 import { internalApiFetch } from '@/lib/api/client';
-import type { SessionDetailResponse } from '@/lib/api/types';
+import type { SessionDetailResponse, SessionPaymentResponse } from '@/lib/api/types';
 import { getCurrentDemoUserId, getDemoUserOptions } from '@/lib/dev/current-user';
 
 function formatDate(date: Date | string, timezone: string) {
@@ -71,6 +73,28 @@ export default async function SessionDetailPage({
         ? 'Waitlist open'
         : 'Full';
 
+  // Find current user's participant record
+  const allParticipants = [...session.confirmed, ...session.promotionPending, ...session.waitlisted];
+  const currentParticipant = allParticipants.find((p) => p.userId === currentUserId) ?? null;
+  const isConfirmed = currentParticipant?.responseStatus === 'confirmed';
+  const isActiveParticipant =
+    currentParticipant?.responseStatus === 'confirmed' ||
+    currentParticipant?.responseStatus === 'waitlisted' ||
+    currentParticipant?.responseStatus === 'promoted_pending';
+
+  // Fetch payment data if session has cost and user is a participant
+  let paymentData: SessionPaymentResponse | null = null;
+  if (session.costPerPlayer > 0 && isActiveParticipant) {
+    try {
+      const paymentRes = await internalApiFetch(`/api/sessions/${sessionId}/payment`);
+      if (paymentRes.ok) {
+        paymentData = (await paymentRes.json()) as SessionPaymentResponse;
+      }
+    } catch {
+      // Payment data optional
+    }
+  }
+
   return (
     <AppShell title={session.title} subtitle="Time, place, lineup, and RSVP — all in one smooth decision screen.">
       <section className="space-y-5">
@@ -116,6 +140,25 @@ export default async function SessionDetailPage({
           </div>
         </section>
 
+        {/* Player status + payment + add guest panel */}
+        {isActiveParticipant && currentParticipant && (
+          <div className="space-y-3">
+            <SessionPlayerPanel
+              sessionId={sessionId}
+              participantStatus={
+                currentParticipant.responseStatus as 'confirmed' | 'waitlisted' | 'promoted_pending'
+              }
+              waitlistPosition={currentParticipant.waitlistPosition}
+              offerExpiresAt={null}
+              paymentStatus={paymentData?.my_payment_status ?? 'pending'}
+              paymentAmountCents={paymentData?.payment_amount_cents ?? 0}
+              recipientName={paymentData?.payment_recipient_name ?? ''}
+              recipientZelle={paymentData?.payment_recipient_zelle ?? ''}
+              isConfirmed={isConfirmed}
+            />
+          </div>
+        )}
+
         <section className="grid gap-4 2xl:grid-cols-[1.12fr_0.88fr]">
           <div className="space-y-4">
             <div className="flex flex-wrap gap-2 px-1">
@@ -139,6 +182,17 @@ export default async function SessionDetailPage({
 
           <div className="space-y-4">
             <DemoUserSwitcher currentUserId={currentUserId} users={demoUsers} sessionId={session.id} />
+
+            {/* Admin link */}
+            <Link
+              href={`/app/sessions/${sessionId}/admin`}
+              className="flex items-center gap-3 rounded-[2rem] bg-white/80 px-5 py-4 text-sm font-medium text-slate-700 ring-1 ring-slate-200/70 transition hover:bg-white hover:text-slate-950"
+            >
+              <span className="flex size-8 items-center justify-center rounded-full bg-slate-100">
+                <Shield className="size-4 text-slate-600" />
+              </span>
+              Admin dashboard
+            </Link>
 
             <section className="rounded-[2.4rem] bg-white/84 p-6 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl">
               <h3 className="text-lg font-semibold tracking-tight text-slate-950">Venue</h3>

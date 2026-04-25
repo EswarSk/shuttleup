@@ -86,6 +86,20 @@ export default async function ProfilePage({ searchParams }: { searchParams?: Pro
             </div>
 
             <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-slate-700" htmlFor="venueAccountName">
+                Venue account name
+              </label>
+              <input
+                id="venueAccountName"
+                name="venueAccountName"
+                defaultValue={user.venueAccountName ?? ''}
+                placeholder="e.g. John Smith"
+                className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm ring-1 ring-slate-200 outline-none"
+              />
+              <p className="mt-1.5 px-1 text-xs text-slate-500">Your name as it appears in CourtReserve / Synergy</p>
+            </div>
+
+            <div className="md:col-span-2">
               <button type="submit" className="inline-flex h-12 w-full items-center justify-center rounded-full bg-emerald-500 text-sm font-semibold text-white shadow-[0_18px_40px_-22px_rgba(16,185,129,0.85)] transition hover:bg-emerald-400">
                 Save profile
               </button>
