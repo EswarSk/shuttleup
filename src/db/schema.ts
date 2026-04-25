@@ -23,6 +23,7 @@ export const users = sqliteTable('users', {
   })
     .notNull()
     .default('active'),
+  venueAccountName: text('venue_account_name'),
   ...timestamps,
 });
 
@@ -169,6 +170,9 @@ export const sessions = sqliteTable(
     createdByUserId: text('created_by_user_id').references(() => users.id, { onDelete: 'set null' }),
     cancelledAt: integer('cancelled_at', { mode: 'timestamp_ms' }),
     cancellationReason: text('cancellation_reason'),
+    paymentAmountCents: integer('payment_amount_cents'),
+    paymentRecipientName: text('payment_recipient_name'),
+    paymentRecipientZelle: text('payment_recipient_zelle'),
     ...timestamps,
   },
   (table) => [
@@ -205,6 +209,11 @@ export const sessionParticipants = sqliteTable(
       .notNull()
       .default('self_service'),
     notes: text('notes'),
+    paymentStatus: text('payment_status', { enum: ['pending', 'sent', 'confirmed'] })
+      .notNull()
+      .default('pending'),
+    offerToken: text('offer_token'),
+    offerExpiresAt: integer('offer_expires_at'),
     ...timestamps,
   },
   (table) => [
@@ -247,6 +256,31 @@ export const sessionParticipantEvents = sqliteTable(
   (table) => [
     index('participant_events_participant_idx').on(table.sessionParticipantId),
     index('participant_events_session_idx').on(table.sessionId),
+  ]
+);
+
+export const notifications = sqliteTable(
+  'notifications',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    type: text('type', {
+      enum: ['slot_offer', 'offer_expired', 'payment_request', 'payment_confirmed', 'slot_confirmed'],
+    }).notNull(),
+    title: text('title').notNull(),
+    body: text('body').notNull(),
+    actionUrl: text('action_url'),
+    expiresAt: integer('expires_at'),
+    readAt: integer('read_at'),
+    createdAt: integer('created_at')
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (table) => [
+    index('notifications_user_idx').on(table.userId),
+    index('notifications_user_read_idx').on(table.userId, table.readAt),
   ]
 );
 
