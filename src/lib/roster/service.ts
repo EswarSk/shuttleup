@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray, isNull, ne, or, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNull, lt, ne, or, sql } from 'drizzle-orm';
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
 
 import { db as appDb } from '@/db/client';
@@ -11,6 +11,8 @@ import type { ParticipantEventType, ParticipantStatus } from './types';
 const ACTIVE_CONFIRMED_STATUS: ParticipantStatus = 'confirmed';
 const WAITLISTED_STATUS: ParticipantStatus = 'waitlisted';
 const PROMOTED_PENDING_STATUS: ParticipantStatus = 'promoted_pending';
+
+const OFFER_WINDOW_SECONDS = 1800; // 30 minutes
 
 type RosterDb = BetterSQLite3Database<typeof schema>;
 
@@ -111,6 +113,9 @@ async function promoteNextWaitlistedParticipant(sessionId: string, actorUserId?:
 
   const promotedAt = now();
   const nextStatus = session.waitlistMode === 'offer_then_confirm' ? PROMOTED_PENDING_STATUS : ACTIVE_CONFIRMED_STATUS;
+  const isOffer = nextStatus === PROMOTED_PENDING_STATUS;
+  const offerToken = isOffer ? createId() : null;
+  const offerExpiresAt = isOffer ? Math.floor(promotedAt.getTime() / 1000) + OFFER_WINDOW_SECONDS : null;
 
   await db
     .update(sessionParticipants)
@@ -121,6 +126,8 @@ async function promoteNextWaitlistedParticipant(sessionId: string, actorUserId?:
         session.waitlistMode === 'offer_then_confirm' && session.promotionWindowMinutes
           ? new Date(promotedAt.getTime() + session.promotionWindowMinutes * 60 * 1000)
           : null,
+      offerToken,
+      offerExpiresAt,
       confirmedAt: session.waitlistMode === 'auto_confirm' ? promotedAt : null,
       respondedAt: promotedAt,
       source: 'system',
@@ -366,6 +373,8 @@ export async function expirePromotion(participantId: string, actorUserId?: strin
       waitlistPosition: newWaitlistPosition,
       waitlistedAt: timestamp,
       promotionExpiresAt: null,
+      offerToken: null,
+      offerExpiresAt: null,
       updatedAt: timestamp,
     })
     .where(eq(sessionParticipants.id, participant.id));
@@ -381,6 +390,24 @@ export async function expirePromotion(participantId: string, actorUserId?: strin
   );
 
   return promoteNextWaitlistedParticipant(participant.sessionId, actorUserId, db);
+}
+
+export async function expireStaleOffers(database?: RosterDb) {
+  const db = getDatabase(database);
+  const nowEpoch = Math.floor(Date.now() / 1000);
+
+  const staleOffers = await db.query.sessionParticipants.findMany({
+    where: and(
+      eq(sessionParticipants.responseStatus, PROMOTED_PENDING_STATUS),
+      lt(sessionParticipants.offerExpiresAt, nowEpoch)
+    ),
+  });
+
+  for (const participant of staleOffers) {
+    await expirePromotion(participant.id, null, db);
+  }
+
+  return { expired: staleOffers.length };
 }
 
 export async function listSessionRoster(sessionId: string, database?: RosterDb) {

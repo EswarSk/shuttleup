@@ -15,6 +15,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'ShuttleUp',
   description: 'Schedule badminton sessions without the group chat chaos.',
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'ShuttleUp',
+  },
 };
 
 export default function RootLayout({
