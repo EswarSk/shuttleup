@@ -57,28 +57,3 @@ export async function declinePromotionAction(formData: FormData) {
   revalidateSessionViews(sessionId);
   redirect(redirectTo);
 }
-
-export async function setDemoUserAction(formData: FormData) {
-  const userId = String(formData.get('userId'));
-  const sessionId = String(formData.get('sessionId') || '');
-
-  const response = await internalApiFetch('/api/demo/switch-user', {
-    method: 'POST',
-    body: JSON.stringify({ userId, sessionId }),
-  });
-
-  const payload = (await response.json()) as { redirectTo?: string; error?: string };
-
-  if (!response.ok) {
-    redirect(`/app/sessions${sessionId ? `/${sessionId}` : ''}?notice=${encodeURIComponent(payload.error ?? 'Unable to switch player.')}`);
-  }
-
-  revalidatePath('/app');
-  revalidatePath('/app/sessions');
-
-  if (sessionId) {
-    revalidatePath(`/app/sessions/${sessionId}`);
-  }
-
-  redirect(payload.redirectTo ?? '/app/sessions');
-}

@@ -80,9 +80,6 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
               </div>
               <div className="flex items-center gap-3 self-start md:self-auto">
                 <NotificationBell />
-                <div className="rounded-full bg-white/80 px-3 py-2 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70">
-                  Demo build
-                </div>
               </div>
             </div>
           </header>

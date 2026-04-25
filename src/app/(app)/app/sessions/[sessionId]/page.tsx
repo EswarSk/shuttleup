@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 
 import { AppShell } from '@/components/app-shell/app-shell';
-import { DemoUserSwitcher } from '@/components/sessions/demo-user-switcher';
 import { PromotionPendingNotice } from '@/components/sessions/promotion-pending-notice';
 import { SessionActionPanel } from '@/components/sessions/session-action-panel';
 import { SessionParticipantList } from '@/components/sessions/session-participant-list';
@@ -11,7 +10,7 @@ import { SessionPlayerPanel } from '@/components/sessions/session-player-panel';
 import { Badge } from '@/components/ui/badge';
 import { internalApiFetch } from '@/lib/api/client';
 import type { SessionDetailResponse, SessionPaymentResponse } from '@/lib/api/types';
-import { getCurrentDemoUserId, getDemoUserOptions } from '@/lib/dev/current-user';
+import { getCurrentUser, getCurrentUserId } from '@/lib/auth/session';
 
 function formatDate(date: Date | string, timezone: string) {
   return new Intl.DateTimeFormat('en-US', {
@@ -44,7 +43,7 @@ export default async function SessionDetailPage({
   const { sessionId } = await params;
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const notice = resolvedSearchParams?.notice;
-  const currentUserId = await getCurrentDemoUserId();
+  const currentUserId = await getCurrentUserId();
 
   if (!currentUserId) {
     redirect('/auth/sign-in');
@@ -61,7 +60,8 @@ export default async function SessionDetailPage({
   }
 
   const { session } = (await response.json()) as SessionDetailResponse;
-  const demoUsers = getDemoUserOptions();
+  const currentUser = await getCurrentUser();
+  const currentUserName = currentUser?.fullName ?? 'Player';
 
   const currentUserPromotionPending = session.promotionPending.some((participant) => participant.userId === currentUserId);
   const spotsLeft = Math.max(0, session.maxPlayers - session.confirmed.length - session.promotionPending.length);
@@ -135,7 +135,7 @@ export default async function SessionDetailPage({
             <SessionActionPanel
               session={session}
               currentUserId={currentUserId}
-              currentUserName={demoUsers.find((user) => user.id === currentUserId)?.fullName ?? 'Player'}
+              currentUserName={currentUserName}
             />
           </div>
         </section>
@@ -181,8 +181,6 @@ export default async function SessionDetailPage({
           </div>
 
           <div className="space-y-4">
-            <DemoUserSwitcher currentUserId={currentUserId} users={demoUsers} sessionId={session.id} />
-
             {/* Admin link */}
             <Link
               href={`/app/sessions/${sessionId}/admin`}

@@ -1,13 +1,12 @@
 import Link from 'next/link';
 
-import { seedCredentials } from '@/lib/dev/seed-data';
-
 import { signInAction } from './actions';
 
 
-export default async function SignInPage({ searchParams }: { searchParams?: Promise<{ notice?: string }> }) {
+export default async function SignInPage({ searchParams }: { searchParams?: Promise<{ notice?: string; next?: string }> }) {
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const notice = resolvedSearchParams?.notice;
+  const next = resolvedSearchParams?.next ?? '';
 
   return (
     <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.14),_transparent_30%),linear-gradient(180deg,#f8fbff_0%,#eef4ff_100%)] px-4 py-8 text-slate-950 sm:px-6">
@@ -23,7 +22,7 @@ export default async function SignInPage({ searchParams }: { searchParams?: Prom
 
           <section className="rounded-[2.6rem] bg-white/88 p-8 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-10">
             <h2 className="text-2xl font-semibold tracking-tight text-slate-950">Sign in</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-600">Use a test account now. This auth boundary is designed to be swappable with a real provider later.</p>
+            <p className="mt-2 text-sm leading-7 text-slate-600">Sign in to your ShuttleUp account.</p>
 
             {notice ? (
               <section className="mt-4 rounded-[1.4rem] bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900 ring-1 ring-emerald-100">
@@ -32,18 +31,30 @@ export default async function SignInPage({ searchParams }: { searchParams?: Prom
             ) : null}
 
             <form action={signInAction} className="mt-8 space-y-4">
+              <input type="hidden" name="next" value={next} />
               <div>
                 <label className="block text-sm font-medium text-slate-700" htmlFor="email">
                   Email
                 </label>
-                <input id="email" name="email" type="email" placeholder="eswara@local.test" className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm text-slate-950 ring-1 ring-slate-200 outline-none" />
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm text-slate-950 ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-1"
+                />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-slate-700" htmlFor="password">
                   Password
                 </label>
-                <input id="password" name="password" type="password" placeholder="password123" className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm text-slate-950 ring-1 ring-slate-200 outline-none" />
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  className="mt-2 h-12 w-full rounded-full bg-slate-50 px-4 text-sm text-slate-950 ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-1"
+                />
               </div>
 
               <button
@@ -54,21 +65,10 @@ export default async function SignInPage({ searchParams }: { searchParams?: Prom
               </button>
             </form>
 
-            <section className="mt-6 rounded-[1.8rem] bg-slate-50/90 p-4 ring-1 ring-slate-200/80">
-              <p className="text-sm font-semibold text-slate-950">Test accounts</p>
-              <ul className="mt-3 space-y-2 text-sm text-slate-600">
-                {seedCredentials.map((credential) => (
-                  <li key={credential.email}>
-                    <span className="font-medium text-slate-900">{credential.email}</span> · {credential.password}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
             <p className="mt-6 text-sm text-slate-600">
               Need an account?{' '}
               <Link href="/auth/sign-up" className="font-semibold text-emerald-700">
-                View test mode details
+                Sign up
               </Link>
             </p>
           </section>
