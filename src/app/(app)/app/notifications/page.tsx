@@ -42,7 +42,7 @@ export default async function NotificationsPage() {
           </div>
         )}
 
-        <section className="rounded-[2.2rem] bg-white/84 ring-1 ring-slate-200/70 shadow-[0_20px_60px_-36px_rgba(15,23,42,0.22)] overflow-hidden">
+        <section className="rounded-[2.25rem] bg-white/84 ring-1 ring-slate-200/70 shadow-[0_20px_60px_-36px_rgba(15,23,42,0.22)] overflow-hidden">
           {notifications.length === 0 ? (
             <div className="px-5 py-12 text-center text-sm text-slate-500">
               You&apos;re all caught up! No new notifications.

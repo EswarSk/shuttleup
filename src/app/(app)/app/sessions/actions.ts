@@ -20,7 +20,7 @@ async function postSessionAction(path: string, failureRedirect: string) {
   const payload = (await response.json()) as { redirectTo?: string; error?: string };
 
   if (!response.ok) {
-    redirect(`${failureRedirect}?notice=${encodeURIComponent(payload.error ?? 'Request failed.')}`);
+    redirect(`${failureRedirect}?notice=${encodeURIComponent(payload.error ?? 'Request failed.')}&noticeType=error`);
   }
 
   return payload.redirectTo ?? failureRedirect;

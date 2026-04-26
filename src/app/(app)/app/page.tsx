@@ -51,7 +51,7 @@ export default async function AppHomePage() {
     <AppShell title={getHomeTitle(nextSession)} subtitle="See what is coming up, who is in, and where your next badminton run is happening.">
       <section className="space-y-6">
         {nextSession ? (
-          <section className="overflow-hidden rounded-[2.8rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_36%,#0f766e_100%)] px-6 py-7 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.85)] sm:px-8 sm:py-9">
+          <section className="overflow-hidden rounded-[2.25rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_36%,#0f766e_100%)] px-6 py-7 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.85)] sm:px-8 sm:py-9">
             <div className="flex flex-wrap items-center gap-2">
               <Badge className="bg-white/12 text-white ring-white/10">Up next</Badge>
               <Badge className="bg-white/12 text-white ring-white/10">{formatDay(nextSession.sessionDate, nextSession.timezone)}</Badge>
@@ -88,7 +88,7 @@ export default async function AppHomePage() {
         ) : null}
 
         <section className="grid gap-4 md:grid-cols-[1.1fr_0.9fr]">
-          <section className="rounded-[2.4rem] bg-white/84 p-5 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-6">
+          <section className="rounded-[2.25rem] bg-white/84 p-5 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-slate-950">Coming up</p>
@@ -105,7 +105,7 @@ export default async function AppHomePage() {
                 <Link
                   key={session.id}
                   href={`/app/sessions/${session.id}`}
-                  className="block rounded-[2rem] bg-slate-50/95 px-5 py-5 transition hover:bg-white"
+                  className="block rounded-[1.75rem] bg-slate-50/95 px-5 py-5 transition hover:bg-white"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -132,17 +132,17 @@ export default async function AppHomePage() {
           </section>
 
           <section className="space-y-4">
-            <div className="rounded-[2.4rem] bg-white/84 p-5 ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-6">
+            <div className="rounded-[2.25rem] bg-white/84 p-5 ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-6">
               <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
                 <Sparkles className="size-4 text-emerald-600" />
                 This week
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="rounded-[1.6rem] bg-slate-50/95 p-4">
+                <div className="rounded-[1.75rem] bg-slate-50/95 p-4">
                   <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Sessions</p>
                   <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">{sessions.length}</p>
                 </div>
-                <div className="rounded-[1.6rem] bg-slate-50/95 p-4">
+                <div className="rounded-[1.75rem] bg-slate-50/95 p-4">
                   <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Waiting</p>
                   <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">
                     {sessions.reduce((sum, session) => sum + session.waitlistCount, 0)}
@@ -151,7 +151,7 @@ export default async function AppHomePage() {
               </div>
             </div>
 
-            <div className="rounded-[2.4rem] bg-white/84 p-5 ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-6">
+            <div className="rounded-[2.25rem] bg-white/84 p-5 ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-6">
               <p className="text-sm font-semibold text-slate-950">People already going</p>
               <div className="mt-4 flex -space-x-2">
                 {Array.from(new Set(sessions.flatMap((session) => session.confirmedNames)))

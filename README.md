@@ -34,3 +34,19 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Gem job application automation
+
+This repo includes a local Playwright script for Gem-hosted job applications and a repo-local Codex plugin scaffold in `plugins/job-applier`.
+
+1. Copy `docs/gem-application.example.json` to `gem-application.local.json`
+2. Update the JSON with your job URL or job URLs, resume path, and tailored answers
+3. Run `npm run apply:gem`
+
+Useful flags:
+
+- `npm run apply:gem -- --config path/to/file.json`
+- `npm run apply:gem -- --headless`
+- `npm run apply:gem -- --submit`
+
+By default the script fills each form, uploads the resume, and stops before final submission.

@@ -58,15 +58,15 @@ export default async function AdminSessionPage({
       <section className="space-y-5">
         {/* Stats row */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-[1.8rem] bg-white/84 p-4 text-center shadow-[0_16px_48px_-28px_rgba(15,23,42,0.24)] ring-1 ring-slate-200/70">
+          <div className="rounded-[1.75rem] bg-white/84 p-4 text-center shadow-[0_16px_48px_-28px_rgba(15,23,42,0.24)] ring-1 ring-slate-200/70">
             <p className="text-2xl font-bold text-emerald-600">{adminData.total_confirmed}</p>
             <p className="mt-1 text-xs font-medium text-slate-500">Confirmed</p>
           </div>
-          <div className="rounded-[1.8rem] bg-white/84 p-4 text-center shadow-[0_16px_48px_-28px_rgba(15,23,42,0.24)] ring-1 ring-slate-200/70">
+          <div className="rounded-[1.75rem] bg-white/84 p-4 text-center shadow-[0_16px_48px_-28px_rgba(15,23,42,0.24)] ring-1 ring-slate-200/70">
             <p className="text-2xl font-bold text-amber-600">{adminData.total_waitlisted}</p>
             <p className="mt-1 text-xs font-medium text-slate-500">Waitlisted</p>
           </div>
-          <div className="rounded-[1.8rem] bg-white/84 p-4 text-center shadow-[0_16px_48px_-28px_rgba(15,23,42,0.24)] ring-1 ring-slate-200/70">
+          <div className="rounded-[1.75rem] bg-white/84 p-4 text-center shadow-[0_16px_48px_-28px_rgba(15,23,42,0.24)] ring-1 ring-slate-200/70">
             <p className="text-2xl font-bold text-rose-600">{pendingCount}</p>
             <p className="mt-1 text-xs font-medium text-slate-500">Payment pending</p>
           </div>
@@ -74,13 +74,13 @@ export default async function AdminSessionPage({
 
         {/* Payment summary */}
         {sentCount > 0 && (
-          <div className="rounded-[1.8rem] bg-amber-50 px-5 py-4 text-sm text-amber-800 ring-1 ring-amber-100">
+          <div className="rounded-[1.75rem] bg-amber-50 px-5 py-4 text-sm text-amber-800 ring-1 ring-amber-100">
             <span className="font-semibold">{sentCount} player{sentCount !== 1 ? 's have' : ' has'} marked payment sent</span> — tap &ldquo;✅ Confirm Payment&rdquo; to verify.
           </div>
         )}
 
         {/* Participant list */}
-        <section className="rounded-[2.2rem] bg-white/78 px-5 py-5 ring-1 ring-slate-200/70 shadow-[0_20px_60px_-36px_rgba(15,23,42,0.26)]">
+        <section className="rounded-[2.25rem] bg-white/78 px-5 py-5 ring-1 ring-slate-200/70 shadow-[0_20px_60px_-36px_rgba(15,23,42,0.26)]">
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-full bg-slate-100">
               <Users className="size-4 text-slate-700" />
@@ -91,7 +91,7 @@ export default async function AdminSessionPage({
           </div>
 
           {adminData.participants.length === 0 && adminData.guests.length === 0 ? (
-            <div className="mt-4 rounded-[1.5rem] bg-slate-50 p-5 text-sm text-slate-500">
+            <div className="mt-4 rounded-[1.25rem] bg-slate-50 p-5 text-sm text-slate-500">
               No participants yet.
             </div>
           ) : (
@@ -112,7 +112,7 @@ export default async function AdminSessionPage({
 
         {/* Guests section */}
         {adminData.guests.length > 0 && (
-          <section className="rounded-[2.2rem] bg-white/78 px-5 py-5 ring-1 ring-slate-200/70 shadow-[0_20px_60px_-36px_rgba(15,23,42,0.26)]">
+          <section className="rounded-[2.25rem] bg-white/78 px-5 py-5 ring-1 ring-slate-200/70 shadow-[0_20px_60px_-36px_rgba(15,23,42,0.26)]">
             <div className="flex items-center gap-3">
               <div className="flex size-10 items-center justify-center rounded-full bg-slate-100">
                 <Users className="size-4 text-slate-700" />

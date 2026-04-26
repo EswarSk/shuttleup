@@ -1,3 +1,7 @@
+'use client';
+
+import { useRef } from 'react';
+
 import {
   acceptPromotionAction,
   cancelParticipationAction,
@@ -32,15 +36,11 @@ function getStatusLabel(currentUserState: SessionParticipantView | null) {
   }
 }
 
-function renderActionButtons({
-  currentUserState,
-  session,
-}: {
-  currentUserState: SessionParticipantView | null;
-  session: SessionDetail;
-}) {
-  if (currentUserState?.responseStatus === 'promoted_pending') {
-    return (
+function PromotionActions({ session }: { session: SessionDetail }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  return (
+    <>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <form action={acceptPromotionAction}>
           <input type="hidden" name="sessionId" value={session.id} />
@@ -49,19 +49,51 @@ function renderActionButtons({
           </Button>
         </form>
 
-        <form action={declinePromotionAction}>
-          <input type="hidden" name="sessionId" value={session.id} />
-          <Button
-            type="submit"
-            variant="outline"
-            size="lg"
-            className="w-full bg-white/10 text-white ring-white/10 hover:bg-white/16"
-          >
-            Pass for now
-          </Button>
-        </form>
+        <Button
+          type="button"
+          variant="outline"
+          size="lg"
+          className="w-full bg-white/10 text-white ring-white/10 hover:bg-white/16"
+          onClick={() => dialogRef.current?.showModal()}
+        >
+          Pass for now
+        </Button>
       </div>
-    );
+
+      <dialog
+        ref={dialogRef}
+        className="m-auto w-full max-w-sm rounded-[1.75rem] bg-white p-6 shadow-2xl backdrop:bg-slate-950/60"
+        onClose={() => dialogRef.current?.close()}
+      >
+        <h2 className="text-lg font-semibold text-slate-950">Pass on this seat?</h2>
+        <p className="mt-3 text-sm leading-7 text-slate-600">
+          The next player on the waitlist will be offered your spot immediately. This can&apos;t be undone.
+        </p>
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          <Button variant="outline" onClick={() => dialogRef.current?.close()} className="w-full">
+            Keep my seat
+          </Button>
+          <form action={declinePromotionAction}>
+            <input type="hidden" name="sessionId" value={session.id} />
+            <Button type="submit" variant="destructive" className="w-full">
+              Pass for now
+            </Button>
+          </form>
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+function renderActionButtons({
+  currentUserState,
+  session,
+}: {
+  currentUserState: SessionParticipantView | null;
+  session: SessionDetail;
+}) {
+  if (currentUserState?.responseStatus === 'promoted_pending') {
+    return <PromotionActions session={session} />;
   }
 
   const isJoined = currentUserState?.responseStatus === 'confirmed' || currentUserState?.responseStatus === 'waitlisted';
@@ -105,7 +137,7 @@ export function SessionActionPanel({
   const currentUserState = getCurrentUserState(session, currentUserId);
 
   return (
-    <div className="rounded-[1.7rem] bg-white/8 px-5 py-5 text-white ring-1 ring-white/12 backdrop-blur-xl">
+    <div className="rounded-[1.75rem] bg-white/8 px-5 py-5 text-white ring-1 ring-white/12 backdrop-blur-xl">
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-slate-300">RSVP as</p>

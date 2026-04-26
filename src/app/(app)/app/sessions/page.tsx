@@ -35,16 +35,17 @@ function initials(name: string) {
 
 const avatarTones = ['bg-[#111827]', 'bg-[#0f766e]', 'bg-[#7c3aed]', 'bg-[#db2777]'];
 
-export default async function SessionsPage({ searchParams }: { searchParams?: Promise<{ notice?: string }> }) {
+export default async function SessionsPage({ searchParams }: { searchParams?: Promise<{ notice?: string; noticeType?: string }> }) {
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const notice = resolvedSearchParams?.notice;
+  const noticeType = resolvedSearchParams?.noticeType;
   const { sessions } = await internalApiJson<SessionsListResponse>('/api/sessions/list');
 
   return (
     <AppShell title="Discover" subtitle="Find the right session, see the vibe instantly, and join without friction.">
       <section className="space-y-4">
         {notice ? (
-          <section className="rounded-[2rem] bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-900 ring-1 ring-emerald-100">
+          <section className={`rounded-[1.75rem] px-5 py-4 text-sm font-medium ring-1 ${noticeType === 'error' ? 'bg-rose-50 text-rose-900 ring-rose-100' : 'bg-emerald-50 text-emerald-900 ring-emerald-100'}`}>
             {notice}
           </section>
         ) : null}
@@ -60,7 +61,7 @@ export default async function SessionsPage({ searchParams }: { searchParams?: Pr
               <Link
                 key={session.id}
                 href={`/app/sessions/${session.id}`}
-                className="block overflow-hidden rounded-[2.6rem] bg-white/86 px-5 py-5 shadow-[0_24px_90px_-48px_rgba(15,23,42,0.34)] ring-1 ring-slate-200/75 transition duration-200 hover:-translate-y-0.5 hover:bg-white/94 sm:px-6 sm:py-6"
+                className="block overflow-hidden rounded-[2.25rem] bg-white/86 px-5 py-5 shadow-[0_24px_90px_-48px_rgba(15,23,42,0.34)] ring-1 ring-slate-200/75 transition duration-200 hover:-translate-y-0.5 hover:bg-white/94 sm:px-6 sm:py-6"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -73,21 +74,21 @@ export default async function SessionsPage({ searchParams }: { searchParams?: Pr
                 </div>
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-[1.8rem] bg-slate-50/95 p-4">
+                  <div className="rounded-[1.75rem] bg-slate-50/95 p-4">
                     <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
                       <Clock3 className="size-4" />
                       Time
                     </div>
                     <p className="mt-3 text-sm font-semibold text-slate-950">{formatTime(session.startAt, session.timezone)}</p>
                   </div>
-                  <div className="rounded-[1.8rem] bg-slate-50/95 p-4">
+                  <div className="rounded-[1.75rem] bg-slate-50/95 p-4">
                     <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
                       <MapPin className="size-4" />
                       Venue
                     </div>
                     <p className="mt-3 text-sm font-semibold text-slate-950">{session.venueName ?? 'Venue TBD'}</p>
                   </div>
-                  <div className="rounded-[1.8rem] bg-slate-50/95 p-4">
+                  <div className="rounded-[1.75rem] bg-slate-50/95 p-4">
                     <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
                       <Users className="size-4" />
                       Going

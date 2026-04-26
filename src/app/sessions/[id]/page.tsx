@@ -93,7 +93,7 @@ export default async function PublicSessionPage({
 
       {/* Hero card */}
       <div className="mx-auto max-w-xl px-4 py-8">
-        <div className="overflow-hidden rounded-[2.6rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_40%,#0f766e_100%)] px-6 py-8 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.6)]">
+        <div className="overflow-hidden rounded-[2.25rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_40%,#0f766e_100%)] px-6 py-8 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.6)]">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="bg-white/12 text-white ring-white/10">Badminton</Badge>
             {isFull ? (
@@ -128,7 +128,7 @@ export default async function PublicSessionPage({
         </div>
 
         {/* Spots progress */}
-        <div className="mt-5 rounded-[2rem] bg-white p-6 shadow-[0_20px_60px_-36px_rgba(15,23,42,0.22)] ring-1 ring-slate-200/70">
+        <div className="mt-5 rounded-[1.75rem] bg-white p-6 shadow-[0_20px_60px_-36px_rgba(15,23,42,0.22)] ring-1 ring-slate-200/70">
           <SpotsProgressBar
             spotsRemaining={session.spots_remaining}
             total={session.spots_remaining + (session.waitlist_depth > 0 ? 0 : 0)}
@@ -160,7 +160,7 @@ export default async function PublicSessionPage({
 
         {/* Waitlist notice */}
         {isFull && session.waitlist_depth > 0 && (
-          <div className="mt-4 rounded-[1.6rem] bg-amber-50 px-5 py-4 text-sm text-amber-800 ring-1 ring-amber-100">
+          <div className="mt-4 rounded-[1.75rem] bg-amber-50 px-5 py-4 text-sm text-amber-800 ring-1 ring-amber-100">
             <span className="font-semibold">{session.waitlist_depth} people</span> are already on the waitlist.
             Join to be notified if a spot opens up.
           </div>

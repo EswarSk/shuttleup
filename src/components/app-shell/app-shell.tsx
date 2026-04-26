@@ -68,7 +68,7 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
           </div>
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-7 pb-24 lg:pb-10">
+        <div className="flex min-w-0 flex-1 flex-col gap-7 pb-[calc(env(safe-area-inset-bottom,0px)_+_6rem)] lg:pb-10">
           <header className="px-1 pt-1 sm:px-2">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div className="max-w-3xl">

@@ -43,7 +43,7 @@ export function AdminGuestRow({
   );
 
   return (
-    <li className="flex flex-col gap-3 rounded-[1.6rem] bg-slate-50/90 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <li className="flex flex-col gap-3 rounded-[1.75rem] bg-slate-50/90 p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-slate-950">{guest.name}</p>
         {guest.venue_account_name && (
@@ -157,7 +157,7 @@ export function AdminParticipantRow({
   );
 
   return (
-    <li className="flex flex-col gap-3 rounded-[1.6rem] bg-slate-50/90 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <li className="flex flex-col gap-3 rounded-[1.75rem] bg-slate-50/90 p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-slate-950">{participant.name}</p>
         {participant.venue_account_name && (

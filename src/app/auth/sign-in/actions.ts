@@ -21,7 +21,7 @@ export async function signInAction(formData: FormData) {
   };
 
   if (!response.ok) {
-    redirect(`/auth/sign-in?notice=${encodeURIComponent(payload.error?.message ?? 'Unable to sign in.')}`);
+    redirect(`/auth/sign-in?notice=${encodeURIComponent(payload.error?.message ?? 'Unable to sign in.')}&noticeType=error`);
   }
 
   if (payload.data?.userId) {

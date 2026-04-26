@@ -5,7 +5,7 @@ export default function SignUpPage() {
     <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.14),_transparent_30%),linear-gradient(180deg,#f8fbff_0%,#eef4ff_100%)] px-4 py-8 text-slate-950 sm:px-6">
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl items-center justify-center">
         <div className="grid w-full gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <section className="rounded-[2.6rem] bg-white/88 p-8 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-10">
+          <section className="rounded-[2.25rem] bg-white/88 p-8 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-10">
             <h1 className="text-3xl font-semibold tracking-[-0.04em] text-slate-950">Create your account</h1>
             <p className="mt-3 text-sm leading-7 text-slate-600">
               Sign-up is coming soon. Use your invite credentials to sign in.
@@ -21,7 +21,7 @@ export default function SignUpPage() {
             </div>
           </section>
 
-          <section className="rounded-[2.8rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_45%,#0f766e_100%)] p-8 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.85)] sm:p-10">
+          <section className="rounded-[2.25rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_45%,#0f766e_100%)] p-8 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.85)] sm:p-10">
             <p className="text-sm font-medium text-emerald-200">Why ShuttleUp</p>
             <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em]">Less coordination. More badminton.</h2>
             <ul className="mt-6 space-y-4 text-sm leading-7 text-slate-200 sm:text-base">

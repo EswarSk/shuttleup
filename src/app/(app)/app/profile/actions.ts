@@ -17,7 +17,7 @@ export async function saveProfileAction(formData: FormData) {
   const payload = (await response.json()) as { redirectTo?: string; error?: string };
 
   if (!response.ok) {
-    redirect(`/app/profile?notice=${encodeURIComponent(payload.error ?? 'Unable to save profile.')}`);
+    redirect(`/app/profile?notice=${encodeURIComponent(payload.error ?? 'Unable to save profile.')}&noticeType=error`);
   }
 
   redirect(payload.redirectTo ?? '/app/profile');

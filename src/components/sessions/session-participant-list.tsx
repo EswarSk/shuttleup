@@ -34,13 +34,13 @@ export function SessionParticipantList({
         <h3 className="text-lg font-semibold text-slate-950">{title}</h3>
 
         {participants.length === 0 ? (
-          <div className="mt-4 rounded-[1.5rem] bg-slate-50/85 p-5 text-sm leading-7 text-slate-500">{emptyText}</div>
+          <div className="mt-4 rounded-[1.25rem] bg-slate-50/85 p-5 text-sm leading-7 text-slate-500">{emptyText}</div>
         ) : (
           <ul className="mt-4 space-y-3">
             {participants.map((participant) => (
               <li
                 key={participant.id}
-                className="flex flex-col gap-3 rounded-[1.5rem] bg-slate-50/88 p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-[1.25rem] bg-slate-50/88 p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-3">

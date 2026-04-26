@@ -38,11 +38,12 @@ export default async function SessionDetailPage({
   searchParams,
 }: {
   params: Promise<{ sessionId: string }>;
-  searchParams?: Promise<{ notice?: string }>;
+  searchParams?: Promise<{ notice?: string; noticeType?: string }>;
 }) {
   const { sessionId } = await params;
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const notice = resolvedSearchParams?.notice;
+  const noticeType = resolvedSearchParams?.noticeType;
   const currentUserId = await getCurrentUserId();
 
   if (!currentUserId) {
@@ -99,12 +100,12 @@ export default async function SessionDetailPage({
     <AppShell title={session.title} subtitle="Time, place, lineup, and RSVP — all in one smooth decision screen.">
       <section className="space-y-5">
         {notice ? (
-          <section className="rounded-[2rem] bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-900 ring-1 ring-emerald-100">
+          <section className={`rounded-[1.75rem] px-5 py-4 text-sm font-medium ring-1 ${noticeType === 'error' ? 'bg-rose-50 text-rose-900 ring-rose-100' : 'bg-emerald-50 text-emerald-900 ring-emerald-100'}`}>
             {notice}
           </section>
         ) : null}
 
-        <section className="overflow-hidden rounded-[2.8rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_40%,#0f766e_100%)] px-6 py-7 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.85)] sm:px-8 sm:py-9">
+        <section className="overflow-hidden rounded-[2.25rem] bg-[linear-gradient(135deg,#0f172a_0%,#18181b_40%,#0f766e_100%)] px-6 py-7 text-white shadow-[0_36px_120px_-54px_rgba(15,23,42,0.85)] sm:px-8 sm:py-9">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="bg-white/12 text-white ring-white/10">{formatDate(session.sessionDate, session.timezone)}</Badge>
             <Badge className="bg-white/12 text-white ring-white/10">{spotBadgeLabel}</Badge>
@@ -184,7 +185,7 @@ export default async function SessionDetailPage({
             {/* Admin link */}
             <Link
               href={`/app/sessions/${sessionId}/admin`}
-              className="flex items-center gap-3 rounded-[2rem] bg-white/80 px-5 py-4 text-sm font-medium text-slate-700 ring-1 ring-slate-200/70 transition hover:bg-white hover:text-slate-950"
+              className="flex items-center gap-3 rounded-[1.75rem] bg-white/80 px-5 py-4 text-sm font-medium text-slate-700 ring-1 ring-slate-200/70 transition hover:bg-white hover:text-slate-950"
             >
               <span className="flex size-8 items-center justify-center rounded-full bg-slate-100">
                 <Shield className="size-4 text-slate-600" />
@@ -192,7 +193,7 @@ export default async function SessionDetailPage({
               Admin dashboard
             </Link>
 
-            <section className="rounded-[2.4rem] bg-white/84 p-6 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl">
+            <section className="rounded-[2.25rem] bg-white/84 p-6 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl">
               <h3 className="text-lg font-semibold tracking-tight text-slate-950">Venue</h3>
               <p className="mt-4 text-base font-semibold text-slate-950">{session.venueName ?? 'Venue TBD'}</p>
               <p className="mt-2 text-sm leading-7 text-slate-600">{session.venueAddress ?? 'Address not set'}</p>

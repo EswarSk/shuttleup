@@ -48,7 +48,7 @@ export function SessionSummaryCard({ session }: { session: SessionSummary }) {
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-[1.5rem] bg-slate-50/90 p-4">
+            <div className="rounded-[1.25rem] bg-slate-50/90 p-4">
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-500">
                 <Clock3 className="size-4" />
                 Time
@@ -57,7 +57,7 @@ export function SessionSummaryCard({ session }: { session: SessionSummary }) {
                 {formatSessionTime(session.startAt, session.timezone)} – {formatSessionTime(session.endAt, session.timezone)}
               </p>
             </div>
-            <div className="rounded-[1.5rem] bg-slate-50/90 p-4">
+            <div className="rounded-[1.25rem] bg-slate-50/90 p-4">
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-500">
                 <MapPin className="size-4" />
                 Venue
@@ -65,7 +65,7 @@ export function SessionSummaryCard({ session }: { session: SessionSummary }) {
               <p className="mt-3 text-sm font-semibold text-slate-950">{session.venueName ?? 'Venue TBD'}</p>
               <p className="mt-1 text-xs text-slate-500">{session.venueAddress ?? 'Address not set'}</p>
             </div>
-            <div className="rounded-[1.5rem] bg-slate-50/90 p-4">
+            <div className="rounded-[1.25rem] bg-slate-50/90 p-4">
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-500">
                 <Users className="size-4" />
                 Roster

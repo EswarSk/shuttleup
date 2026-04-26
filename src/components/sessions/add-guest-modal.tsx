@@ -75,7 +75,7 @@ export function AddGuestModal({ sessionId, open, onClose }: AddGuestModalProps) 
   return (
     <dialog
       ref={dialogRef}
-      className="m-auto w-full max-w-sm rounded-[2rem] bg-white p-0 shadow-2xl backdrop:bg-slate-950/60"
+      className="m-auto w-full max-w-sm rounded-[1.75rem] bg-white p-0 shadow-2xl backdrop:bg-slate-950/60"
       onClose={onClose}
     >
       <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
@@ -91,7 +91,7 @@ export function AddGuestModal({ sessionId, open, onClose }: AddGuestModalProps) 
 
       {result ? (
         <div className="space-y-4 p-6">
-          <div className="rounded-[1.5rem] bg-emerald-50 p-4 ring-1 ring-emerald-100">
+          <div className="rounded-[1.25rem] bg-emerald-50 p-4 ring-1 ring-emerald-100">
             <p className="text-sm font-semibold text-emerald-900">{result.guest_name} added!</p>
             <p className="mt-2 text-sm leading-6 text-emerald-800">{result.payment_instructions}</p>
           </div>
@@ -102,7 +102,7 @@ export function AddGuestModal({ sessionId, open, onClose }: AddGuestModalProps) 
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4 p-6">
           {error && (
-            <div className="rounded-[1.2rem] bg-rose-50 px-4 py-3 text-sm text-rose-700 ring-1 ring-rose-100">
+            <div className="rounded-[1.25rem] bg-rose-50 px-4 py-3 text-sm text-rose-700 ring-1 ring-rose-100">
               {error}
             </div>
           )}

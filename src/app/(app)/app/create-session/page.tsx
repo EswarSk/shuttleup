@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 
 
 import { AppShell } from '@/components/app-shell/app-shell';
+import { SubmitButton } from '@/components/ui/submit-button';
 import { getCurrentUser } from '@/lib/auth/session';
 import { getSuggestedSessionDefaults, getVenuesForSelection, initializeLocalAppState } from '@/lib/dev/local-app-store';
 
@@ -32,12 +33,12 @@ export default async function CreateSessionPage({ searchParams }: { searchParams
     <AppShell title="Create session" subtitle="Set the basics clearly so players can decide fast and show up ready.">
       <section className="space-y-5">
         {notice ? (
-          <section className="rounded-[2rem] bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-900 ring-1 ring-emerald-100">
+          <section className="rounded-[1.75rem] bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-900 ring-1 ring-emerald-100">
             {notice}
           </section>
         ) : null}
 
-        <section className="rounded-[2.4rem] bg-white/84 p-6 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-8">
+        <section className="rounded-[2.25rem] bg-white/84 p-6 shadow-[0_24px_80px_-44px_rgba(15,23,42,0.32)] ring-1 ring-slate-200/75 backdrop-blur-xl sm:p-8">
           <form action={createSessionAction} className="grid gap-6">
             <section className="grid gap-5 md:grid-cols-2">
               <div className="md:col-span-2">
@@ -153,14 +154,17 @@ export default async function CreateSessionPage({ searchParams }: { searchParams
                 <label className="block text-sm font-medium text-slate-700" htmlFor="notes">
                   Notes
                 </label>
-                <textarea id="notes" name="notes" rows={4} placeholder="Competitive doubles. Bring feather shuttles." className="mt-2 w-full rounded-[1.5rem] bg-slate-50 px-4 py-3 text-sm ring-1 ring-slate-200 outline-none" />
+                <textarea id="notes" name="notes" rows={4} placeholder="Competitive doubles. Bring feather shuttles." className="mt-2 w-full rounded-[1.25rem] bg-slate-50 px-4 py-3 text-sm ring-1 ring-slate-200 outline-none" />
               </div>
             </section>
 
             <div>
-              <button type="submit" className="inline-flex h-12 w-full items-center justify-center rounded-full bg-slate-950 text-sm font-semibold text-white shadow-[0_18px_40px_-22px_rgba(15,23,42,0.8)] transition hover:bg-slate-800">
+              <SubmitButton
+                pendingText="Creating…"
+                className="inline-flex h-12 w-full items-center justify-center rounded-full bg-slate-950 text-sm font-semibold text-white shadow-[0_18px_40px_-22px_rgba(15,23,42,0.8)] transition hover:bg-slate-800"
+              >
                 Create session
-              </button>
+              </SubmitButton>
             </div>
           </form>
         </section>

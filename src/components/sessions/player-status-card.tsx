@@ -96,7 +96,7 @@ function PaymentSection({
 
   if (paymentStatus === 'confirmed') {
     return (
-      <div className="flex items-center gap-2 rounded-[1.4rem] bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 ring-1 ring-emerald-100">
+      <div className="flex items-center gap-2 rounded-[1.25rem] bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 ring-1 ring-emerald-100">
         <CheckCircle className="size-4 shrink-0 text-emerald-600" />
         Payment confirmed
       </div>
@@ -105,7 +105,7 @@ function PaymentSection({
 
   if (paymentStatus === 'sent') {
     return (
-      <div className="flex items-center gap-2 rounded-[1.4rem] bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 ring-1 ring-amber-100">
+      <div className="flex items-center gap-2 rounded-[1.25rem] bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 ring-1 ring-amber-100">
         <Clock3 className="size-4 shrink-0 text-amber-600" />
         Payment sent — awaiting confirmation
       </div>
@@ -123,7 +123,7 @@ function PaymentSection({
   };
 
   return (
-    <div className="space-y-3 rounded-[1.6rem] bg-rose-50 p-4 ring-1 ring-rose-100">
+    <div className="space-y-3 rounded-[1.75rem] bg-rose-50 p-4 ring-1 ring-rose-100">
       <div className="flex items-center gap-2 text-sm font-semibold text-rose-800">
         <XCircle className="size-4 shrink-0 text-rose-600" />
         Payment pending — ${amountDollars} due
@@ -188,7 +188,7 @@ export function PlayerStatusCard({
 
   return (
     <>
-      <div className="space-y-4 rounded-[2rem] bg-white/84 p-5 shadow-[0_20px_60px_-36px_rgba(15,23,42,0.28)] ring-1 ring-slate-200/70">
+      <div className="space-y-4 rounded-[1.75rem] bg-white/84 p-5 shadow-[0_20px_60px_-36px_rgba(15,23,42,0.28)] ring-1 ring-slate-200/70">
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-base font-semibold text-slate-950">Your status</h3>
           <StatusBadge
@@ -223,7 +223,7 @@ export function PlayerStatusCard({
       {/* Cancel confirmation dialog */}
       <dialog
         ref={dialogRef}
-        className="m-auto w-full max-w-sm rounded-[2rem] bg-white p-6 shadow-2xl backdrop:bg-slate-950/60"
+        className="m-auto w-full max-w-sm rounded-[1.75rem] bg-white p-6 shadow-2xl backdrop:bg-slate-950/60"
         onClose={() => setShowCancelDialog(false)}
       >
         <h2 className="text-lg font-semibold text-slate-950">

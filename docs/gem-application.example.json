@@ -1,0 +1,19 @@
+{
+  "jobUrls": [
+    "https://jobs.gem.com/backops-ai/am9icG9zdDp3xzj_1vKOJ8ruu57g9YyM"
+  ],
+  "resumePath": "/Users/your-name/Downloads/resume.pdf",
+  "firstName": "Eswara",
+  "lastName": "Vegi",
+  "email": "skeswar2@gmail.com",
+  "linkedinUrl": "https://www.linkedin.com/in/eswaravegi",
+  "heardAbout": "Gem careers page",
+  "whyInterested": "I am interested in BackOps AI because the role sits at the intersection of agentic AI, full-stack product development, and real operational impact.",
+  "proudOf": "I am most proud of architecting and productionizing an AI-powered content quality system at Rokt.",
+  "nextRole": "In my next role, I am looking for strong ownership, a fast-moving team, and the opportunity to build production systems from concept through scale.",
+  "newTechnology": "I am especially excited by agentic workflows built on top of strong evaluation and safety infrastructure, including LangGraph, tool calling, and retrieval-backed generation.",
+  "location": "San Francisco, CA",
+  "bayAreaCommute": true,
+  "requiresVisaSponsorship": true,
+  "portfolioUrl": ""
+}

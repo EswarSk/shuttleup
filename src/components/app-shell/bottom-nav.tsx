@@ -17,7 +17,7 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 pt-2 lg:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-50 px-4 pb-[calc(env(safe-area-inset-bottom,0px)_+_1rem)] pt-2 lg:hidden">
       <div className="mx-auto max-w-md rounded-full bg-white/88 p-2 shadow-[0_20px_60px_-25px_rgba(15,23,42,0.35)] ring-1 ring-slate-200/80 backdrop-blur-xl">
         <ul className="grid grid-cols-4 gap-1">
           {items.map((item) => {
