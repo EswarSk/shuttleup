@@ -7,11 +7,17 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "vercel dev",
-    "start": "vercel dev"
+    "dev": "tsx watch server.ts",
+    "start": "tsx server.ts",
+    "seed": "tsx scripts/seed.ts",
+    "test:scenarios": "tsx scripts/scenario-checks.ts",
+    "test:load:1000": "tsx scripts/load-test-1000.ts"
   },
   "dependencies": {
+    "@hono/node-server": "^1.19.3",
+    "dotenv": "^16.6.1",
     "hono": "^4.10.4",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "tsx": "^4.21.0"
   }
 }

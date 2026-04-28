@@ -108,3 +108,23 @@ create table if not exists notifications (
   read_at timestamptz,
   created_at timestamptz not null default now()
 );
+
+create table if not exists notification_jobs (
+  id text primary key,
+  user_id text not null references users(id) on delete cascade,
+  type text not null,
+  title text not null,
+  body text not null,
+  action_url text,
+  expires_at timestamptz,
+  payload_json text,
+  status text not null default 'pending',
+  attempts int not null default 0,
+  available_at timestamptz not null default now(),
+  processed_at timestamptz,
+  error_message text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_notification_jobs_status_available on notification_jobs(status, available_at);

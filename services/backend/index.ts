@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { getCookie, setCookie } from 'hono/cookie';
 import { cors } from 'hono/cors';
 import { Pool, type PoolClient } from 'pg';
+import { enqueueNotificationJob } from './queue';
 
 const AUTH_COOKIE = process.env.AUTH_COOKIE_NAME ?? 'shuttleup-auth-user';
 const COOKIE_SECURE = process.env.AUTH_COOKIE_SECURE === 'true';
@@ -27,8 +28,13 @@ app.use(
   })
 );
 
-function jsonError(message: string, status = 400) {
-  return new Response(JSON.stringify({ error: message }), {
+function safeErrorMessage(message: unknown, fallback = 'Internal server error') {
+  if (typeof message === 'string' && message.trim()) return message;
+  return fallback;
+}
+
+function jsonError(message: unknown, status = 400) {
+  return new Response(JSON.stringify({ error: safeErrorMessage(message) }), {
     status,
     headers: { 'content-type': 'application/json' },
   });
@@ -526,8 +532,86 @@ async function promoteNextWaitlistedParticipant(client: PoolClient, sessionId: s
        values ($1,$2,$3,$4,'confirmed',$5,now())`,
       [crypto.randomUUID(), next.id, sessionId, actorUserId, JSON.stringify({ source: 'auto_promotion' })]
     );
+    await enqueueNotificationJob(pool, {
+      userId: next.user_id as string,
+      type: 'slot_confirmed',
+      title: 'You are confirmed',
+      body: `You've been confirmed for "${session.title}".`,
+      actionUrl: `/app/sessions/${sessionId}`,
+    });
+  } else {
+    await enqueueNotificationJob(pool, {
+      userId: next.user_id as string,
+      type: 'slot_offer',
+      title: 'Spot available!',
+      body: `A spot opened for "${session.title}". Accept within 30 minutes.`,
+      actionUrl: `/app/sessions/${sessionId}`,
+      expiresAt: offerExpiresAt ? new Date(offerExpiresAt * 1000) : null,
+      payload: { sessionId, participantId: next.id, mode: 'offer_then_confirm' },
+    });
   }
   return { participantId: next.id, userId: next.user_id, status: isOffer ? 'promoted_pending' : 'confirmed' };
+}
+
+async function expireStaleOffers(sessionId?: string, existingClient?: PoolClient) {
+  const ownClient = !existingClient;
+  const client = existingClient ?? (await pool.connect());
+  try {
+    if (ownClient) await client.query('begin');
+    const staleOffers = await client.query(
+      `select id, session_id, user_id
+         from session_participants
+        where response_status='promoted_pending'
+          and offer_expires_at is not null
+          and offer_expires_at < extract(epoch from now())::bigint
+          ${sessionId ? 'and session_id = $1' : ''}
+        for update skip locked`,
+      sessionId ? [sessionId] : []
+    );
+
+    for (const stale of staleOffers.rows) {
+      const wl = await client.query(
+        `select coalesce(max(waitlist_position),0)::int as max
+           from session_participants
+          where session_id=$1`,
+        [stale.session_id]
+      );
+      const newPosition = Number(wl.rows[0]?.max ?? 0) + 1;
+      await client.query(
+        `update session_participants
+            set response_status='waitlisted',
+                waitlist_position=$2,
+                waitlisted_at=now(),
+                promotion_expires_at=null,
+                offer_token=null,
+                offer_expires_at=null,
+                updated_at=now()
+          where id=$1`,
+        [stale.id, newPosition]
+      );
+      await client.query(
+        `insert into session_participant_events (id, session_participant_id, session_id, actor_user_id, event_type, created_at)
+         values ($1,$2,$3,null,'promotion_expired',now())`,
+        [crypto.randomUUID(), stale.id, stale.session_id]
+      );
+      await enqueueNotificationJob(pool, {
+        userId: stale.user_id as string,
+        type: 'offer_expired',
+        title: 'Spot offer expired',
+        body: 'Your slot offer expired and you were returned to the waitlist.',
+        actionUrl: `/app/sessions/${stale.session_id}`,
+      });
+      await promoteNextWaitlistedParticipant(client, stale.session_id as string, null);
+    }
+
+    if (ownClient) await client.query('commit');
+    return { expired: staleOffers.rows.length };
+  } catch (error) {
+    if (ownClient) await client.query('rollback');
+    throw error;
+  } finally {
+    if (ownClient) client.release();
+  }
 }
 
 app.post('/api/sessions/:sessionId/join', async (c) => {
@@ -536,6 +620,7 @@ app.post('/api/sessions/:sessionId/join', async (c) => {
   const sessionId = c.req.param('sessionId');
 
   await runInTx(async (client) => {
+    await expireStaleOffers(sessionId, client);
     const sessionRes = await client.query(`select * from sessions where id=$1 for update`, [sessionId]);
     const session = sessionRes.rows[0];
     if (!session) throw new Error('Session not found');
@@ -602,6 +687,7 @@ app.post('/api/sessions/:sessionId/cancel', async (c) => {
   if (userId instanceof Response) return userId;
   const sessionId = c.req.param('sessionId');
   await runInTx(async (client) => {
+    await expireStaleOffers(sessionId, client);
     const participantRes = await client.query(
       `select * from session_participants where session_id=$1 and user_id=$2 for update`,
       [sessionId, userId]
@@ -655,6 +741,15 @@ app.post('/api/sessions/:sessionId/accept-offer', async (c) => {
        values ($1,$2,$3,$4,'confirmed',$5,now())`,
       [crypto.randomUUID(), participant.id, sessionId, userId, JSON.stringify({ source: 'promotion_acceptance' })]
     );
+    const sessionTitleRes = await client.query(`select title from sessions where id=$1`, [sessionId]);
+    const sessionTitle = String(sessionTitleRes.rows[0]?.title ?? 'your session');
+    await enqueueNotificationJob(pool, {
+      userId,
+      type: 'slot_confirmed',
+      title: 'You are confirmed',
+      body: `You've been confirmed for "${sessionTitle}".`,
+      actionUrl: `/app/sessions/${sessionId}`,
+    });
   });
   return c.json({ ok: true, redirectTo: `/app/sessions/${sessionId}?notice=Seat%20accepted.%20You%20are%20confirmed.` });
 });
@@ -696,6 +791,18 @@ app.patch('/api/sessions/:sessionId/payment', async (c) => {
     if (!row) return jsonError('Participant not found', 404);
     if (row.response_status !== 'confirmed') return jsonError('Only confirmed participants can mark payment as sent', 403);
     await pool.query(`update session_participants set payment_status='sent', updated_at=now() where id=$1`, [row.id]);
+    const session = await pool.query(`select created_by_user_id, title from sessions where id=$1`, [sessionId]);
+    const organizerId = session.rows[0]?.created_by_user_id as string | undefined;
+    const title = String(session.rows[0]?.title ?? 'your session');
+    if (organizerId) {
+      await enqueueNotificationJob(pool, {
+        userId: organizerId,
+        type: 'payment_request',
+        title: 'Payment marked as sent',
+        body: `A player marked payment as sent for "${title}".`,
+        actionUrl: `/app/sessions/${sessionId}/admin`,
+      });
+    }
     return c.json({ ok: true });
   }
   if (body.action === 'confirm') {
@@ -708,6 +815,13 @@ app.patch('/api/sessions/:sessionId/payment', async (c) => {
     const participant = await pool.query(`select id from session_participants where session_id=$1 and user_id=$2`, [sessionId, targetUserId]);
     if (!participant.rows[0]) return jsonError('Participant not found', 404);
     await pool.query(`update session_participants set payment_status='confirmed', updated_at=now() where id=$1`, [participant.rows[0].id]);
+    await enqueueNotificationJob(pool, {
+      userId: targetUserId,
+      type: 'payment_confirmed',
+      title: 'Payment confirmed',
+      body: 'Your payment has been confirmed.',
+      actionUrl: `/app/sessions/${sessionId}`,
+    });
     return c.json({ ok: true });
   }
   return jsonError(`Unknown action: ${String(body.action)}`, 400);
@@ -830,8 +944,13 @@ app.post('/api/sessions/:sessionId/guests', async (c) => {
 
 app.notFound((c) => jsonError(`Not found: ${new URL(c.req.url).pathname}`, 404));
 
+app.post('/api/internal/maintenance/expire-offers', async () => {
+  const result = await expireStaleOffers();
+  return Response.json({ ok: true, ...result });
+});
+
 app.onError((error) => {
-  const message = error instanceof Error ? error.message : 'Internal server error';
+  const message = error instanceof Error ? error.message : error;
   return jsonError(message, 500);
 });
 
