@@ -1,6 +1,8 @@
 export function getInternalApiBaseUrl() {
-  if (process.env.INTERNAL_API_BASE_URL) {
-    return process.env.INTERNAL_API_BASE_URL.replace(/\/$/, '');
+  const configuredBase = process.env.BACKEND_API_BASE_URL ?? process.env.INTERNAL_API_BASE_URL;
+
+  if (configuredBase) {
+    return configuredBase.replace(/\/$/, '');
   }
   const port = process.env.PORT ?? '3000';
   return `http://localhost:${port}`;
