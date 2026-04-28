@@ -9,5 +9,9 @@
   "scripts": {
     "dev": "vercel dev",
     "start": "vercel dev"
+  },
+  "dependencies": {
+    "hono": "^4.10.4",
+    "pg": "^8.16.3"
   }
 }

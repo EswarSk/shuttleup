@@ -1,41 +1,61 @@
-# ShuttleUp Backend Service (Decoupling Adapter)
+# ShuttleUp Backend Service
 
-This folder is a separate deployable backend service intended to sit between the UI app and backend domain logic.
+This is a standalone TypeScript backend service for ShuttleUp, designed to be deployed as a separate Vercel project and backed by Postgres.
 
-## What this currently does
+## Features implemented
 
-- Exposes `/api/health`
-- Proxies all `/api/*` requests to an upstream API base URL
+- Auth APIs (`/api/auth/*`) with cookie-based session
+- Profile APIs (`/api/profile*`)
+- Notifications APIs (`/api/notifications*`)
+- Sessions APIs:
+  - list/create/detail/update
+  - join/cancel/accept-offer/decline-offer
+  - guests
+  - payment
+  - admin summary
+  - public session view
 
-This gives you an immediate, low-risk way to decouple UI deployment from backend deployment while preserving existing behavior.
+## Runtime
+
+- Framework: Hono (`services/backend/index.ts`)
+- Database: Postgres via `pg`
 
 ## Environment variables
 
-- `UPSTREAM_API_BASE_URL` (required): The current API origin to forward requests to.
-  - Example: `https://your-current-app.vercel.app`
+Copy `.env.example` and set:
+
+- `DATABASE_URL`
+- `DEFAULT_GROUP_ID`
+- `DEFAULT_TIMEZONE`
+- `AUTH_COOKIE_NAME`
+- `AUTH_COOKIE_SECURE`
+- `AUTH_COOKIE_SAME_SITE`
+- `AUTH_COOKIE_DOMAIN` (optional)
+- `FRONTEND_ORIGIN`
+
+## Schema setup
+
+Run the SQL in `services/backend/sql/schema.sql` against your Postgres database.
+
+## Local run
+
+From `services/backend`:
+
+```bash
+npm install
+npm run dev
+```
 
 ## Deploy on Vercel
 
 1. Create a new Vercel project with root directory `services/backend`.
-2. Set `UPSTREAM_API_BASE_URL`.
+2. Add required env vars.
 3. Deploy.
 
-## Point the UI to this backend
+## Connect UI to backend
 
-In the UI project, set:
+In UI project env:
 
-- `BACKEND_API_BASE_URL=https://<your-backend-service-domain>`
+- `BACKEND_API_BASE_URL=https://<backend-service-domain>`
 
-`src/lib/api/config.ts` now prefers `BACKEND_API_BASE_URL` and falls back to `INTERNAL_API_BASE_URL`.
-
-## Next migration step (recommended)
-
-Replace proxy forwarding incrementally with native backend handlers by domain:
-
-1. Auth/session identity
-2. Sessions CRUD
-3. Roster join/cancel/promotion
-4. Guests + payment
-5. Notifications
-
-Then remove `UPSTREAM_API_BASE_URL` dependency.
+The UI uses this via `/Users/eswaravegi/shuttleup/src/lib/api/config.ts`.
