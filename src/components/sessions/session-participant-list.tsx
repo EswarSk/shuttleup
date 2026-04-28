@@ -1,19 +1,35 @@
-import { Clock3, Medal, UserRound } from 'lucide-react';
+'use client';
 
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { useState } from 'react';
+
 import type { SessionParticipantView } from '@/lib/data/session-detail';
 
-function skillTone(skillLevel: SessionParticipantView['skillLevel']) {
-  switch (skillLevel) {
-    case 'beginner':
-      return 'bg-sky-50 text-sky-700 ring-sky-100';
-    case 'intermediate':
-      return 'bg-emerald-50 text-emerald-700 ring-emerald-100';
-    case 'advanced':
-      return 'bg-amber-50 text-amber-700 ring-amber-100';
-    case 'competitive':
-      return 'bg-rose-50 text-rose-700 ring-rose-100';
+const INITIAL_VISIBLE = 8;
+
+const avatarTones = [
+  'bg-[#111827]','bg-[#0f766e]','bg-[#7c3aed]','bg-[#db2777]',
+  'bg-[#1d4ed8]','bg-[#b45309]','bg-[#0369a1]','bg-[#15803d]',
+];
+
+function avatarTone(name: string) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  return avatarTones[Math.abs(hash) % avatarTones.length];
+}
+
+function initials(name: string) {
+  return name.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase();
+}
+
+function statusLabel(status: SessionParticipantView['responseStatus'], waitlistPosition?: number | null) {
+  switch (status) {
+    case 'confirmed':        return { text: 'Going', color: 'text-emerald-600' };
+    case 'waitlisted':       return { text: waitlistPosition ? `#${waitlistPosition} on waitlist` : 'Waitlisted', color: 'text-amber-600' };
+    case 'promoted_pending': return { text: 'Offer pending', color: 'text-blue-600' };
+    case 'cancelled':        return { text: 'Cancelled', color: 'text-slate-400' };
+    case 'no_show':          return { text: 'No-show', color: 'text-rose-500' };
+    default:                 return { text: status.replace('_', ' '), color: 'text-slate-400' };
   }
 }
 
@@ -28,57 +44,68 @@ export function SessionParticipantList({
   participants: SessionParticipantView[];
   showWaitlistPosition?: boolean;
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const canExpand = participants.length > INITIAL_VISIBLE;
+  const visible = expanded ? participants : participants.slice(0, INITIAL_VISIBLE);
+
   return (
-    <Card className="bg-white/78 ring-1 ring-slate-200/70">
-      <CardContent className="p-5 sm:p-6">
-        <h3 className="text-lg font-semibold text-slate-950">{title}</h3>
-
-        {participants.length === 0 ? (
-          <div className="mt-4 rounded-[1.25rem] bg-slate-50/85 p-5 text-sm leading-7 text-slate-500">{emptyText}</div>
-        ) : (
-          <ul className="mt-4 space-y-3">
-            {participants.map((participant) => (
-              <li
-                key={participant.id}
-                className="flex flex-col gap-3 rounded-[1.25rem] bg-slate-50/88 p-4 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-3">
-                    <span className="flex size-11 items-center justify-center rounded-full bg-slate-950 text-sm font-semibold text-white">
-                      {participant.fullName
-                        .split(' ')
-                        .map((part) => part[0])
-                        .join('')
-                        .slice(0, 2)}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate font-semibold text-slate-950">{participant.fullName}</p>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                        <span className="inline-flex items-center gap-1">
-                          <UserRound className="size-3.5" />
-                          {participant.responseStatus.replace('_', ' ')}
-                        </span>
-                        {showWaitlistPosition && participant.waitlistPosition ? (
-                          <span className="inline-flex items-center gap-1">
-                            <Clock3 className="size-3.5" />Queue #{participant.waitlistPosition}
-                          </span>
-                        ) : null}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge className={skillTone(participant.skillLevel)}>
-                    <Medal className="mr-1 size-3.5" />
-                    {participant.skillLevel}
-                  </Badge>
-                </div>
-              </li>
-            ))}
-          </ul>
+    <div className="overflow-hidden rounded-2xl bg-white border border-slate-100">
+      <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+        <h3 className="text-sm font-bold text-slate-950">{title}</h3>
+        {participants.length > 0 && (
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-500">
+            {participants.length}
+          </span>
         )}
-      </CardContent>
-    </Card>
+      </div>
+
+      {participants.length === 0 ? (
+        <div className="px-5 py-4 text-sm text-slate-400">
+          {emptyText}
+        </div>
+      ) : (
+        <div className="divide-y divide-slate-50">
+          {visible.map((participant) => {
+            const label = statusLabel(participant.responseStatus, showWaitlistPosition ? participant.waitlistPosition : null);
+            const isMuted = participant.responseStatus === 'cancelled' || participant.responseStatus === 'no_show';
+            return (
+              <div
+                key={participant.id}
+                className="flex items-center gap-3 px-5 py-3 transition hover:bg-slate-50"
+              >
+                <div
+                  className={`flex size-8 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white ${avatarTone(participant.fullName)}`}
+                  style={{ opacity: isMuted ? 0.4 : 1 }}
+                >
+                  {initials(participant.fullName)}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className={`truncate text-sm font-medium ${isMuted ? 'text-slate-400 line-through' : 'text-slate-950'}`}>
+                    {participant.fullName}
+                  </p>
+                </div>
+
+                <span className={`shrink-0 text-xs font-semibold ${label.color}`}>{label.text}</span>
+              </div>
+            );
+          })}
+
+          {canExpand && (
+            <button
+              type="button"
+              onClick={() => setExpanded(!expanded)}
+              className="flex w-full items-center justify-center gap-1.5 py-3 text-xs font-semibold text-slate-400 transition hover:text-slate-700"
+            >
+              {expanded ? (
+                <><ChevronUp className="size-3.5" /> Show less</>
+              ) : (
+                <><ChevronDown className="size-3.5" /> Show {participants.length - INITIAL_VISIBLE} more</>
+              )}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

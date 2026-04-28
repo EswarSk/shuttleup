@@ -1,15 +1,14 @@
-import { Clock3, MapPin, Users } from 'lucide-react';
+import { Clock3, MapPin } from 'lucide-react';
 import Link from 'next/link';
 
 import { AppShell } from '@/components/app-shell/app-shell';
 import { SessionListEmptyState } from '@/components/sessions/session-list-empty-state';
-import { Badge } from '@/components/ui/badge';
 import { internalApiJson } from '@/lib/api/client';
 import type { SessionsListResponse } from '@/lib/api/types';
 
 function formatDay(date: Date | string, timezone: string) {
   return new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
+    weekday: 'short',
     month: 'short',
     day: 'numeric',
     timeZone: timezone,
@@ -25,104 +24,156 @@ function formatTime(date: Date | string, timezone: string) {
 }
 
 function initials(name: string) {
-  return name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+  return name.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase();
 }
 
-const avatarTones = ['bg-[#111827]', 'bg-[#0f766e]', 'bg-[#7c3aed]', 'bg-[#db2777]'];
+const avatarPalette = ['bg-[#0f766e]', 'bg-[#7c3aed]', 'bg-[#db2777]', 'bg-[#1d4ed8]', 'bg-[#b45309]', 'bg-[#0369a1]'];
 
-export default async function SessionsPage({ searchParams }: { searchParams?: Promise<{ notice?: string; noticeType?: string }> }) {
-  const resolvedSearchParams = searchParams ? await searchParams : undefined;
-  const notice = resolvedSearchParams?.notice;
-  const noticeType = resolvedSearchParams?.noticeType;
+function avatarColor(name: string) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h);
+  return avatarPalette[Math.abs(h) % avatarPalette.length];
+}
+
+const cardGradients = [
+  'bg-[linear-gradient(135deg,#0f172a_0%,#0f766e_100%)]',
+  'bg-[linear-gradient(135deg,#1e1b4b_0%,#4f46e5_100%)]',
+  'bg-[linear-gradient(135deg,#1a1a2e_0%,#7c3aed_100%)]',
+  'bg-[linear-gradient(135deg,#0f172a_0%,#0369a1_100%)]',
+  'bg-[linear-gradient(135deg,#1a0a1e_0%,#be185d_100%)]',
+  'bg-[linear-gradient(135deg,#111827_0%,#b45309_100%)]',
+];
+
+function cardGradient(id: string) {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = id.charCodeAt(i) + ((h << 5) - h);
+  return cardGradients[Math.abs(h) % cardGradients.length];
+}
+
+export default async function SessionsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ notice?: string; noticeType?: string }>;
+}) {
+  const resolved = searchParams ? await searchParams : undefined;
+  const notice = resolved?.notice;
+  const noticeType = resolved?.noticeType;
   const { sessions } = await internalApiJson<SessionsListResponse>('/api/sessions/list');
 
   return (
-    <AppShell title="Discover" subtitle="Find the right session, see the vibe instantly, and join without friction.">
-      <section className="space-y-4">
-        {notice ? (
-          <section className={`rounded-[1.75rem] px-5 py-4 text-sm font-medium ring-1 ${noticeType === 'error' ? 'bg-rose-50 text-rose-900 ring-rose-100' : 'bg-emerald-50 text-emerald-900 ring-emerald-100'}`}>
+    <AppShell title="Discover" subtitle="Find your next session.">
+      <div className="space-y-4">
+        {notice && (
+          <div className={`rounded-xl px-4 py-3 text-sm font-medium ring-1 ${
+            noticeType === 'error'
+              ? 'bg-rose-50 text-rose-900 ring-rose-100'
+              : 'bg-emerald-50 text-emerald-900 ring-emerald-100'
+          }`}>
             {notice}
-          </section>
-        ) : null}
+          </div>
+        )}
 
         {sessions.length === 0 ? (
           <SessionListEmptyState />
         ) : (
-          sessions.map((session) => {
-            const spotsLeft = Math.max(0, session.maxPlayers - session.confirmedCount);
-            const previewNames = session.confirmedNames.slice(0, 4);
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3">
+            {sessions.map((session) => {
+              const spotsLeft = Math.max(0, session.maxPlayers - session.confirmedCount);
+              const fillRatio = session.confirmedCount / session.maxPlayers;
+              const isFull = spotsLeft === 0;
+              const isCritical = !isFull && fillRatio >= 0.85;
+              const previewNames = session.confirmedNames.slice(0, 5);
 
-            return (
-              <Link
-                key={session.id}
-                href={`/app/sessions/${session.id}`}
-                className="block overflow-hidden rounded-[2.25rem] bg-white/86 px-5 py-5 shadow-[0_24px_90px_-48px_rgba(15,23,42,0.34)] ring-1 ring-slate-200/75 transition duration-200 hover:-translate-y-0.5 hover:bg-white/94 sm:px-6 sm:py-6"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-xl font-semibold tracking-tight text-slate-950">{session.title}</p>
-                    <p className="mt-1 text-sm text-slate-500">{formatDay(session.sessionDate, session.timezone)}</p>
-                  </div>
-                  <Badge className={spotsLeft > 0 ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-amber-50 text-amber-700 ring-amber-100'}>
-                    {spotsLeft > 0 ? `${spotsLeft} spots left` : session.waitlistCount > 0 ? 'Waitlist open' : 'Full'}
-                  </Badge>
-                </div>
+              const spotColor = isFull
+                ? 'bg-amber-400/25 text-amber-200'
+                : isCritical
+                  ? 'bg-rose-400/25 text-rose-200'
+                  : 'bg-emerald-400/25 text-emerald-200';
 
-                <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-[1.75rem] bg-slate-50/95 p-4">
-                    <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
-                      <Clock3 className="size-4" />
-                      Time
-                    </div>
-                    <p className="mt-3 text-sm font-semibold text-slate-950">{formatTime(session.startAt, session.timezone)}</p>
-                  </div>
-                  <div className="rounded-[1.75rem] bg-slate-50/95 p-4">
-                    <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
-                      <MapPin className="size-4" />
-                      Venue
-                    </div>
-                    <p className="mt-3 text-sm font-semibold text-slate-950">{session.venueName ?? 'Venue TBD'}</p>
-                  </div>
-                  <div className="rounded-[1.75rem] bg-slate-50/95 p-4">
-                    <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
-                      <Users className="size-4" />
-                      Going
-                    </div>
-                    <p className="mt-3 text-sm font-semibold text-slate-950">{session.confirmedCount}/{session.maxPlayers} players</p>
-                  </div>
-                </div>
+              const barColor = isFull ? 'bg-amber-400' : isCritical ? 'bg-rose-400' : 'bg-emerald-400';
 
-                <div className="mt-6 flex items-center justify-between gap-4">
-                  <div className="flex -space-x-2">
-                    {previewNames.map((name, index) => (
-                      <div
-                        key={`${session.id}-${name}`}
-                        className={`flex size-11 items-center justify-center rounded-full border-2 border-white text-xs font-semibold text-white ${avatarTones[index % avatarTones.length]}`}
-                        title={name}
-                        style={{ zIndex: previewNames.length - index }}
-                      >
-                        {initials(name)}
+              return (
+                <Link
+                  key={session.id}
+                  href={`/app/sessions/${session.id}`}
+                  className="group overflow-hidden rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 hover:shadow-[0_8px_28px_rgba(0,0,0,0.14)] hover:-translate-y-0.5 active:scale-[0.99]"
+                >
+                  {/* Gradient cover */}
+                  <div className={`relative h-24 ${cardGradient(session.id)}`}>
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-4 pb-3">
+                      <span className="text-[11px] font-semibold text-white/70">
+                        {formatDay(session.sessionDate, session.timezone)}
+                      </span>
+                      <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${spotColor}`}>
+                        {isFull
+                          ? session.waitlistCount > 0 ? 'Waitlist' : 'Full'
+                          : `${spotsLeft} left`}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Card body */}
+                  <div className="p-4">
+                    <p className="text-[1rem] font-bold leading-snug text-slate-950 group-hover:text-emerald-700 transition-colors">
+                      {session.title}
+                    </p>
+
+                    <div className="mt-2 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-slate-500">
+                      <span className="inline-flex items-center gap-1">
+                        <Clock3 className="size-3 text-slate-400" />
+                        {formatTime(session.startAt, session.timezone)}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="size-3 text-slate-400" />
+                        {session.venueName ?? 'Venue TBD'}
+                      </span>
+                      {session.costPerPlayer > 0 && (
+                        <span className="font-semibold text-slate-700">${session.costPerPlayer}</span>
+                      )}
+                    </div>
+
+                    {/* Capacity bar */}
+                    <div className="mt-3.5">
+                      <div className="h-1 w-full overflow-hidden rounded-full bg-slate-100">
+                        <div
+                          className={`h-full rounded-full ${barColor} transition-all`}
+                          style={{ width: `${Math.min(100, fillRatio * 100)}%` }}
+                        />
                       </div>
-                    ))}
-                    {session.confirmedCount > previewNames.length ? (
-                      <div className="flex size-11 items-center justify-center rounded-full border-2 border-white bg-slate-200 text-xs font-semibold text-slate-700">
-                        +{session.confirmedCount - previewNames.length}
-                      </div>
-                    ) : null}
-                  </div>
+                      <p className="mt-1 text-[11px] tabular-nums text-slate-400">
+                        {session.confirmedCount}/{session.maxPlayers} confirmed
+                        {session.waitlistCount > 0 && (
+                          <span className="text-amber-600"> · {session.waitlistCount} waitlisted</span>
+                        )}
+                      </p>
+                    </div>
 
-                  <p className="text-sm text-slate-500">{session.waitlistCount > 0 ? `${session.waitlistCount} on waitlist` : 'No waitlist'}</p>
-                </div>
-              </Link>
-            );
-          })
+                    {/* Attendee avatars */}
+                    <div className="mt-3.5 flex items-center justify-between">
+                      <div className="flex -space-x-1.5">
+                        {previewNames.map((name) => (
+                          <div
+                            key={name}
+                            title={name}
+                            className={`flex size-6 items-center justify-center rounded-full border-2 border-white text-[8px] font-bold text-white ${avatarColor(name)}`}
+                          >
+                            {initials(name)}
+                          </div>
+                        ))}
+                        {session.confirmedCount > previewNames.length && (
+                          <div className="flex size-6 items-center justify-center rounded-full border-2 border-white bg-slate-100 text-[8px] font-bold text-slate-600">
+                            +{session.confirmedCount - previewNames.length}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         )}
-      </section>
+      </div>
     </AppShell>
   );
 }

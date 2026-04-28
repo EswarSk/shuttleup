@@ -12,7 +12,12 @@ export async function POST(_: Request, context: { params: Promise<{ sessionId: s
 
   const { sessionId } = await context.params;
 
-  await joinSession({ sessionId, userId });
+  try {
+    await joinSession({ sessionId, userId });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Unable to join session.';
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
 
   return NextResponse.json({ ok: true, redirectTo: `/app/sessions/${sessionId}?notice=You%20joined%20the%20session.` });
 }

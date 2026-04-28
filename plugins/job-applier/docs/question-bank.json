@@ -1,0 +1,58 @@
+{
+  "fields": {
+    "firstName": ["first name", "first name*"],
+    "lastName": ["last name", "last name*"],
+    "preferredFirstName": ["preferred first name", "preferred first name*"],
+    "preferredFirstNameEnglish": ["preferred first name (english)", "preferred first name (english)*"],
+    "legalFirstNameEnglish": ["legal first name (english)", "legal first name (english)*"],
+    "legalLastNameEnglish": ["legal last name (english)", "legal last name (english)*"],
+    "email": ["email", "email*"],
+    "phone": ["phone", "phone*"],
+    "country": ["country", "country*"],
+    "location": ["location", "location*", "location (city)", "location (city)*"],
+    "linkedinUrl": ["linkedin", "linkedin profile", "linkedin url"],
+    "name": ["name", "name*"],
+    "portfolioUrl": ["portfolio", "please share your portfolio with us"],
+    "heardAbout": ["how did you hear about us", "how did you hear about us?"],
+    "whyInterested": [
+      "why are you interested",
+      "why are you interested in backops",
+      "why do you want to work here",
+      "why moloco",
+      "why are you interested in this role"
+    ],
+    "proudOf": [
+      "what are you most proud of working on in your career",
+      "what are you most proud of",
+      "what accomplishment are you most proud of"
+    ],
+    "nextRole": [
+      "what are you looking for in your next role",
+      "what are you looking for",
+      "what do you want in your next role"
+    ],
+    "newTechnology": [
+      "what is a new technology that excited you",
+      "what is a new technology that excites you",
+      "what new technology are you excited by"
+    ],
+    "bayAreaCommute": [
+      "are you based in the san francisco bay area and open to commuting to san francisco 3 days/week",
+      "if you are based in san francisco, salt lake city, or new york city, are you able to commute to the office three days per week"
+    ],
+    "workAuthorization": [
+      "do you have authorization to work in this job's location",
+      "are you legally authorized to work",
+      "authorized to work"
+    ],
+    "cityState": [
+      "what city and state do you currently reside in",
+      "city and state"
+    ],
+    "requiresSponsorship": [
+      "will you now or in the future require sponsorship",
+      "will you now or in the future require visa sponsorship",
+      "require sponsorship to work for"
+    ]
+  }
+}

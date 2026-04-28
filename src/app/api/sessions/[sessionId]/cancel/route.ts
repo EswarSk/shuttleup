@@ -12,7 +12,12 @@ export async function POST(_: Request, context: { params: Promise<{ sessionId: s
 
   const { sessionId } = await context.params;
 
-  await cancelParticipation({ sessionId, userId });
+  try {
+    await cancelParticipation({ sessionId, userId });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Unable to cancel participation.';
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
 
   return NextResponse.json({ ok: true, redirectTo: `/app/sessions/${sessionId}?notice=Your%20RSVP%20was%20removed.` });
 }

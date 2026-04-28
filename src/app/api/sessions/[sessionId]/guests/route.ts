@@ -1,4 +1,4 @@
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 
 import { db } from '@/db/client';
@@ -64,11 +64,22 @@ export async function POST(request: Request, context: RouteContext) {
     return NextResponse.json({ error: 'Host must be a confirmed participant to add a guest' }, { status: 403 });
   }
 
-  // Count confirmed participants + existing guests against capacity
-  const confirmedCount = db
+  // Guests cannot jump ahead of waitlisted players
+  const waitlistedCount = db
     .select({ count: sql<number>`count(*)` })
     .from(sessionParticipants)
-    .where(and(eq(sessionParticipants.sessionId, sessionId), eq(sessionParticipants.responseStatus, 'confirmed')))
+    .where(and(eq(sessionParticipants.sessionId, sessionId), eq(sessionParticipants.responseStatus, 'waitlisted')))
+    .get();
+
+  if (Number(waitlistedCount?.count ?? 0) > 0) {
+    return NextResponse.json({ error: 'Cannot add a guest while players are on the waitlist' }, { status: 409 });
+  }
+
+  // Count confirmed + promoted_pending + existing guests against capacity
+  const activeParticipantCount = db
+    .select({ count: sql<number>`count(*)` })
+    .from(sessionParticipants)
+    .where(and(eq(sessionParticipants.sessionId, sessionId), inArray(sessionParticipants.responseStatus, ['confirmed', 'promoted_pending'])))
     .get();
 
   const guestCount = db
@@ -77,7 +88,7 @@ export async function POST(request: Request, context: RouteContext) {
     .where(eq(sessionGuests.sessionId, sessionId))
     .get();
 
-  const totalOccupied = Number(confirmedCount?.count ?? 0) + Number(guestCount?.count ?? 0);
+  const totalOccupied = Number(activeParticipantCount?.count ?? 0) + Number(guestCount?.count ?? 0);
   if (totalOccupied >= session.maxPlayers) {
     return NextResponse.json({ error: 'Session is at capacity' }, { status: 409 });
   }

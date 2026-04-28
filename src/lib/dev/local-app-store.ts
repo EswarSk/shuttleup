@@ -2,8 +2,8 @@ import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 
 import { db } from '@/db/client';
-import { groupMemberships, groups, sessionParticipants, sessions, users, venues } from '@/db/schema';
-import { seedGroups, seedMemberships, seedParticipants, seedSessions, seedUsers, seedVenues } from '@/lib/dev/seed-data';
+import { groupMemberships, groupVenues, groups, sessionParticipants, sessions, users, venues } from '@/db/schema';
+import { seedGroupVenues, seedGroups, seedMemberships, seedParticipants, seedSessions, seedUsers, seedVenues } from '@/lib/dev/seed-data';
 import { createId } from '@/lib/id';
 
 let localStateInitialized = false;
@@ -20,6 +20,7 @@ function ensureSeedData() {
   db.insert(groups).values(seedGroups).run();
   db.insert(venues).values(seedVenues).run();
   db.insert(groupMemberships).values(seedMemberships).run();
+  db.insert(groupVenues).values(seedGroupVenues).run();
   db.insert(sessions).values(seedSessions).run();
   db.insert(sessionParticipants).values(seedParticipants).run();
   localStateInitialized = true;
@@ -48,6 +49,8 @@ export function createLocalSession(input: {
   maxPlayers: number;
   courtsBooked: number;
   costPerPlayer: number;
+  paymentRecipientName?: string | null;
+  paymentRecipientZelle?: string | null;
   waitlistMode: 'auto_confirm' | 'offer_then_confirm';
   notes: string | null;
 }) {
@@ -69,6 +72,9 @@ export function createLocalSession(input: {
       maxPlayers: input.maxPlayers,
       courtsBooked: input.courtsBooked,
       costPerPlayer: input.costPerPlayer,
+      paymentAmountCents: input.costPerPlayer > 0 ? input.costPerPlayer * 100 : null,
+      paymentRecipientName: input.paymentRecipientName ?? null,
+      paymentRecipientZelle: input.paymentRecipientZelle ?? null,
       waitlistMode: input.waitlistMode,
       autoPromoteEnabled: true,
       notes: input.notes,
@@ -81,6 +87,49 @@ export function createLocalSession(input: {
   revalidatePath('/app/sessions');
 
   return id;
+}
+
+export function updateLocalSession(input: {
+  sessionId: string;
+  title: string;
+  venueId: string | null;
+  sessionDate: Date;
+  startAt: Date;
+  endAt: Date;
+  sessionType: 'doubles' | 'singles' | 'mixed';
+  maxPlayers: number;
+  courtsBooked: number;
+  costPerPlayer: number;
+  paymentRecipientName: string | null;
+  paymentRecipientZelle: string | null;
+  waitlistMode: 'auto_confirm' | 'offer_then_confirm';
+  notes: string | null;
+}) {
+  db.update(sessions)
+    .set({
+      title: input.title,
+      venueId: input.venueId,
+      sessionDate: input.sessionDate,
+      startAt: input.startAt,
+      endAt: input.endAt,
+      sessionType: input.sessionType,
+      maxPlayers: input.maxPlayers,
+      courtsBooked: input.courtsBooked,
+      costPerPlayer: input.costPerPlayer,
+      paymentAmountCents: input.costPerPlayer > 0 ? input.costPerPlayer * 100 : null,
+      paymentRecipientName: input.paymentRecipientName,
+      paymentRecipientZelle: input.paymentRecipientZelle,
+      waitlistMode: input.waitlistMode,
+      notes: input.notes,
+      updatedAt: new Date(),
+    })
+    .where(eq(sessions.id, input.sessionId))
+    .run();
+
+  revalidatePath('/app');
+  revalidatePath('/app/sessions');
+  revalidatePath(`/app/sessions/${input.sessionId}`);
+  revalidatePath(`/app/sessions/${input.sessionId}/admin`);
 }
 
 export function updateLocalProfile(input: {

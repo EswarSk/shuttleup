@@ -1,7 +1,7 @@
 {
   "name": "job-applier",
   "version": "0.1.0",
-  "description": "Reusable Codex workflow for Gem-hosted job applications.",
+  "description": "Reusable Codex workflow for fast job applications with saved resume profiles and Playwright session reuse.",
   "author": {
     "name": "[TODO: author-name]",
     "email": "[TODO: author-email]",
@@ -14,8 +14,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Job Applier",
-    "shortDescription": "Fills Gem applications from a resume and saved answers.",
-    "longDescription": "Uses the local Playwright workflow in this repo to fill Gem-hosted job applications one by one, upload a resume, and pause for action-time confirmation before final submission.",
+    "shortDescription": "Fills supported job applications from a saved resume profile.",
+    "longDescription": "Uses a plugin-local question bank, tailored free-text answers, and a reusable Playwright Chromium session to fill supported job applications quickly and pause for action-time confirmation before final submission.",
     "developerName": "[TODO: developer-name]",
     "category": "Productivity",
     "capabilities": ["Interactive", "Write"],
@@ -23,9 +23,9 @@
     "privacyPolicyURL": "[TODO: privacy-policy-url]",
     "termsOfServiceURL": "[TODO: terms-of-service-url]",
     "defaultPrompt": [
-      "Apply to these Gem job URLs with my resume.",
-      "Review these job URLs and prepare Gem applications.",
-      "Fill Gem applications and stop before submit."
+      "Apply to these job URLs with my saved resume profile.",
+      "Review these job URLs and prepare applications quickly.",
+      "Fill supported applications and stop before submit."
     ],
     "brandColor": "#2563EB"
   }

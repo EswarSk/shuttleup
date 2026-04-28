@@ -16,6 +16,8 @@ export async function createSessionAction(formData: FormData) {
     maxPlayers: Number(formData.get('maxPlayers') || 8),
     courtsBooked: Number(formData.get('courtsBooked') || 2),
     costPerPlayer: Number(formData.get('costPerPlayer') || 0),
+    paymentRecipientName: String(formData.get('paymentRecipientName') || '').trim() || null,
+    paymentRecipientZelle: String(formData.get('paymentRecipientZelle') || '').trim() || null,
     notes: String(formData.get('notes') || '').trim() || null,
   };
 
@@ -27,7 +29,7 @@ export async function createSessionAction(formData: FormData) {
   const body = (await response.json()) as { redirectTo?: string; error?: string };
 
   if (!response.ok) {
-    redirect(`/app/create-session?notice=${encodeURIComponent(body.error ?? 'Unable to create session.')}`);
+    redirect(`/app/create-session?notice=${encodeURIComponent(body.error ?? 'Unable to create session.')}&noticeType=error`);
   }
 
   redirect(body.redirectTo ?? '/app/sessions');

@@ -27,6 +27,8 @@ export async function POST(request: Request) {
     maxPlayers?: number;
     courtsBooked?: number;
     costPerPlayer?: number;
+    paymentRecipientName?: string | null;
+    paymentRecipientZelle?: string | null;
     notes?: string | null;
   };
 
@@ -68,6 +70,8 @@ export async function POST(request: Request) {
     maxPlayers: Number(body.maxPlayers ?? 8),
     courtsBooked: Number(body.courtsBooked ?? 2),
     costPerPlayer: Number(body.costPerPlayer ?? 0),
+    paymentRecipientName: body.paymentRecipientName ? String(body.paymentRecipientName).trim() : null,
+    paymentRecipientZelle: body.paymentRecipientZelle ? String(body.paymentRecipientZelle).trim() : null,
     waitlistMode: body.waitlistMode ?? 'auto_confirm',
     notes: body.notes ? String(body.notes).trim() : null,
   });

@@ -3,7 +3,7 @@ import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
 
 import { db as appDb } from '@/db/client';
 import * as schema from '@/db/schema';
-import { sessionParticipantEvents, sessionParticipants, sessions } from '@/db/schema';
+import { sessionGuests, sessionParticipantEvents, sessionParticipants, sessions } from '@/db/schema';
 import { createId } from '@/lib/id';
 
 import type { ParticipantEventType, ParticipantStatus } from './types';
@@ -49,6 +49,15 @@ async function countConfirmedParticipants(sessionId: string, database?: RosterDb
       )
     );
 
+  return Number(result[0]?.count ?? 0);
+}
+
+async function countGuests(sessionId: string, database?: RosterDb): Promise<number> {
+  const db = getDatabase(database);
+  const result = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(sessionGuests)
+    .where(eq(sessionGuests.sessionId, sessionId));
   return Number(result[0]?.count ?? 0);
 }
 
@@ -179,7 +188,8 @@ export async function joinSession(
   const session = await getSession(params.sessionId, db);
   const existingParticipant = await findParticipant(params.sessionId, params.userId, db);
   const confirmedCount = await countConfirmedParticipants(params.sessionId, db);
-  const hasCapacity = confirmedCount < session.maxPlayers;
+  const guestCount = await countGuests(params.sessionId, db);
+  const hasCapacity = (confirmedCount + guestCount) < session.maxPlayers;
 
   const nextStatus = hasCapacity ? ACTIVE_CONFIRMED_STATUS : WAITLISTED_STATUS;
   const waitlistPosition = hasCapacity ? null : await getNextWaitlistPosition(params.sessionId, db);
@@ -301,6 +311,11 @@ export async function cancelParticipation(
     db
   );
 
+  // Remove any guests this user brought — they can't attend if their host cancelled
+  await db
+    .delete(sessionGuests)
+    .where(and(eq(sessionGuests.sessionId, params.sessionId), eq(sessionGuests.hostUserId, params.userId)));
+
   if (participant.responseStatus === ACTIVE_CONFIRMED_STATUS || participant.responseStatus === PROMOTED_PENDING_STATUS) {
     return promoteNextWaitlistedParticipant(params.sessionId, params.actorUserId ?? params.userId, db);
   }
@@ -390,6 +405,25 @@ export async function expirePromotion(participantId: string, actorUserId?: strin
   );
 
   return promoteNextWaitlistedParticipant(participant.sessionId, actorUserId, db);
+}
+
+export async function fillOpenSlotsFromWaitlist(sessionId: string, actorUserId?: string | null, database?: RosterDb) {
+  const db = getDatabase(database);
+  let promoted = 0;
+
+  while (true) {
+    const session = await getSession(sessionId, db);
+    const confirmedCount = await countConfirmedParticipants(sessionId, db);
+    const guestCount = await countGuests(sessionId, db);
+
+    if (confirmedCount + guestCount >= session.maxPlayers) break;
+
+    const result = await promoteNextWaitlistedParticipant(sessionId, actorUserId, db);
+    if (!result) break;
+    promoted++;
+  }
+
+  return { promoted };
 }
 
 export async function expireStaleOffers(database?: RosterDb) {

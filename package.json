@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "apply:job": "tsx plugins/job-applier/scripts/apply.ts",
     "apply:gem": "tsx scripts/gem-apply.ts",
+    "apply:greenhouse": "tsx scripts/greenhouse-apply.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

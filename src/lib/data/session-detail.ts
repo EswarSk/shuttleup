@@ -1,7 +1,7 @@
-import { and, asc, eq, inArray } from 'drizzle-orm';
+import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 
 import { db } from '@/db/client';
-import { sessionParticipants, sessions, users, venues } from '@/db/schema';
+import { sessionGuests, sessionParticipants, sessions, users, venues } from '@/db/schema';
 
 export type SessionParticipantView = {
   id: string;
@@ -34,11 +34,18 @@ export type SessionDetail = {
   maxPlayers: number;
   courtsBooked: number;
   costPerPlayer: number;
+  paymentAmountCents: number | null;
+  paymentRecipientName: string | null;
+  paymentRecipientZelle: string | null;
   waitlistMode: 'auto_confirm' | 'offer_then_confirm';
+  sessionType: 'doubles' | 'singles' | 'mixed';
   sessionStatus: 'draft' | 'upcoming' | 'active' | 'completed' | 'cancelled';
   notes: string | null;
+  venueId: string | null;
   venueName: string | null;
   venueAddress: string | null;
+  createdByUserId: string | null;
+  guestCount: number;
   confirmed: SessionParticipantView[];
   waitlisted: SessionParticipantView[];
   promotionPending: SessionParticipantView[];
@@ -73,11 +80,17 @@ export function getSessionDetail(sessionId: string): SessionDetail | null {
       maxPlayers: sessions.maxPlayers,
       courtsBooked: sessions.courtsBooked,
       costPerPlayer: sessions.costPerPlayer,
+      paymentAmountCents: sessions.paymentAmountCents,
+      paymentRecipientName: sessions.paymentRecipientName,
+      paymentRecipientZelle: sessions.paymentRecipientZelle,
       waitlistMode: sessions.waitlistMode,
+      sessionType: sessions.sessionType,
       sessionStatus: sessions.sessionStatus,
       notes: sessions.notes,
+      venueId: sessions.venueId,
       venueName: venues.name,
       venueAddress: venues.address,
+      createdByUserId: sessions.createdByUserId,
     })
     .from(sessions)
     .leftJoin(venues, eq(venues.id, sessions.venueId))
@@ -114,8 +127,15 @@ export function getSessionDetail(sessionId: string): SessionDetail | null {
     .all()
     .map(mapParticipant);
 
+  const guestCountResult = db
+    .select({ count: sql<number>`count(*)` })
+    .from(sessionGuests)
+    .where(eq(sessionGuests.sessionId, sessionId))
+    .get();
+
   return {
     ...session,
+    guestCount: Number(guestCountResult?.count ?? 0),
     confirmed: participants.filter((participant) => participant.responseStatus === 'confirmed'),
     waitlisted: participants.filter((participant) => participant.responseStatus === 'waitlisted'),
     promotionPending: participants.filter((participant) => participant.responseStatus === 'promoted_pending'),

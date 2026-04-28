@@ -1,0 +1,21 @@
+{
+  "jobUrls": [
+    "https://jobs.gem.com/backops-ai/am9icG9zdDp3xzj_1vKOJ8ruu57g9YyM"
+  ],
+  "resumePath": "/Users/eswaravegi/Downloads/Eswara_Vegi_Resume_SSE.pdf",
+  "firstName": "Eswara",
+  "lastName": "Vegi",
+  "email": "skeswar2@gmail.com",
+  "linkedinUrl": "https://linkedin.com/in/eswaravegi",
+  "heardAbout": "I found the role through Gem while looking for senior engineering roles focused on production AI systems.",
+  "whyInterested": "I am interested in BackOps because the role combines agentic AI, full-stack product ownership, and measurable operational impact. My recent work has focused on building production-grade LLM systems with strong safeguards, and BackOps' focus on automating complex supply chain workflows is a strong fit for the kind of customer-facing, high-leverage systems I want to build.",
+  "proudOf": "I am most proud of architecting and productionizing an AI-powered content quality workflow at Rokt. I built a Python/Django system that combined LLM agents, tool calling, RAG/vector retrieval, and hallucination detection to enforce retailer content standards at scale, supporting more than 1,240 AI rule runs and 9,500 transformed images per day while achieving 99.2% accuracy.",
+  "nextRole": "In my next role, I am looking for strong end-to-end ownership, a fast-moving team, and the chance to build production systems from concept to scale. I want to work closely with product, AI, and operations partners, ship quickly, and help shape both architecture and engineering standards.",
+  "newTechnology": "I am especially excited by agentic workflows built with LangGraph, tool calling, and retrieval-backed generation, paired with strong evaluation, observability, and safety guardrails. I have enjoyed applying these patterns in production systems where reliability and trust matter as much as raw model capability.",
+  "location": "San Francisco, CA",
+  "workAuthorization": true,
+  "assumeWorkAuthorizationIfSponsorshipAsked": true,
+  "bayAreaCommute": true,
+  "requiresVisaSponsorship": true,
+  "portfolioUrl": ""
+}

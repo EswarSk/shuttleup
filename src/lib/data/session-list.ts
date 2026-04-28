@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 
 import { db } from '@/db/client';
-import { sessionParticipants, sessions, venues } from '@/db/schema';
+import { sessionGuests, sessionParticipants, sessions, venues } from '@/db/schema';
 
 export type SessionSummary = {
   id: string;
@@ -64,15 +64,22 @@ export function getSessionSummaries(): SessionSummary[] {
       .all();
 
     const confirmedNames = participantRows.filter((row) => row.responseStatus === 'confirmed').map((row) => row.fullName);
-    const confirmedCount = participantRows.filter(
+    const participantConfirmedCount = participantRows.filter(
       (row) => row.responseStatus === 'confirmed' || row.responseStatus === 'promoted_pending'
     ).length;
     const waitlistCount = participantRows.filter((row) => row.responseStatus === 'waitlisted').length;
     const pendingPromotionCount = participantRows.filter((row) => row.responseStatus === 'promoted_pending').length;
 
+    const guestCountResult = db
+      .select({ count: sql<number>`count(*)` })
+      .from(sessionGuests)
+      .where(eq(sessionGuests.sessionId, session.id))
+      .get();
+    const guestCount = Number(guestCountResult?.count ?? 0);
+
     return {
       ...session,
-      confirmedCount,
+      confirmedCount: participantConfirmedCount + guestCount,
       waitlistCount,
       pendingPromotionCount,
       confirmedNames,

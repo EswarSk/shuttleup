@@ -16,6 +16,7 @@ export function createTestDb() {
       avatar_url text,
       skill_level text not null,
       status text not null default 'active',
+      venue_account_name text,
       created_at integer not null default (unixepoch() * 1000),
       updated_at integer not null default (unixepoch() * 1000)
     );
@@ -55,6 +56,9 @@ export function createTestDb() {
       created_by_user_id text,
       cancelled_at integer,
       cancellation_reason text,
+      payment_amount_cents integer,
+      payment_recipient_name text,
+      payment_recipient_zelle text,
       created_at integer not null default (unixepoch() * 1000),
       updated_at integer not null default (unixepoch() * 1000)
     );
@@ -75,6 +79,9 @@ export function createTestDb() {
       late_cancel_flag integer not null default 0,
       source text not null default 'self_service',
       notes text,
+      payment_status text not null default 'pending',
+      offer_token text,
+      offer_expires_at integer,
       created_at integer not null default (unixepoch() * 1000),
       updated_at integer not null default (unixepoch() * 1000),
       unique(session_id, user_id)
@@ -88,6 +95,17 @@ export function createTestDb() {
       event_type text not null,
       metadata_json text,
       created_at integer not null default (unixepoch() * 1000)
+    );
+
+    CREATE TABLE session_guests (
+      id text primary key,
+      session_id text not null references sessions(id) on delete cascade,
+      host_user_id text not null references users(id) on delete cascade,
+      guest_name text not null,
+      guest_venue_account_name text not null,
+      payment_status text not null default 'pending',
+      created_at integer not null default (unixepoch() * 1000),
+      updated_at integer not null default (unixepoch() * 1000)
     );
   `);
 

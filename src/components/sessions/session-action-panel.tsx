@@ -8,7 +8,6 @@ import {
   declinePromotionAction,
   joinSessionAction,
 } from '@/app/(app)/app/sessions/actions';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { SessionDetail, SessionParticipantView } from '@/lib/data/session-detail';
 
@@ -41,23 +40,24 @@ function PromotionActions({ session }: { session: SessionDetail }) {
 
   return (
     <>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div className="mt-5 flex flex-col gap-2">
         <form action={acceptPromotionAction}>
           <input type="hidden" name="sessionId" value={session.id} />
-          <Button type="submit" variant="secondary" size="lg" className="w-full">
+          <button
+            type="submit"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-emerald-500 text-sm font-semibold text-white shadow-[0_12px_30px_-14px_rgba(16,185,129,0.8)] transition hover:bg-emerald-400"
+          >
             Accept seat
-          </Button>
+          </button>
         </form>
 
-        <Button
+        <button
           type="button"
-          variant="outline"
-          size="lg"
-          className="w-full bg-white/10 text-white ring-white/10 hover:bg-white/16"
+          className="inline-flex h-10 w-full items-center justify-center rounded-full text-[13px] font-medium text-slate-300 transition hover:text-white"
           onClick={() => dialogRef.current?.showModal()}
         >
           Pass for now
-        </Button>
+        </button>
       </div>
 
       <dialog
@@ -101,26 +101,29 @@ function renderActionButtons({
   const leaveLabel = currentUserState?.responseStatus === 'waitlisted' ? 'Leave waitlist' : 'Leave session';
 
   return (
-    <div className="mt-5 grid gap-3 sm:grid-cols-2">
+    <div className="mt-5 flex flex-col gap-2">
       <form action={joinSessionAction}>
         <input type="hidden" name="sessionId" value={session.id} />
-        <Button type="submit" variant="secondary" size="lg" disabled={isJoined} className="w-full">
+        <button
+          type="submit"
+          disabled={isJoined}
+          className="inline-flex h-12 w-full items-center justify-center rounded-full bg-emerald-500 text-sm font-semibold text-white shadow-[0_12px_30px_-14px_rgba(16,185,129,0.8)] transition hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
           {joinLabel}
-        </Button>
+        </button>
       </form>
 
-      <form action={cancelParticipationAction}>
-        <input type="hidden" name="sessionId" value={session.id} />
-        <Button
-          type="submit"
-          variant="outline"
-          size="lg"
-          disabled={!isJoined}
-          className="w-full bg-white/10 text-white ring-white/10 hover:bg-white/16"
-        >
-          {leaveLabel}
-        </Button>
-      </form>
+      {isJoined && (
+        <form action={cancelParticipationAction}>
+          <input type="hidden" name="sessionId" value={session.id} />
+          <button
+            type="submit"
+            className="inline-flex h-10 w-full items-center justify-center rounded-full text-[13px] font-medium text-slate-300 transition hover:text-white"
+          >
+            {leaveLabel}
+          </button>
+        </form>
+      )}
     </div>
   );
 }
@@ -137,13 +140,13 @@ export function SessionActionPanel({
   const currentUserState = getCurrentUserState(session, currentUserId);
 
   return (
-    <div className="rounded-[1.75rem] bg-white/8 px-5 py-5 text-white ring-1 ring-white/12 backdrop-blur-xl">
+    <div className="rounded-xl bg-white/10 px-5 py-5 text-white">
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-slate-300">RSVP as</p>
           <h3 className="mt-2 text-xl font-semibold text-white">{currentUserName}</h3>
         </div>
-        <Badge className="bg-white/10 text-white ring-white/10">{getStatusLabel(currentUserState)}</Badge>
+        <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white">{getStatusLabel(currentUserState)}</span>
       </div>
 
       {currentUserState?.responseStatus === 'promoted_pending' ? (

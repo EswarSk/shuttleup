@@ -113,19 +113,17 @@ export function NotificationBell({ initialNotifications = [] }: NotificationBell
       <button
         type="button"
         onClick={handleOpen}
-        className="relative flex size-10 items-center justify-center rounded-full bg-white/80 text-slate-700 shadow-sm ring-1 ring-slate-200/70 transition hover:bg-white hover:text-slate-950"
+        className="relative p-2 text-slate-500 transition hover:text-slate-950"
         aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
       >
-        <Bell className="size-4" />
+        <Bell className="size-5" />
         {unreadCount > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white">
-            {unreadCount > 9 ? '9+' : unreadCount}
-          </span>
+          <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-rose-500" />
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-12 z-50 w-80 overflow-hidden rounded-[1.75rem] bg-white shadow-[0_32px_100px_-40px_rgba(15,23,42,0.45)] ring-1 ring-slate-200/70">
+        <div className="absolute right-0 top-11 z-50 w-80 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_8px_32px_rgba(15,23,42,0.12)]">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <h3 className="text-sm font-semibold text-slate-950">Notifications</h3>

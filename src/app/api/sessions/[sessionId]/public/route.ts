@@ -2,7 +2,7 @@ import { and, eq, sql } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 
 import { db } from '@/db/client';
-import { sessionParticipants, sessions, venues } from '@/db/schema';
+import { sessionGuests, sessionParticipants, sessions, venues } from '@/db/schema';
 
 type RouteContext = { params: Promise<{ sessionId: string }> };
 
@@ -52,9 +52,16 @@ export async function GET(_: Request, context: RouteContext) {
     )
     .get();
 
+  const guestCountResult = db
+    .select({ count: sql<number>`count(*)` })
+    .from(sessionGuests)
+    .where(eq(sessionGuests.sessionId, sessionId))
+    .get();
+
   const confirmed = Number(confirmedCount?.count ?? 0);
+  const guests = Number(guestCountResult?.count ?? 0);
   const waitlisted = Number(waitlistCount?.count ?? 0);
-  const spotsRemaining = Math.max(0, session.maxPlayers - confirmed);
+  const spotsRemaining = Math.max(0, session.maxPlayers - confirmed - guests);
 
   let status: 'open' | 'full' | 'waitlist_open';
   if (spotsRemaining > 0) {

@@ -37,10 +37,10 @@ export async function GET(_: Request, context: RouteContext) {
     .get();
 
   return NextResponse.json({
-    paymentAmountCents: session.paymentAmountCents,
-    paymentRecipientName: session.paymentRecipientName,
-    paymentRecipientZelle: session.paymentRecipientZelle,
-    paymentStatus: participant?.paymentStatus ?? null,
+    payment_amount_cents: session.paymentAmountCents,
+    payment_recipient_name: session.paymentRecipientName,
+    payment_recipient_zelle: session.paymentRecipientZelle,
+    my_payment_status: participant?.paymentStatus ?? 'pending',
   });
 }
 
@@ -68,13 +68,17 @@ export async function PATCH(request: Request, context: RouteContext) {
 
   if (action === 'mark_sent') {
     const participant = db
-      .select({ id: sessionParticipants.id })
+      .select({ id: sessionParticipants.id, responseStatus: sessionParticipants.responseStatus })
       .from(sessionParticipants)
       .where(and(eq(sessionParticipants.sessionId, sessionId), eq(sessionParticipants.userId, userId)))
       .get();
 
     if (!participant) {
       return NextResponse.json({ error: 'Participant not found' }, { status: 404 });
+    }
+
+    if (participant.responseStatus !== 'confirmed') {
+      return NextResponse.json({ error: 'Only confirmed participants can mark payment as sent' }, { status: 403 });
     }
 
     await db
